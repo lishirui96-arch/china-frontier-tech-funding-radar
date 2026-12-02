@@ -279,7 +279,7 @@ def v30_home(overview: dict, selected_days: int = 30) -> HTMLResponse:
     manifest = overview["manifest"]
     taxonomy = service.v30_taxonomy()
     events = rolling_window(
-        service.historical_candidate_events(), selected_days, cutoff="2026-11-27"
+        service.historical_candidate_events(), selected_days, cutoff="2026-12-02"
     )["events"]
     windows = {}
     for days in (30, 90, 360):
@@ -410,7 +410,7 @@ async def multiple_funding_companies(request: Request):
     try: days = int(request.query_params.get("window", "90"))
     except ValueError: days = 90
     if days not in {30, 90, 360}: days = 90
-    rows = rolling_window(service.historical_candidate_events(), days, cutoff="2026-11-27")["events"]
+    rows = rolling_window(service.historical_candidate_events(), days, cutoff="2026-12-02")["events"]
     grouped: dict[str, list[dict]] = {}
     for event in rows:
         grouped.setdefault(str(event.get("company_name_standard") or event.get("company_id")), []).append(event)
@@ -451,7 +451,7 @@ async def events(request: Request):
         except ValueError: window_days=0
         if window_days not in {30,90,360}: window_days=0
         all_events=service.historical_candidate_events()
-        window_events=rolling_window(all_events, window_days, cutoff="2026-11-27")["events"] if window_days else all_events
+        window_events=rolling_window(all_events, window_days, cutoff="2026-12-02")["events"] if window_days else all_events
         rows=[event for event in window_events if (not industry_id or event["classification"].get("primary_industry_id")==industry_id) and (not round_group or candidate_round_bucket(event.get("round_original"))==round_group)]
         classified=sum(event["classification"].get("primary_industry_id") is not None for event in rows)
         industry=next((x for x in taxonomy["industries"] if x["industry_id"]==industry_id),None)
@@ -525,7 +525,7 @@ async def funding_records_api(request: Request):
         return JSONResponse({"error": "window must be 30, 90, or 360"}, status_code=422)
     if days not in {30, 90, 360}:
         return JSONResponse({"error": "window must be 30, 90, or 360"}, status_code=422)
-    events = rolling_window(service.historical_candidate_events(), days, cutoff="2026-11-27")["events"]
+    events = rolling_window(service.historical_candidate_events(), days, cutoff="2026-12-02")["events"]
     classified = sum(event["classification"].get("primary_industry_id") is not None for event in events)
     return JSONResponse({
         "window_days": days,

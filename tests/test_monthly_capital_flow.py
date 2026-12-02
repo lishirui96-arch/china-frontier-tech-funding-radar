@@ -103,12 +103,12 @@ def test_public_api_and_home_show_real_empty_state():
     assert "区间披露金额事件" in home
     assert "各领域融资事件次数与占比" in home
     assert "/events?industry_id=" in home
-    assert "候选融资事件数" in home and "116 起" in home
-    assert "涉及企业数（候选）" in home and "116 家" in home
+    assert "候选融资事件数" in home and "117 起" in home
+    assert "涉及企业数（候选）" in home and "117 家" in home
     assert "近30天融资记录" in home
-    assert "共116条，其中116条已归入一级分类" in home
+    assert "共117条，其中117条已归入一级分类" in home
     assert "英汉思动力" in home and "闪科光联" in home and "华源智因" in home
-    assert home.count("<tr><td>") >= 116
+    assert home.count("<tr><td>") >= 117
     assert 'href="/companies/multiple-fundings?window=30"' in home
     assert "覆盖产业领域数（候选）" in home and "10 个" in home
     assert "近6个月融资趋势" not in home
@@ -150,7 +150,7 @@ def test_rolling_capital_api_separates_formal_and_candidate_data():
     payload = response.json()
     assert payload["window_days"] == 90
     assert payload["formal_release"]["event_count"] == 0
-    assert payload["candidate_observation"]["industries"]["total"] == 381
+    assert payload["candidate_observation"]["industries"]["total"] == 361
     assert payload["date_range"]["coverage_complete"] is True
     assert client.get("/api/capital-flow?window=31").status_code == 422
 
@@ -162,15 +162,15 @@ def test_90_day_period_link_updates_home_record_table_and_classification():
     assert 'class="capital-period active" data-period="90"' in home.text
     assert 'data-capital-window="90" >' in home.text
     assert "近90天融资记录" in home.text
-    assert "共381条，其中381条已归入一级分类" in home.text
-    assert home.text.count("<tr><td>") == 381
+    assert "共361条，其中361条已归入一级分类" in home.text
+    assert home.text.count("<tr><td>") == 361
     assert "安柏芮ANDPERIOD" in home.text
     assert 'onclick="selectCapitalPeriod(90,this)"' in home.text
     assert "fetch('/api/funding-records?window='+days)" in home.text
     assert "history.replaceState(null,'','/?window='+days)" in home.text
 
     events = rolling_window(PublicDataService().historical_candidate_events(), 90,
-                            cutoff="2026-11-27")["events"]
+                            cutoff="2026-12-02")["events"]
     andperiod = next(event for event in events if event["company_name_standard"] == "安柏芮ANDPERIOD")
     assert andperiod["classification"] == {
         "primary_industry_id": "d97f43a8-6431-53ab-8a0f-7b249293c6ec",
@@ -181,7 +181,7 @@ def test_90_day_period_link_updates_home_record_table_and_classification():
 
 def test_funding_records_api_returns_each_window_without_navigation():
     client = TestClient(app)
-    for days, total, classified in ((30, 116, 116), (90, 381, 381), (360, 1397, 1397)):
+    for days, total, classified in ((30, 117, 117), (90, 361, 361), (360, 1407, 1407)):
         response = client.get(f"/api/funding-records?window={days}")
         assert response.status_code == 200
         payload = response.json()
@@ -195,8 +195,8 @@ def test_funding_records_api_returns_each_window_without_navigation():
 def test_360_day_audit_classifies_every_event_and_merges_confirmed_series():
     service = PublicDataService()
     assert service.v30_taxonomy()["version"] == "V3.8"
-    events = rolling_window(service.historical_candidate_events(), 360, cutoff="2026-11-27")["events"]
-    assert len(events) == 1397
+    events = rolling_window(service.historical_candidate_events(), 360, cutoff="2026-12-02")["events"]
+    assert len(events) == 1407
     assert all(event["classification"]["primary_industry_id"] for event in events)
 
     junhe = [event for event in events if event["company_name_standard"] == "钧合原子"]
@@ -211,15 +211,22 @@ def test_360_day_audit_classifies_every_event_and_merges_confirmed_series():
 
 def test_30_day_increment_and_every_bar_drill_down_match():
     service = PublicDataService()
-    events = rolling_window(service.historical_candidate_events(), 30, cutoff="2026-11-27")["events"]
+    events = rolling_window(service.historical_candidate_events(), 30, cutoff="2026-12-02")["events"]
     additions = [event for event in events if event["disclosure_date"] >= "2026-11-26"]
-    assert len(events) == 116 and len(additions) == 12
+    assert len(events) == 117 and len(additions) == 28
     assert {event["company_name_standard"] for event in additions} == {
         "英汉思动力", "博登智能", "零次方机器人", "粒影生物", "时空智子", "向量奇点",
         "环码生物", "迈塔兰斯", "华辰芯光", "华源智因", "HearWell", "闪科光联",
+        "奇算光启", "仓潮科技", "高维量芯", "光象科技", "华脑安全", "Atomni",
+        "中科长空", "HALI BUTTONS", "太空起源", "友机技术", "猿声科技",
+        "万象智维OmniMind", "观界启策", "智元", "翼华科技", "OmAI联汇",
     }
     shanke = next(event for event in additions if event["company_name_standard"] == "闪科光联")
     assert shanke["round_original"] == "种子轮 / 天使轮" and shanke["merged_record_count"] == 2
+    origin = next(event for event in additions if event["company_name_standard"] == "太空起源")
+    assert origin["round_original"] == "种子+轮 / 种子++轮" and origin["merged_record_count"] == 2
+    omnimind = next(event for event in additions if event["company_name_standard"] == "万象智维OmniMind")
+    assert omnimind["round_original"] == "天使轮 / 天使+轮 / 天使++轮" and omnimind["merged_record_count"] == 3
 
     client = TestClient(app)
     window = service.v30_candidate_window(30)

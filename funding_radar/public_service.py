@@ -705,7 +705,7 @@ class PublicDataService:
 
     def v30_candidate_window(self, days: int) -> dict[str, Any]:
         taxonomy = self.v30_taxonomy()
-        window = rolling_window(self.historical_candidate_events(), days, cutoff="2026-11-27")
+        window = rolling_window(self.historical_candidate_events(), days, cutoff="2026-12-02")
         events = window.pop("events")
         return {
             **window,
@@ -929,7 +929,7 @@ class PublicDataService:
             if needle in topic_haystack.casefold():
                 add("三级技术主题", str(row["name"]), f'/themes/{quote(str(row["topic_id"]), safe="")}')
 
-        events = rolling_window(self.historical_candidate_events(), 360, cutoff="2026-11-27")["events"]
+        events = rolling_window(self.historical_candidate_events(), 360, cutoff="2026-12-02")["events"]
         matched_companies: set[str] = set()
         for event in events:
             classification = event.get("classification") or {}
