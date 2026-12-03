@@ -6,15 +6,19 @@ from public_site.app import app
 client = TestClient(app)
 
 
-def test_materials_page_is_independent_and_uses_static_showcase_data():
+def test_materials_page_is_independent_and_has_empty_state():
     response = client.get("/materials")
     assert response.status_code == 200
     assert "材料融资热点雷达" in response.text
-    assert "156 起" in response.text
-    assert "143 家" in response.text
+    assert "0 起" in response.text
+    assert "0 家" in response.text
+    assert "0 个" in response.text
     assert "暂无可统计金额" in response.text
-    assert response.text.count('class="material-bar-row"') == 12
-    assert response.text.count('class="material-hot-card"') == 5
+    assert "暂无材料融资分布数据" in response.text
+    assert "暂无热点材料赛道" in response.text
+    assert "暂无融资动态" in response.text
+    assert 'class="material-bar-row"' not in response.text
+    assert 'class="material-hot-card"' not in response.text
     assert 'class="active nav-feature" href="/materials"' in response.text
 
 
