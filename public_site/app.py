@@ -12,6 +12,7 @@ from starlette.routing import Route
 from starlette.staticfiles import StaticFiles
 
 from funding_radar.public_service import PublicDataService, PublicFilters, candidate_round_bucket, rolling_window
+from public_site.materials_page import render_materials_page
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,8 +38,8 @@ def empty_state(title: str, detail: str) -> str:
 
 
 def nav(active: str, query: str = "") -> str:
-    links = (("首页","/"),("产业技术分类","/taxonomy"),("融资事件","/events"),("企业库","/companies"),("数据说明","/methodology"))
-    items = "".join(f'<a class="{"active" if href==active else ""}" href="{href}">{label}</a>' for label,href in links)
+    links = (("首页","/","house"),("材料融资","/materials","layers-3"),("产业技术分类","/taxonomy",None),("融资事件","/events",None),("企业库","/companies",None),("数据说明","/methodology",None))
+    items = "".join(f'<a class="{"active" if href==active else ""} {"nav-feature" if icon else ""}" href="{href}">{f"<i data-lucide={icon}></i>" if icon else ""}{label}</a>' for label,href,icon in links)
     return f'''<header class="topbar"><a class="brand" href="/"><span class="brand-mark">融</span><span><b>中国前沿科技融资热点雷达</b><small>China Frontier Tech Funding Radar</small></span></a><nav>{items}</nav><form class="search" action="/search"><i data-lucide="search"></i><input name="q" value="{esc(query)}" placeholder="搜索企业、技术、赛道或机构" aria-label="全站搜索"></form><button class="menu" aria-label="打开导航" onclick="document.body.classList.toggle('nav-open')"><i data-lucide="menu"></i></button></header>'''
 
 
@@ -338,6 +339,10 @@ async def home(request: Request) -> HTMLResponse:
     return page("首页",body,"/")
 
 
+async def materials(request: Request) -> HTMLResponse:
+    return page("材料融资热点雷达", render_materials_page(), "/materials")
+
+
 def listing(title: str, kicker: str, intro: str, empty_title: str, active: str) -> HTMLResponse:
     return page(title,f'<div class="page-shell subpage"><span class="kicker">{kicker}</span><h1>{title}</h1><p class="lede">{intro}</p><section class="panel">{empty_state(empty_title,"首批融资样本审核完成并形成有效 Release 后展示。")}</section></div>',active)
 
@@ -535,6 +540,6 @@ async def funding_records_api(request: Request):
     }, headers={"Cache-Control": "public, max-age=300"})
 
 
-routes=[Route("/",home),Route("/api/monthly-capital-flow",monthly_capital_flow_api),Route("/api/capital-flow",capital_window_api),Route("/api/funding-records",funding_records_api),Route("/favicon.ico",favicon),Route("/taxonomy",taxonomy),Route("/industries/{industry_id}",industry_detail),Route("/fields",fields),Route("/fields/{field_id}",field_detail),Route("/themes/{topic_id}",theme_detail),Route("/tracks",tracks),Route("/tracks/{topic_id}",track_detail),Route("/emerging",emerging),Route("/companies",companies),Route("/companies/repeated",repeated_companies),Route("/companies/multiple-fundings",multiple_funding_companies),Route("/companies/{company_id}",company_detail),Route("/investors",investors),Route("/investors/{investor_id}",investor_detail),Route("/events",events),Route("/events/{event_id}",event_detail),Route("/methodology",methodology),Route("/search",search)]
+routes=[Route("/",home),Route("/materials",materials),Route("/api/monthly-capital-flow",monthly_capital_flow_api),Route("/api/capital-flow",capital_window_api),Route("/api/funding-records",funding_records_api),Route("/favicon.ico",favicon),Route("/taxonomy",taxonomy),Route("/industries/{industry_id}",industry_detail),Route("/fields",fields),Route("/fields/{field_id}",field_detail),Route("/themes/{topic_id}",theme_detail),Route("/tracks",tracks),Route("/tracks/{topic_id}",track_detail),Route("/emerging",emerging),Route("/companies",companies),Route("/companies/repeated",repeated_companies),Route("/companies/multiple-fundings",multiple_funding_companies),Route("/companies/{company_id}",company_detail),Route("/investors",investors),Route("/investors/{investor_id}",investor_detail),Route("/events",events),Route("/events/{event_id}",event_detail),Route("/methodology",methodology),Route("/search",search)]
 app=Starlette(debug=False,routes=routes)
 app.mount("/static",StaticFiles(directory=STATIC),name="static")
