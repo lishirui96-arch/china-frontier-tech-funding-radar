@@ -340,7 +340,13 @@ async def home(request: Request) -> HTMLResponse:
 
 
 async def materials(request: Request) -> HTMLResponse:
-    return page("材料融资热点雷达", render_materials_page(), "/materials")
+    try:
+        days = int(request.query_params.get("window", "30"))
+    except ValueError:
+        days = 30
+    if days not in {30, 90}:
+        days = 30
+    return page("材料融资热点雷达", render_materials_page(days), "/materials")
 
 
 def listing(title: str, kicker: str, intro: str, empty_title: str, active: str) -> HTMLResponse:

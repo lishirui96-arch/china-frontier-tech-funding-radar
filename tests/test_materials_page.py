@@ -20,6 +20,15 @@ def test_materials_page_is_independent_and_has_empty_state():
     assert 'class="material-bar-row"' not in response.text
     assert 'class="material-hot-card"' not in response.text
     assert 'class="active nav-feature" href="/materials"' in response.text
+    assert 'class="materials-period active" href="/materials?window=30"' in response.text
+    assert "近30天" in response.text
+
+
+def test_materials_page_supports_90_day_period():
+    response = client.get("/materials?window=90")
+    assert response.status_code == 200
+    assert 'class="materials-period active" href="/materials?window=90"' in response.text
+    assert "0 条候选观察样本（近90天）" in response.text
 
 
 def test_home_keeps_working_and_has_materials_navigation():
