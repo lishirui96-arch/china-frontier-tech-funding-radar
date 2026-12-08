@@ -11,13 +11,15 @@ from starlette.responses import HTMLResponse, JSONResponse, Response
 from starlette.routing import Route
 from starlette.staticfiles import StaticFiles
 
+from funding_radar.materials_service import MaterialsDataError, MaterialsDataService
 from funding_radar.public_service import PublicDataService, PublicFilters, candidate_round_bucket, rolling_window
-from public_site.materials_page import render_materials_page
+from public_site.materials_page import render_material_category_page, render_materials_page, render_other_category_page
 
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = Path(__file__).resolve().parent / "static"
 service = PublicDataService()
+materials_service = MaterialsDataService(public_service=service)
 
 FIELDS = (
     ("chemical-engineering", "化学工程", "Chemical Engineering", "过程强化、反应工程与规模化制造"),
@@ -44,7 +46,7 @@ def nav(active: str, query: str = "") -> str:
 
 
 def page(title: str, body: str, active: str = "", query: str = "") -> HTMLResponse:
-    return HTMLResponse(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="中国前沿科技融资热点研究平台"><link rel="icon" href="/favicon.ico"><title>{esc(title)} · 中国前沿科技融资热点雷达</title><link rel="stylesheet" href="/static/site.css"><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script></head><body>{nav(active,query)}<main>{body}</main><footer><div><b>中国前沿科技融资热点雷达</b><p>当前分类Release分别展示正式事件、A类候选与B类候选，候选状态不代表人工确认。</p></div><a href="/methodology">数据口径与证据规则</a></footer><script>if(window.lucide)lucide.createIcons();</script></body></html>''')
+    return HTMLResponse(f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="中国前沿科技融资热点研究平台"><link rel="icon" href="/favicon.ico"><title>{esc(title)} · 中国前沿科技融资热点雷达</title><link rel="stylesheet" href="/static/site.css?v=20261207-materials-v2"><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script></head><body>{nav(active,query)}<main>{body}</main><footer><div><b>中国前沿科技融资热点雷达</b><p>当前分类Release分别展示正式事件、A类候选与B类候选，候选状态不代表人工确认。</p></div><a href="/methodology">数据口径与证据规则</a></footer><script>if(window.lucide)lucide.createIcons();</script></body></html>''')
 
 
 def metric(label: str, icon: str, value: str | None, href: str = "", detail: str = "") -> str:
@@ -344,9 +346,54 @@ async def materials(request: Request) -> HTMLResponse:
         days = int(request.query_params.get("window", "30"))
     except ValueError:
         days = 30
-    if days not in {30, 90}:
+    if days not in {30, 90, 365}:
         days = 30
-    return page("材料融资热点雷达", render_materials_page(days), "/materials")
+    dimension = request.query_params.get("dimension", "material")
+    if dimension not in {"material", "application"}:
+        dimension = "material"
+    try:
+        selected_page = max(1, int(request.query_params.get("page", "1")))
+    except ValueError:
+        selected_page = 1
+    return page(
+        "材料融资热点雷达",
+        render_materials_page(materials_service.window(days, dimension), selected_page),
+        "/materials",
+    )
+
+
+async def material_category_detail(request: Request) -> HTMLResponse:
+    try:
+        days = int(request.query_params.get("window", "30"))
+    except ValueError:
+        days = 30
+    if days not in {30, 90, 365}:
+        days = 30
+    category_id = request.path_params["category_id"]
+    inferred_dimension = "application" if category_id.startswith("APP-") else "material"
+    dimension = request.query_params.get("dimension", inferred_dimension)
+    if dimension not in {"material", "application"} or not category_id.startswith("APP-" if dimension == "application" else "MAT-"):
+        dimension = inferred_dimension
+    data = materials_service.window(days, dimension)
+    if category_id in {"MAT-OTHER", "APP-OTHER"}:
+        return page(
+            "其他材料融资事件",
+            render_other_category_page(data, category_id),
+            "/materials",
+        )
+    try:
+        detail = materials_service.category_detail(days, dimension, category_id)
+    except MaterialsDataError:
+        return page(
+            "材料分类不存在",
+            f'<div class="page-shell subpage"><h1>材料分类不存在</h1><p class="lede">请返回材料分类首页重新选择。</p><a href="/materials?window={days}&amp;dimension={dimension}">返回材料分类首页</a></div>',
+            "/materials",
+        )
+    return page(
+        str(detail["node"]["category_name"]),
+        render_material_category_page(detail),
+        "/materials",
+    )
 
 
 def listing(title: str, kicker: str, intro: str, empty_title: str, active: str) -> HTMLResponse:
@@ -546,6 +593,6 @@ async def funding_records_api(request: Request):
     }, headers={"Cache-Control": "public, max-age=300"})
 
 
-routes=[Route("/",home),Route("/materials",materials),Route("/api/monthly-capital-flow",monthly_capital_flow_api),Route("/api/capital-flow",capital_window_api),Route("/api/funding-records",funding_records_api),Route("/favicon.ico",favicon),Route("/taxonomy",taxonomy),Route("/industries/{industry_id}",industry_detail),Route("/fields",fields),Route("/fields/{field_id}",field_detail),Route("/themes/{topic_id}",theme_detail),Route("/tracks",tracks),Route("/tracks/{topic_id}",track_detail),Route("/emerging",emerging),Route("/companies",companies),Route("/companies/repeated",repeated_companies),Route("/companies/multiple-fundings",multiple_funding_companies),Route("/companies/{company_id}",company_detail),Route("/investors",investors),Route("/investors/{investor_id}",investor_detail),Route("/events",events),Route("/events/{event_id}",event_detail),Route("/methodology",methodology),Route("/search",search)]
+routes=[Route("/",home),Route("/materials",materials),Route("/materials/categories/{category_id}",material_category_detail),Route("/api/monthly-capital-flow",monthly_capital_flow_api),Route("/api/capital-flow",capital_window_api),Route("/api/funding-records",funding_records_api),Route("/favicon.ico",favicon),Route("/taxonomy",taxonomy),Route("/industries/{industry_id}",industry_detail),Route("/fields",fields),Route("/fields/{field_id}",field_detail),Route("/themes/{topic_id}",theme_detail),Route("/tracks",tracks),Route("/tracks/{topic_id}",track_detail),Route("/emerging",emerging),Route("/companies",companies),Route("/companies/repeated",repeated_companies),Route("/companies/multiple-fundings",multiple_funding_companies),Route("/companies/{company_id}",company_detail),Route("/investors",investors),Route("/investors/{investor_id}",investor_detail),Route("/events",events),Route("/events/{event_id}",event_detail),Route("/methodology",methodology),Route("/search",search)]
 app=Starlette(debug=False,routes=routes)
 app.mount("/static",StaticFiles(directory=STATIC),name="static")
