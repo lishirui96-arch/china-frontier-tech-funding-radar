@@ -19,8 +19,8 @@ class MaterialsDataError(RuntimeError):
 class MaterialsDataService:
     WINDOWS = {30, 90, 365}
     DIMENSIONS = {"material", "application"}
-    EVENTS_FILE = "MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V4.csv"
-    MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V4.csv"
+    EVENTS_FILE = "MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V5.csv"
+    MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V5.csv"
     TAXONOMY_FILE = "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     MATERIAL_TREE_FILE = "MATERIALS_TAXONOMY_1207_V2_MATERIAL.json"
     VALID_CLASSIFIED_STATUSES = {
@@ -176,6 +176,7 @@ class MaterialsDataService:
         taxonomy: list[dict[str, str]],
         rows: list[dict[str, str]],
         dimension: str,
+        category_event_ids: dict[str, set[str]] | None = None,
     ) -> list[dict[str, Any]]:
         nodes = [row for row in taxonomy if row["taxonomy_dimension"] == dimension]
         by_parent: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -187,15 +188,19 @@ class MaterialsDataService:
         def build(node: dict[str, str]) -> dict[str, Any]:
             category_id = node["category_id"]
             level = int(node["category_level"])
-            event_rows = [
-                row for row in rows
-                if self._reliable(row, dimension)
-                and category_id in {
-                    row.get(f"{dimension}_l1_id", ""),
-                    row.get(f"{dimension}_l2_id", ""),
-                    row.get(f"{dimension}_l3_id", ""),
-                }
-            ]
+            if category_event_ids is None:
+                event_rows = [
+                    row for row in rows
+                    if self._reliable(row, dimension)
+                    and category_id in {
+                        row.get(f"{dimension}_l1_id", ""),
+                        row.get(f"{dimension}_l2_id", ""),
+                        row.get(f"{dimension}_l3_id", ""),
+                    }
+                ]
+            else:
+                selected_ids = category_event_ids.get(category_id, set())
+                event_rows = [row for row in rows if row["stable_event_id"] in selected_ids]
             return {
                 "category_id": category_id,
                 "parent_id": node.get("parent_id", ""),
@@ -229,7 +234,7 @@ class MaterialsDataService:
             f"{dimension}_confidence", f"{dimension}_evidence", f"{dimension}_classification_status",
             "business_role", "classification_basis_type", "material_provisional",
         })
-        event_by_id = self._unique(rows, "stable_event_id", "V4 classified events")
+        event_by_id = self._unique(rows, "stable_event_id", "V5 classified events")
         try:
             data_as_of = max(date.fromisoformat(row["date"]) for row in event_by_id.values())
         except (KeyError, ValueError) as exc:
@@ -246,13 +251,46 @@ class MaterialsDataService:
         denominator = len(classified) + len(pending) + len(boundary)
 
         taxonomy = self._read_taxonomy()
+        node_by_id = {
+            node["category_id"]: node for node in taxonomy if node["taxonomy_dimension"] == dimension
+        }
         l1_nodes = sorted(
             (node for node in taxonomy if node["taxonomy_dimension"] == dimension and node["category_level"] == "1"),
             key=lambda node: int(node["display_order"]),
         )
+        reliable_ids = {row["stable_event_id"] for row in classified}
+        category_event_ids: dict[str, set[str]] = defaultdict(set)
+        for row in classified:
+            event_id = row["stable_event_id"]
+            for level in (1, 2, 3):
+                category_id = row.get(f"{dimension}_l{level}_id", "")
+                if category_id:
+                    category_event_ids[category_id].add(event_id)
+
+        if dimension == "material":
+            mapping_rows = self._read_csv(self.MAPPING_FILE, {
+                "stable_event_id", "taxonomy_dimension", "category_id", "mapping_type", "mapping_status",
+            })
+            for mapping in mapping_rows:
+                if (
+                    mapping["taxonomy_dimension"] != dimension
+                    or mapping["mapping_type"] != "secondary"
+                    or mapping["mapping_status"] not in self.VALID_CLASSIFIED_STATUSES
+                    or mapping["stable_event_id"] not in reliable_ids
+                    or mapping["category_id"] not in node_by_id
+                ):
+                    continue
+                event_id = mapping["stable_event_id"]
+                current = node_by_id[mapping["category_id"]]
+                while current:
+                    category_event_ids[current["category_id"]].add(event_id)
+                    parent_id = current.get("parent_id", "")
+                    current = node_by_id.get(parent_id) if parent_id else None
+
         stats: list[dict[str, Any]] = []
         for node in l1_nodes:
-            grouped = [row for row in classified if row[f"{dimension}_l1_id"] == node["category_id"]]
+            grouped_ids = category_event_ids.get(node["category_id"], set())
+            grouped = [event_by_id[event_id] for event_id in grouped_ids]
             stats.append({
                 "category_id": node["category_id"],
                 "display_order": int(node["display_order"]),
@@ -304,8 +342,10 @@ class MaterialsDataService:
                 "latest_date": max(row["date"] for row in item_rows),
             })
         rounds_by_l1: dict[str, Counter[str]] = defaultdict(Counter)
-        for row in classified:
-            rounds_by_l1[row[f"{dimension}_l1_id"]][row.get("round", "待披露")] += 1
+        for node in l1_nodes:
+            for event_id in category_event_ids.get(node["category_id"], set()):
+                row = event_by_id[event_id]
+                rounds_by_l1[node["category_id"]][row.get("round", "待披露")] += 1
         hot_tracks = [{
             **item,
             "representative_companies": "",
@@ -329,7 +369,7 @@ class MaterialsDataService:
             "unique_company_count": len({row["company_id"] for row in classified + pending + boundary}),
             "source_unique_company_count": len({row["company_id"] for row in visible}),
             "primary_category_statistics": stats,
-            "taxonomy_tree": self._taxonomy_tree(taxonomy, visible, dimension),
+            "taxonomy_tree": self._taxonomy_tree(taxonomy, visible, dimension, category_event_ids),
             "other_groups": groups,
             "financing_events": financing_events,
             # Compatibility fields for the current page; Task 5 can consume the new fields directly.
@@ -350,7 +390,7 @@ class MaterialsDataService:
             "hot_tracks": hot_tracks,
             "latest_events": financing_events,
             "review_queue_count": len(other_rows),
-            "methodology": "事件按stable_event_id去重；明确排除事件仅作观察，不进入图表分母；其他由待分类与材料边界待核验两个互斥集合组成。统计范围包含材料研发、生产、加工及相关设备、检测、技术服务和具有明确材料产业链关联的企业。",
+            "methodology": "事件总数按stable_event_id去重；材料类别采用多标签统计，同一事件有多个明确材料类别时在各类别分别计1次，因此类别计数之和可大于事件总数。明确排除事件仅作观察，不进入图表分母；其他由待分类与材料边界待核验两个互斥集合组成。统计范围包含材料研发、生产、加工及相关设备、检测、技术服务和具有明确材料产业链关联的企业。",
         }
         return result
 

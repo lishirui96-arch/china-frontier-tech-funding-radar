@@ -84,6 +84,7 @@
 app/                 Streamlit内部审核站（8510）
 public_site/         Starlette公开展示站（8511）
 funding_radar/       数据库、抽取、去重、分类和服务层
+classification_basis/ 材料融资分类依据、分类树、证据、映射和后续更新规则
 migrations/          V1至V17增量数据库迁移
 scripts/             数据导入、审计、分类、Release和验收脚本
 docs/                各阶段报告、CSV和Excel交付物
@@ -91,6 +92,10 @@ tests/               数据完整性、服务、内部站和公开站测试
 ```
 
 本地数据库、备份、运行日志、缓存和密钥不进入Git仓库。
+
+## 材料融资分类依据
+
+材料融资后续新增事件统一以 [`classification_basis/`](classification_basis/README.md) 为正式分类依据。当前基准为V5多标签分类：事件总数按`stable_event_id`去重，同一事件涉及多个明确材料类别时，各类别分别计1次。新增事件必须同步维护证据、primary/secondary映射、待分类审核记录和版本化事件主表，不得在网页中硬编码统计结果。
 
 ## 本地运行
 

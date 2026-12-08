@@ -163,7 +163,7 @@ def render_materials_page(data: dict, page: int = 1) -> str:
         <article class="materials-panel material-distribution">
           <h2>各{dimension_label}类型融资事件次数与占比 <small>{data['chart_denominator']}起图表样本（近{days}天）</small></h2>
           <div class="material-bar-list">{distribution_rows(data)}</div>
-          <p class="materials-method-note">正式类别按事件数从高到低排列，“其他”固定在末行。统计包含待分类及材料边界待核验候选，不含明确排除事件；柱长按当前最大事件数计算，右侧占比按图表分母计算。统计范围包含材料研发、生产、加工及相关设备、检测、技术服务和具有明确材料产业链关联的企业。</p>
+          <p class="materials-method-note">正式类别按事件数从高到低排列，“其他”固定在末行。事件总数按stable_event_id去重；按材料统计采用多标签口径，同一事件涉及多个明确材料类别时在各类别分别计1次，因此类别数之和可能大于事件总数。统计包含待分类及材料边界待核验候选，不含明确排除事件；柱长按当前最大事件数计算，右侧占比按图表分母计算。统计范围包含材料研发、生产、加工及相关设备、检测、技术服务和具有明确材料产业链关联的企业。</p>
         </article>
         <article class="materials-panel material-hot material-hot-side material-category-navigation">
           <h2><i data-lucide="layers-3"></i>近期热点{dimension_label}赛道</h2>
@@ -224,7 +224,7 @@ def render_material_category_page(detail: dict) -> str:
         <div class="material-taxonomy-list">{children}</div>
       </section>
       {refinement}
-      {detail_event_section('主分类融资事件', detail['primary_events'], '仅展示当前分类路径下的primary主分类事件。')}
+      {detail_event_section('分类关联融资事件', detail['primary_events'], '展示计入当前分类统计的事件；材料维度包含主分类及明确的多标签分类。')}
       {secondary}
     </div>'''
 

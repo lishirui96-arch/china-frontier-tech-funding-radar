@@ -7,11 +7,23 @@ from funding_radar.materials_service import MaterialsDataService
 
 ROOT = Path(__file__).resolve().parents[1]
 MATERIALS_DIR = ROOT / "work" / "materials"
+CLASSIFICATION_BASIS_DIR = ROOT / "classification_basis"
 
 
 @pytest.fixture(scope="module")
 def service() -> MaterialsDataService:
     return MaterialsDataService(MATERIALS_DIR)
+
+
+@pytest.mark.parametrize("runtime,canonical", [
+    ("MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V5.csv", "datasets/MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V5.csv"),
+    ("MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V5.csv", "mappings/MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V5.csv"),
+    ("MATERIALS_V5_MULTILABEL_CLASSIFICATION_AUDIT.csv", "evidence/MATERIALS_V5_MULTILABEL_CLASSIFICATION_AUDIT.csv"),
+    ("MATERIALS_V5_REMAINING_UNCLASSIFIED.csv", "reviews/MATERIALS_V5_REMAINING_UNCLASSIFIED.csv"),
+    ("build_materials_v5_multilabel.py", "scripts/build_materials_v5_multilabel.py"),
+])
+def test_canonical_classification_basis_matches_runtime_files(runtime, canonical):
+    assert (MATERIALS_DIR / runtime).read_bytes() == (CLASSIFICATION_BASIS_DIR / canonical).read_bytes()
 
 
 @pytest.mark.parametrize("days", [30, 90, 365])
@@ -20,7 +32,11 @@ def test_six_window_dimension_combinations_reconcile(service, days, dimension, c
     result = service.window(days, dimension)
     stats = result["primary_category_statistics"]
     assert len(stats) == category_count
-    assert sum(item["event_count"] for item in stats) == result["chart_denominator"]
+    category_total = sum(item["event_count"] for item in stats)
+    if dimension == "material":
+        assert category_total >= result["chart_denominator"]
+    else:
+        assert category_total == result["chart_denominator"]
     assert result["chart_denominator"] + result["out_of_scope_event_count"] == result["source_event_count"]
     assert result["other_event_count"] == stats[-1]["event_count"]
     assert len({event_id for item in stats for event_id in item["event_ids"]}) == result["chart_denominator"]
@@ -68,9 +84,9 @@ def test_taxonomy_tree_retains_all_formal_nodes(service):
     assert len([node for node in application if node["category_level"] == 1]) == 13
 
 
-def test_v4_sources_and_statuses_are_active(service):
-    assert service.EVENTS_FILE.endswith("_V4.csv")
-    assert service.MAPPING_FILE.endswith("_V4.csv")
+def test_v5_sources_and_statuses_are_active(service):
+    assert service.EVENTS_FILE.endswith("_V5.csv")
+    assert service.MAPPING_FILE.endswith("_V5.csv")
     assert service.TAXONOMY_FILE == "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     result = service.window(365, "material")
     formal_ids = {
@@ -84,12 +100,24 @@ def test_v4_sources_and_statuses_are_active(service):
     assert "ed5ef809-c6cc-5fb4-a453-e9a826ccbbfb" in formal_ids  # task 7 related evidence
 
 
-def test_v4_task7_statuses_and_provisional_flags(service):
+def test_v5_retains_task7_statuses_and_provisional_flags(service):
     result = service.window(365, "material")
     events = {row["stable_event_id"]: row for row in result["financing_events"]}
     assert events["255aeee6-6831-5013-8053-ea0af163aad2"]["classification_basis_type"] == "direct"
     assert events["ed5ef809-c6cc-5fb4-a453-e9a826ccbbfb"]["business_role"] == "material_manufacturer"
     assert events["bba37a65-4789-5a64-a03d-42b00bfe8456"]["material_provisional"] == "yes"
+
+
+def test_material_multilabel_events_count_in_each_confirmed_category(service):
+    result = service.window(365, "material")
+    stats = {row["category_id"]: set(row["event_ids"]) for row in result["primary_category_statistics"]}
+    fengrui = "d58002ef-abc7-5d84-b69d-c90675576342"
+    yifeide = "de12cf6c-9259-5457-871f-214a4965a5bb"
+    shengui = "d5b15fff-53b7-5ee9-bb8a-0b0ae9fdf411"
+    assert fengrui in stats["MAT-02"] and fengrui in stats["MAT-04"]
+    assert yifeide in stats["MAT-01"] and yifeide in stats["MAT-02"] and yifeide in stats["MAT-04"]
+    assert shengui in stats["MAT-04"] and shengui in stats["MAT-05"]
+    assert sum(row["event_count"] for row in result["primary_category_statistics"]) > result["chart_denominator"]
 
 
 def test_named_semantic_corrections(service):

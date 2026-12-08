@@ -18,13 +18,13 @@ EXPECTED = {
     (30, "application"): (31, 13, 18, 0, 31),
     (90, "material"): (131, 126, 4, 1, 130),
     (90, "application"): (131, 62, 68, 1, 130),
-    (365, "material"): (560, 531, 27, 2, 558),
-    (365, "application"): (560, 224, 334, 2, 558),
+    (365, "material"): (560, 537, 21, 2, 558),
+    (365, "application"): (560, 225, 333, 2, 558),
 }
 
 
 @pytest.mark.parametrize("days,dimension", EXPECTED)
-def test_all_six_filter_combinations_render_from_v4(days, dimension):
+def test_all_six_filter_combinations_render_from_v5(days, dimension):
     response = client.get(f"/materials?window={days}&dimension={dimension}")
     assert response.status_code == 200
     assert f'data-window="{days}"' in response.text
@@ -74,7 +74,8 @@ def test_service_baseline_and_chart_reconciliation(days, dimension):
         data["source_event_count"], data["classified_event_count"], data["other_event_count"],
         data["out_of_scope_event_count"], data["chart_denominator"],
     ) == (source, classified, other, excluded, denominator)
-    assert sum(row["event_count"] for row in data["primary_category_statistics"]) == denominator
+    category_total = sum(row["event_count"] for row in data["primary_category_statistics"])
+    assert category_total >= denominator if dimension == "material" else category_total == denominator
     assert denominator + excluded == source
 
 
@@ -99,7 +100,7 @@ def test_first_second_and_third_level_category_routes(category_id, dimension, na
     assert f"<h1>{name}</h1>" in response.text
     assert 'data-window="365"' in response.text
     assert f'data-dimension="{dimension}"' in response.text
-    assert "主分类融资事件" in response.text
+    assert "分类关联融资事件" in response.text
 
 
 def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
@@ -112,8 +113,8 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
-    ("material", "MAT-OTHER", 0, 27, 2, 29, 27),
-    ("application", "APP-OTHER", 307, 27, 2, 336, 334),
+    ("material", "MAT-OTHER", 0, 21, 2, 23, 21),
+    ("application", "APP-OTHER", 312, 21, 2, 335, 333),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
