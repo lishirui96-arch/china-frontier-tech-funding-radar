@@ -173,7 +173,9 @@ def application_event_mapping_panel(detail: dict) -> str:
     labels = "".join(
         f'''<li><a href="/materials/categories/{esc(row['category_id'])}?window=365&amp;dimension=application">
         <b>{esc(row['category_name'])}</b><small>一级：{esc(row.get('l1_name') or '未细分')}；二级：{esc(row.get('l2_name') or '未细分')}；三级：{esc(row.get('l3_name') or '未细分')}</small></a>
-        <span class="material-status-tag">{'主次待确认' if row.get('primary_pending_confirmation') == 'yes' else esc(row.get('mapping_type'))}</span></li>'''
+        <span class="material-status-tag">{'合理推断，待进一步验证' if row.get('verification_status') == 'provisional_classification' else ('主次待确认' if row.get('primary_pending_confirmation') == 'yes' else esc(row.get('mapping_type')))}</span>
+        <small>置信度：{esc(row.get('classification_confidence') or '—')}；依据：{esc(row.get('classification_basis_type') or '—')}；阶段：{esc(row.get('application_stage') or '—')}</small>
+        {f'<small>推断说明：{esc(row.get("inference_reason"))}</small>' if row.get('inference_reason') else ''}</li>'''
         for row in mappings
     )
     evidence = next((row.get("evidence_url") for row in mappings if row.get("evidence_url")), "")

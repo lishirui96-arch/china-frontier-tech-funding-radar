@@ -15,11 +15,11 @@ service = MaterialsDataService()
 
 EXPECTED = {
     (30, "material"): (31, 30, 1, 0, 31),
-    (30, "application"): (31, 24, 7, 0, 31),
+    (30, "application"): (31, 27, 4, 0, 31),
     (90, "material"): (131, 126, 4, 1, 130),
-    (90, "application"): (131, 110, 20, 1, 130),
+    (90, "application"): (131, 122, 8, 1, 130),
     (365, "material"): (560, 537, 21, 2, 558),
-    (365, "application"): (560, 461, 97, 2, 558),
+    (365, "application"): (560, 529, 29, 2, 558),
 }
 
 
@@ -114,7 +114,7 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
     ("material", "MAT-OTHER", 0, 21, 2, 23, 21),
-    ("application", "APP-OTHER", 97, 0, 2, 99, 97),
+    ("application", "APP-OTHER", 29, 0, 2, 31, 29),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
@@ -279,7 +279,7 @@ def test_task09_target_is_absent_from_other_page():
     response = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
     assert response.status_code == 200
     assert event_id not in response.text
-    assert "当前窗口97起" in response.text
+    assert "当前窗口29起" in response.text
 
 
 @pytest.mark.parametrize("category_id,company,event_id", [
@@ -315,16 +315,30 @@ def test_task12_approved_events_render_and_leave_other(category_id, company, eve
     assert event_id not in other.text
 
 
-@pytest.mark.parametrize("company,event_id", [
-    ("众山精密", "6a5573bd-c68d-53ef-a1db-a7f900a978da"),
-    ("艾拓南方", "7385c8d1-99f8-5649-8873-295d22ab7a44"),
-    ("鸿泰鼎新", "8ba7ce99-63ca-539c-bbab-14edd5cc0fc9"),
+@pytest.mark.parametrize("category_id,company,event_id", [
+    ("APP-14-02", "众山精密", "6a5573bd-c68d-53ef-a1db-a7f900a978da"),
+    ("APP-14", "艾拓南方", "7385c8d1-99f8-5649-8873-295d22ab7a44"),
+    ("APP-14-03", "鸿泰鼎新", "8ba7ce99-63ca-539c-bbab-14edd5cc0fc9"),
 ])
-def test_task12_pending_taxonomy_events_remain_other(company, event_id):
+def test_task13_approved_app14_events_leave_other(category_id, company, event_id):
     other = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
-    assert other.status_code == 200
-    assert company in other.text
-    assert event_id in other.text
+    category = client.get(f"/materials/categories/{category_id}?window=365&dimension=application")
+    assert other.status_code == category.status_code == 200
+    assert company in category.text
+    assert event_id in category.text
+    assert event_id not in other.text
+
+
+@pytest.mark.parametrize("event_id", [
+    "9434cd54-511c-5375-8a18-be400d8f6227",
+    "a4a65ca6-5151-5938-9836-95018bcc0878",
+    "031b6b2f-035d-5b90-85a0-ee341ef56034",
+])
+def test_task13_provisional_events_are_clearly_labelled(event_id):
+    detail = client.get(f"/events/{event_id}")
+    assert detail.status_code == 200
+    assert "合理推断，待进一步验证" in detail.text
+    assert "置信度：C" in detail.text
 
 
 @pytest.mark.parametrize("category_id,company,event_id", [

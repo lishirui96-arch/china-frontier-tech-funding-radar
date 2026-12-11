@@ -100,14 +100,24 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
             assert by_id[node["parent_id"]]["category_level"] == node["category_level"] - 1
 
 
-def test_application_web_reconciles_events_mappings_and_r1_decisions(service):
+def test_application_web_reconciles_task13_confidence_sets(service):
     result = service.window(365, "application")
-    assert result["classified_event_count"] == 461
-    assert result["candidate_classified_event_count"] == 236
-    assert result["other_event_count"] == 97
-    assert result["application_mapping_count"] == 523
-    assert result["multi_application_event_count"] == 55
+    assert result["confirmed_classified_event_count"] == 501
+    assert result["provisional_classified_event_count"] == 28
+    assert result["classified_event_count"] == 529
+    assert result["candidate_classified_event_count"] == 28
+    assert result["other_event_count"] == 29
+    assert result["application_mapping_count"] == 595
+    assert result["multi_application_event_count"] == 58
     assert result["classified_event_count"] + result["other_event_count"] == 558
+
+    confirmed = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "confirmed_classification"}
+    provisional = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "provisional_classification"}
+    other = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    assert not (confirmed & provisional or confirmed & other or provisional & other)
+    assert len(confirmed) == 501
+    assert len(provisional) == 28
+    assert len(other) == 29
 
     other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
     assert "13699212-dee4-5163-a376-9baad86a069d" not in other_ids
@@ -117,11 +127,11 @@ def test_application_web_reconciles_events_mappings_and_r1_decisions(service):
     assert "6e9c9152-32e0-5d2e-8b5c-a998b4e00acf" not in other_ids
 
 
-def test_task12_canonical_application_sources_and_review_outcomes(service):
+def test_task13_canonical_application_sources_and_review_outcomes(service):
     application_dir = CLASSIFICATION_BASIS_DIR / "application"
-    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V2.csv"
-    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V4.csv"
-    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V4.csv"
+    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V3.csv"
+    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V5.csv"
+    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V5.csv"
 
     approved = {
         "4a0248fb-a92a-5ca6-bca7-bb44f84a285f": "APP-11",
@@ -140,12 +150,28 @@ def test_task12_canonical_application_sources_and_review_outcomes(service):
         assert detail is not None
         assert {row["category_id"] for row in detail["mappings"]} == {category_id}
 
-    pending_taxonomy_ids = {
+    approved_app14_ids = {
         "6a5573bd-c68d-53ef-a1db-a7f900a978da",
         "7385c8d1-99f8-5649-8873-295d22ab7a44",
         "8ba7ce99-63ca-539c-bbab-14edd5cc0fc9",
     }
-    assert pending_taxonomy_ids <= other_ids
+    assert approved_app14_ids.isdisjoint(other_ids)
+    assert service.application_event_detail("8ba7ce99-63ca-539c-bbab-14edd5cc0fc9")["mappings"][0]["category_id"] == "APP-14-03"
+
+
+@pytest.mark.parametrize("event_id", [
+    "9434cd54-511c-5375-8a18-be400d8f6227",
+    "a4a65ca6-5151-5938-9836-95018bcc0878",
+    "031b6b2f-035d-5b90-85a0-ee341ef56034",
+])
+def test_task13_provisional_mapping_metadata(service, event_id):
+    detail = service.application_event_detail(event_id)
+    assert detail is not None
+    assert detail["event"]["verification_status"] == "provisional_classification"
+    assert detail["event"]["classification_confidence"] == "C"
+    assert detail["event"]["provisional_classification"] == "yes"
+    assert detail["event"]["classification_basis_type"] == "reasonable_application_inference"
+    assert detail["event"]["inference_reason"]
 
 
 def test_task09_target_has_two_verified_pending_primary_mappings_and_left_other(service):

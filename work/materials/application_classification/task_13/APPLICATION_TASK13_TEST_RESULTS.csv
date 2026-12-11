@@ -1,0 +1,10 @@
+﻿test_scope,result,details
+task13_data_validation,PASS,97 events independently reviewed; required decision fields complete
+event_set_reconciliation,PASS,501 confirmed + 28 provisional + 29 Other = 558; sets mutually exclusive
+mapping_reconciliation,PASS,595 active mappings; 529 mapped events; 58 multi-application events
+duplicate_pair_regression,PASS,Only the three historical duplicate event-category pairs remain
+taxonomy_approval_scope,PASS,"Only APP-14, APP-14-02 and APP-14-03 changed to approved; 310 nodes retained"
+boundary_review,PASS,"All 19 boundary events reviewed: 13 confirmed material-chain, 6 remain pending"
+material_dimension_regression,PASS,Canonical material V5 equality tests passed; no material V5 file changes
+materials_specialized_pytest,PASS,113 passed
+full_pytest,PASS,"218 passed, 1 deprecation warning"

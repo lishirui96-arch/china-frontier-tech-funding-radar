@@ -1,0 +1,4 @@
+﻿category_id,category_name,category_path,prior_status,new_status,approval_scope,approval_reason,overlap_review,approval_date
+APP-14,消费与生活应用材料,消费与生活应用材料,pending_human_approval,approved,task13_special_review,消费与生活应用材料具有独立下游边界，可承接消费健康、纺织及柔性电子材料，不与医疗植入、汽车或半导体节点重复。,与APP-01电子材料、APP-08交通材料和APP-09医疗植入材料按终端场景区分；不替代这些现有节点。,2026-12-11
+APP-14-02,智能穿戴与柔性电子材料,消费与生活应用材料 > 智能穿戴与柔性电子材料,pending_human_approval,approved,task13_special_review,节点限定智能穿戴与柔性电子材料；众山精密和载诚科技证据支持消费电子或柔性导电材料应用。,与APP-01电子材料、APP-08交通材料和APP-09医疗植入材料按终端场景区分；不替代这些现有节点。,2026-12-11
+APP-14-03,皮革、纺织与时尚材料,消费与生活应用材料 > 皮革、纺织与时尚材料,pending_human_approval,approved,task13_special_review,节点限定皮革、纺织与时尚材料；Lyocell纤维、化学纤维和菌皮材料证据支持该边界。,与APP-01电子材料、APP-08交通材料和APP-09医疗植入材料按终端场景区分；不替代这些现有节点。,2026-12-11

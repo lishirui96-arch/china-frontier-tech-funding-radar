@@ -24,9 +24,9 @@ class MaterialsDataService:
     MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V5.csv"
     TAXONOMY_FILE = "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     MATERIAL_TREE_FILE = "MATERIALS_TAXONOMY_1207_V2_MATERIAL.json"
-    APPLICATION_WEB_TAXONOMY_FILE = APPLICATION_DATA_DIR / "APPLICATION_TAXONOMY_V2.csv"
-    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V4.csv"
-    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V4.csv"
+    APPLICATION_WEB_TAXONOMY_FILE = APPLICATION_DATA_DIR / "APPLICATION_TAXONOMY_V3.csv"
+    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V5.csv"
+    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V5.csv"
     VALID_CLASSIFIED_STATUSES = {
         "classified_l1", "classified_l2", "classified_l3",
         "classified_direct", "classified_related", "classified_inferred",
@@ -147,7 +147,7 @@ class MaterialsDataService:
         source_url = MaterialsDataService._source_url(row)
         evidence_url = row.get("external_evidence_source_url", "")
         business_role = row.get("business_role", "")
-        basis_type = row.get("classification_basis_type", "")
+        basis_type = classification.get("classification_basis_type") or row.get("classification_basis_type", "")
         return {
             "stable_event_id": row["stable_event_id"],
             "company_id": row["company_id"],
@@ -183,10 +183,23 @@ class MaterialsDataService:
             "audit_label": group or "已分类",
             "needs_review": bool(group and group != "不纳入材料统计"),
             "review_warnings": [row.get("material_boundary_reason", "") or row.get(f"{dimension}_evidence", "")] if group else [],
-            "business_role": business_role,
-            "business_role_label": MaterialsDataService.BUSINESS_ROLE_LABELS.get(business_role, ""),
+            "business_role": classification.get("business_role") or business_role,
+            "business_role_label": MaterialsDataService.BUSINESS_ROLE_LABELS.get(
+                classification.get("business_role") or business_role, ""
+            ),
             "classification_basis_type": basis_type,
-            "classification_basis_label": MaterialsDataService.CLASSIFICATION_BASIS_LABELS.get(basis_type, ""),
+            "classification_basis_label": {
+                "direct_application": "直接应用分类",
+                "industry_chain_application": "产业链相关应用分类",
+                "reasonable_application_inference": "合理推断分类",
+            }.get(basis_type, MaterialsDataService.CLASSIFICATION_BASIS_LABELS.get(basis_type, "")),
+            "classification_confidence": classification.get("classification_confidence", ""),
+            "verification_status": classification.get("verification_status", ""),
+            "application_stage": classification.get("application_stage", ""),
+            "inference_reason": classification.get("inference_reason", ""),
+            "provisional_classification": classification.get("provisional_classification", "no"),
+            "classification_evidence_url": classification.get("evidence_url") or evidence_url,
+            "classification_evidence_excerpt": classification.get("evidence_excerpt", ""),
             "material_provisional": row.get("material_provisional", "no"),
             "application_mapping_type": classification.get("mapping_type", ""),
             "primary_pending_confirmation": classification.get("primary_pending_confirmation", "no"),
@@ -216,6 +229,15 @@ class MaterialsDataService:
             "mapping_type": mapping["mapping_type"],
             "primary_pending_confirmation": mapping.get("primary_pending_confirmation", "no"),
             "mapping_count": str(mapping_count),
+            "classification_confidence": mapping.get("classification_confidence", ""),
+            "classification_basis_type": mapping.get("classification_basis_type", ""),
+            "verification_status": mapping.get("verification_status", ""),
+            "application_stage": mapping.get("application_stage", ""),
+            "inference_reason": mapping.get("inference_reason", ""),
+            "provisional_classification": mapping.get("provisional_classification", "no"),
+            "evidence_url": mapping.get("evidence_url", ""),
+            "evidence_excerpt": mapping.get("evidence_excerpt", ""),
+            "business_role": mapping.get("business_role", ""),
         }
 
     def _taxonomy_tree(
@@ -292,6 +314,9 @@ class MaterialsDataService:
         mappings = self._read_application_csv(self.APPLICATION_WEB_MAPPING_FILE, {
             "stable_event_id", "category_id", "category_path", "mapping_type", "mapping_status",
             "display_active", "candidate_scope", "primary_pending_confirmation",
+            "classification_confidence", "classification_basis_type", "verification_status",
+            "application_stage", "inference_reason", "provisional_classification",
+            "evidence_url", "evidence_excerpt", "business_role",
         })
         active_mappings = [
             row for row in mappings
@@ -312,6 +337,11 @@ class MaterialsDataService:
         excluded = [row for row in visible if row["material_boundary_status"] == "out_of_scope"]
         effective = [row for row in visible if row["material_boundary_status"] != "out_of_scope"]
         classified = [row for row in effective if row["stable_event_id"] in mappings_by_event]
+        provisional_ids = {
+            event_id for event_id, items in mappings_by_event.items()
+            if any(item.get("verification_status") == "provisional_classification" for item in items)
+        }
+        confirmed_ids = set(mappings_by_event) - provisional_ids
         other_source = self._read_application_csv(self.APPLICATION_WEB_OTHER_FILE, {
             "stable_event_id", "unclassified_reason_code", "unclassified_reason", "display_group",
         })
@@ -400,9 +430,7 @@ class MaterialsDataService:
         } for item in distribution]
 
         multi_ids = {event_id for event_id, items in mappings_by_event.items() if len(items) > 1}
-        candidate_ids = {
-            row["stable_event_id"] for row in active_mappings if row["candidate_scope"] != "formal_v5"
-        }
+        candidate_ids = provisional_ids
         return {
             "status": "ready", "window": days, "dimension": "application",
             "coverage_start": start.isoformat(), "coverage_end": data_as_of.isoformat(),
@@ -410,6 +438,8 @@ class MaterialsDataService:
             "included_material_event_count": sum(row["material_boundary_status"] == "included_material" for row in visible),
             "pending_boundary_event_count": sum(row["material_boundary_status"] == "pending_boundary_review" for row in visible),
             "out_of_scope_event_count": len(excluded), "classified_event_count": len(classified),
+            "confirmed_classified_event_count": len(confirmed_ids & visible_ids),
+            "provisional_classified_event_count": len(provisional_ids & visible_ids),
             "candidate_classified_event_count": len(candidate_ids), "other_event_count": len(pending),
             "chart_denominator": denominator, "application_mapping_count": len(active_mappings),
             "multi_application_event_count": len(multi_ids),
@@ -423,13 +453,16 @@ class MaterialsDataService:
             "coverage_status": f"数据截至{data_as_of.isoformat()}；窗口按自然日首尾均包含。",
             "metrics": {
                 "candidate_event_count": denominator, "company_count": len({row["company_id"] for row in effective}),
-                "classified_event_count": len(classified), "pending_review_count": len(pending),
+                "classified_event_count": len(classified),
+                "confirmed_classified_event_count": len(confirmed_ids & visible_ids),
+                "provisional_classified_event_count": len(provisional_ids & visible_ids),
+                "pending_review_count": len(pending),
                 "covered_topic_count": sum(item["event_count"] > 0 for item in stats[:-1]),
                 "taxonomy_topic_count": len(application_nodes),
             },
             "distribution": distribution, "hot_tracks": hot_tracks, "latest_events": financing_events,
             "review_queue_count": len(pending),
-            "methodology": "应用分类事件按stable_event_id去重，分类映射按标签计数；同一事件可在多个应用节点展示，但独立融资事件只计1次。R1仅retain_verified进入展示，pending_evidence与reject_mapping保留审计但不计入分类。其他（待进一步分类）是展示分组，不是虚拟分类节点。",
+            "methodology": "应用分类事件按stable_event_id去重。S/A/B级进入正式分类，C级合理推断进入暂定分类并明确标识，D级继续保留Other；三个事件集合互斥。同一事件可在多个应用节点展示，但独立融资事件只计1次。",
         }
 
     def window(self, days: int = 30, dimension: str = "material") -> dict[str, Any]:
@@ -700,7 +733,9 @@ class MaterialsDataService:
             row for row in self._read_application_csv(self.APPLICATION_WEB_MAPPING_FILE, {
                 "stable_event_id", "category_id", "category_name", "category_path", "category_level",
                 "mapping_type", "display_active", "evidence_url", "evidence_excerpt", "evidence_level",
-                "primary_pending_confirmation",
+                "primary_pending_confirmation", "classification_confidence", "classification_basis_type",
+                "verification_status", "application_stage", "inference_reason", "provisional_classification",
+                "business_role",
             })
             if row["stable_event_id"] == event_id
             and row["display_active"] == "yes"
@@ -714,7 +749,8 @@ class MaterialsDataService:
                 "l3_id": hierarchy["l3_id"], "l3_name": hierarchy["l3_name"],
             })
         mappings.sort(key=lambda row: (-int(row["category_level"]), row["category_id"]))
-        return {"event": self._event_view(event, "application"), "mappings": mappings}
+        preferred = mappings[0] if mappings else {}
+        return {"event": self._event_view(event, "application", classification=preferred), "mappings": mappings}
 
     def _application_category_detail(self, days: int, category_id: str) -> dict[str, Any]:
         data = self._application_window(days)

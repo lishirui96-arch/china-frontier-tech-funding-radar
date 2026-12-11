@@ -1,11 +1,15 @@
 {
-  "version": "task12-v4",
+  "version": "task13-v5",
   "published_date": "2026-12-11",
   "effective_events": 558,
-  "classified_events": 461,
-  "other_events": 97,
-  "active_mappings": 523,
+  "confirmed_classified_events": 501,
+  "provisional_classified_events": 28,
+  "other_events": 29,
+  "active_mappings": 595,
+  "multi_application_events": 58,
   "taxonomy_nodes": 310,
-  "source_task": "work/materials/application_classification/task_12",
-  "taxonomy_policy": "No pending node was approved; seven events use existing approved parent nodes."
+  "approved_taxonomy_nodes": 298,
+  "source_task": "work/materials/application_classification/task_13",
+  "confidence_policy": "S/A/B are confirmed; C is provisional; D remains Other.",
+  "taxonomy_policy": "APP-14, APP-14-02 and APP-14-03 approved after special boundary review; all other pending nodes unchanged."
 }

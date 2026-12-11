@@ -90,6 +90,8 @@ def distribution_rows(data: dict) -> str:
 def event_status(event: dict) -> str:
     if event.get("other_group"):
         return str(event["other_group"])
+    if event.get("verification_status") == "provisional_classification":
+        return "合理推断，待进一步验证"
     if event.get("primary_pending_confirmation") == "yes":
         return "主分类待确认"
     return "已分类"
@@ -103,6 +105,8 @@ def event_row(event: dict, compact: bool = False) -> str:
     reason = event.get("review_reason") or "—"
     role = event.get("business_role_label") or ""
     basis = event.get("classification_basis_label") or ""
+    confidence = event.get("classification_confidence") or ""
+    inference = event.get("inference_reason") or ""
     evidence_url = event.get("classification_evidence_url") or ""
     role_tag = f'<span class="material-status-tag">{esc(role)}</span>' if role else ""
     multi_tag = '<span class="material-status-tag">多应用</span>' if event.get("application_mapping_count", 0) > 1 else ""
@@ -114,14 +118,15 @@ def event_row(event: dict, compact: bool = False) -> str:
         return f'''<li class="material-detail-event" data-event-id="{esc(event['stable_event_id'])}">
           <div><b>{esc(event['company'])}</b><span class="material-status-tag">{esc(event_status(event))}</span>{role_tag}{multi_tag}</div>
           <p>{esc(event.get('date'))} · {esc(event.get('round') or '未披露')} · {esc(material)}</p>
-          <small>{esc(path)}</small><small>{esc(reason)}</small>{f'<small>分类依据：{esc(basis)}</small>' if basis else ''}
+          <small>{esc(path)}</small><small>{esc(reason)}</small>{f'<small>分类依据：{esc(basis)}；置信度：{esc(confidence)}</small>' if basis else ''}{f'<small>推断说明：{esc(inference)}</small>' if inference else ''}
           <a href="/events/{esc(event['stable_event_id'])}">事件详情<i data-lucide="arrow-up-right"></i></a>
           <a href="{esc(source)}" target="_blank" rel="noopener noreferrer">原始来源<i data-lucide="external-link"></i></a>{evidence_link}
         </li>'''
     return f'''<article class="material-news-card" data-event-id="{esc(event['stable_event_id'])}">
       <div class="material-news-heading"><div><h3>{esc(event['company'])}</h3><span class="material-status-tag">{esc(event_status(event))}</span>{role_tag}{multi_tag}</div><time>{esc(event.get('date'))}</time></div>
       <p class="material-news-product"><b>主营材料/核心产品：</b>{esc(material)}</p>
-      {f'<p class="material-news-product"><b>业务类型：</b>{esc(role)}；分类依据：{esc(basis)}</p>' if role else ''}
+      {f'<p class="material-news-product"><b>业务类型：</b>{esc(role)}；分类依据：{esc(basis)}；置信度：{esc(confidence)}</p>' if role else ''}
+      {f'<p class="material-news-product"><b>推断说明：</b>{esc(inference)}</p>' if inference else ''}
       <p>{esc(summary)}</p>
       <div class="material-news-meta"><span>{esc(event.get('round') or '未披露')}</span><span>{esc(path)}</span>
         <a href="/events/{esc(event['stable_event_id'])}">事件详情<i data-lucide="arrow-up-right"></i></a>
@@ -167,7 +172,7 @@ def render_materials_page(data: dict, page: int = 1) -> str:
       <section class="materials-metrics" aria-label="材料融资核心指标">
         <article><i data-lucide="layers-3"></i><div><span>材料融资及待核验候选事件</span><strong>{data['chart_denominator']} 起</strong><small>不含明确排除事件</small></div></article>
         <article><i data-lucide="building-2"></i><div><span>候选事件涉及企业</span><strong>{data['unique_company_count']} 家</strong><small>按company_id去重</small></div></article>
-        <article><i data-lucide="network"></i><div><span>{classified_label}</span><strong>{data['classified_event_count']} 起</strong><small>{classified_note}</small></div></article>
+        {f'<article><i data-lucide="badge-check"></i><div><span>正式应用分类事件</span><strong>{data["confirmed_classified_event_count"]} 起</strong><small>S/A/B级，经核验分类</small></div></article><article><i data-lucide="scan-search"></i><div><span>暂定应用分类事件</span><strong>{data["provisional_classified_event_count"]} 起</strong><small>合理推断，待进一步验证</small></div></article>' if dimension == 'application' else f'<article><i data-lucide="network"></i><div><span>{classified_label}</span><strong>{data["classified_event_count"]} 起</strong><small>{classified_note}</small></div></article>'}
         <article><i data-lucide="shield-alert"></i><div><span>其他类别事件</span><strong>{data['other_event_count']} 起</strong><small>{other_note}</small></div></article>
       </section>
       <p class="materials-notice">近{days}天数据窗口：{esc(data['coverage_start'])}至{esc(data['coverage_end'])}；来源事件{data['source_event_count']}起，明确排除{data['out_of_scope_event_count']}起。数据截止日：{esc(data['data_as_of'])}。</p>
