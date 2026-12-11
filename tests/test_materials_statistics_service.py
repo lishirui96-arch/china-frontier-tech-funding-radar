@@ -27,7 +27,7 @@ def test_canonical_classification_basis_matches_runtime_files(runtime, canonical
 
 
 @pytest.mark.parametrize("days", [30, 90, 365])
-@pytest.mark.parametrize("dimension, category_count", [("material", 7), ("application", 15)])
+@pytest.mark.parametrize("dimension, category_count", [("material", 7), ("application", 16)])
 def test_six_window_dimension_combinations_reconcile(service, days, dimension, category_count):
     result = service.window(days, dimension)
     stats = result["primary_category_statistics"]
@@ -76,9 +76,9 @@ def test_taxonomy_tree_retains_all_formal_nodes(service):
 
     material = list(flatten(service.window(365, "material")["taxonomy_tree"]))
     application = list(flatten(service.window(365, "application")["taxonomy_tree"]))
-    assert len(material) + len(application) == 464
+    assert len(material) + len(application) == 470
     assert len([node for node in material if node["category_level"] == 1]) == 6
-    assert len([node for node in application if node["category_level"] == 1]) == 14
+    assert len([node for node in application if node["category_level"] == 1]) == 15
 
 
 def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service):
@@ -89,9 +89,9 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 
     nodes = list(flatten(service.window(365, "application")["taxonomy_tree"]))
     by_id = {node["category_id"]: node for node in nodes}
-    assert len(by_id) == 310
+    assert len(by_id) == 316
     assert {level: sum(node["category_level"] == level for node in nodes) for level in (1, 2, 3)} == {
-        1: 14, 2: 59, 3: 237,
+        1: 15, 2: 64, 3: 237,
     }
     for node in nodes:
         if node["category_level"] == 1:
@@ -102,12 +102,12 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 
 def test_application_web_reconciles_task13_confidence_sets(service):
     result = service.window(365, "application")
-    assert result["confirmed_classified_event_count"] == 504
+    assert result["confirmed_classified_event_count"] == 506
     assert result["provisional_classified_event_count"] == 29
-    assert result["classified_event_count"] == 533
+    assert result["classified_event_count"] == 535
     assert result["candidate_classified_event_count"] == 29
-    assert result["other_event_count"] == 25
-    assert result["application_mapping_count"] == 599
+    assert result["other_event_count"] == 23
+    assert result["application_mapping_count"] == 601
     assert result["multi_application_event_count"] == 58
     assert result["classified_event_count"] + result["other_event_count"] == 558
 
@@ -115,9 +115,9 @@ def test_application_web_reconciles_task13_confidence_sets(service):
     provisional = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "provisional_classification"}
     other = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
     assert not (confirmed & provisional or confirmed & other or provisional & other)
-    assert len(confirmed) == 504
+    assert len(confirmed) == 506
     assert len(provisional) == 29
-    assert len(other) == 25
+    assert len(other) == 23
 
     other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
     assert "13699212-dee4-5163-a376-9baad86a069d" not in other_ids
@@ -129,9 +129,33 @@ def test_application_web_reconciles_task13_confidence_sets(service):
 
 def test_task13_canonical_application_sources_and_review_outcomes(service):
     application_dir = CLASSIFICATION_BASIS_DIR / "application"
-    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V3.csv"
-    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V6.csv"
-    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V6.csv"
+    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V4.csv"
+    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V7.csv"
+    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V7.csv"
+
+
+@pytest.mark.parametrize("event_id,category_id,confidence", [
+    ("31acd606-3103-5be4-9a7e-9e060fc9b1fc", "APP-15-02", "B"),
+    ("c48804c9-62f8-51f7-a6b3-29ddd46b60bd", "APP-12-05", "A"),
+])
+def test_task15_mapping_metadata(service, event_id, category_id, confidence):
+    detail = service.application_event_detail(event_id)
+    assert detail is not None
+    assert {row["category_id"] for row in detail["mappings"]} == {category_id}
+    assert detail["event"]["classification_confidence"] == confidence
+    assert detail["event"]["verification_status"] == "confirmed_classification"
+
+
+def test_task15_taxonomy_nodes_are_routable(service):
+    def flatten(nodes):
+        for node in nodes:
+            yield node
+            yield from flatten(node["children"])
+
+    result = service.window(365, "application")
+    node_ids = {node["category_id"] for node in flatten(result["taxonomy_tree"])}
+    assert {"APP-15", "APP-15-01", "APP-15-02", "APP-15-03", "APP-15-04", "APP-12-05"} <= node_ids
+    assert service.category_detail(365, "application", "APP-15-02")["node"]["category_name"] == "材料中试与产业化服务"
 
 
 @pytest.mark.parametrize("event_id,category_id,confidence,status", [

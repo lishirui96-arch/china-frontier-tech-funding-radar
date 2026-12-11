@@ -1,15 +1,20 @@
 {
-  "version": "task14-v6",
+  "version": "task15-v7",
   "published_date": "2026-12-11",
   "effective_events": 558,
-  "confirmed_classified_events": 504,
+  "confirmed_classified_events": 506,
   "provisional_classified_events": 29,
-  "other_events": 25,
-  "active_mappings": 599,
+  "other_events": 23,
+  "active_mappings": 601,
   "multi_application_events": 58,
-  "taxonomy_nodes": 310,
-  "approved_taxonomy_nodes": 298,
-  "source_task": "work/materials/application_classification/task_14",
+  "taxonomy_nodes": 316,
+  "approved_taxonomy_nodes": 304,
+  "taxonomy_levels": {
+    "level_1": 15,
+    "level_2": 64,
+    "level_3": 237
+  },
+  "source_task": "work/materials/application_classification/task_15",
   "confidence_policy": "S/A/B are confirmed; C is provisional; D remains Other.",
-  "taxonomy_policy": "Formal V3 taxonomy unchanged; APP-15 family and APP-12-05 are proposals pending human approval."
+  "taxonomy_policy": "Only the six Task 15 explicitly authorized nodes were approved; all other historical pending nodes remain unchanged."
 }

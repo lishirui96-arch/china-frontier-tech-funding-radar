@@ -19,7 +19,7 @@ EXPECTED = {
     (90, "material"): (131, 126, 4, 1, 130),
     (90, "application"): (131, 124, 6, 1, 130),
     (365, "material"): (560, 537, 21, 2, 558),
-    (365, "application"): (560, 533, 25, 2, 558),
+    (365, "application"): (560, 535, 23, 2, 558),
 }
 
 
@@ -58,7 +58,7 @@ def test_direct_url_restores_active_filter_state():
 
 @pytest.mark.parametrize("dimension,count,other_id", [
     ("material", 7, "MAT-OTHER"),
-    ("application", 15, "APP-OTHER"),
+    ("application", 16, "APP-OTHER"),
 ])
 def test_primary_category_cards_include_zero_count_nodes_and_other(dimension, count, other_id):
     response = client.get(f"/materials?window=30&dimension={dimension}")
@@ -114,7 +114,7 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
     ("material", "MAT-OTHER", 0, 21, 2, 23, 21),
-    ("application", "APP-OTHER", 25, 0, 2, 27, 25),
+    ("application", "APP-OTHER", 23, 0, 2, 25, 23),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
@@ -279,7 +279,7 @@ def test_task09_target_is_absent_from_other_page():
     response = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
     assert response.status_code == 200
     assert event_id not in response.text
-    assert "当前窗口25起" in response.text
+    assert "当前窗口23起" in response.text
 
 
 @pytest.mark.parametrize("category_id,company,event_id", [

@@ -24,9 +24,9 @@ class MaterialsDataService:
     MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V5.csv"
     TAXONOMY_FILE = "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     MATERIAL_TREE_FILE = "MATERIALS_TAXONOMY_1207_V2_MATERIAL.json"
-    APPLICATION_WEB_TAXONOMY_FILE = APPLICATION_DATA_DIR / "APPLICATION_TAXONOMY_V3.csv"
-    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V6.csv"
-    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V6.csv"
+    APPLICATION_WEB_TAXONOMY_FILE = APPLICATION_DATA_DIR / "APPLICATION_TAXONOMY_V4.csv"
+    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V7.csv"
+    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V7.csv"
     VALID_CLASSIFIED_STATUSES = {
         "classified_l1", "classified_l2", "classified_l3",
         "classified_direct", "classified_related", "classified_inferred",
@@ -109,8 +109,8 @@ class MaterialsDataService:
         if {row["category_id"] for row in material} != {row["category_id"] for row in material_csv}:
             raise MaterialsDataError("material taxonomy JSON and full CSV node sets differ")
         application = self._read_application_csv(self.APPLICATION_WEB_TAXONOMY_FILE, required)
-        if len(application) != 310:
-            raise MaterialsDataError("website application taxonomy must contain 310 nodes")
+        if len(application) != 316:
+            raise MaterialsDataError("website application taxonomy must contain 316 nodes")
         return material + application
 
     @staticmethod

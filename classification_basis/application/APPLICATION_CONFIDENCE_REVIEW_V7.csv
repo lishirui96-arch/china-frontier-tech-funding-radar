@@ -1,0 +1,559 @@
+﻿stable_event_id,company_id,company,event_date,verification_status,classification_confidence,category_ids,mapping_count,classification_basis_types,business_role,review_source
+d00f3d2c-84ae-5df6-8a90-5c2a7c42df60,07cf939d-a5aa-5540-a1e7-b05ad1f809fb,艾成科技,2026-12-02,confirmed_classification,A,APP-01-01,1,direct_application,downstream_component,historical_approved_mapping
+c53af44c-d99c-5c71-8336-2fc272f31cf8,14475e41-ce5e-5f55-824a-b3ac873a5da5,卓微制造,2026-11-27,insufficient_evidence,D,,0,insufficient,material_research,task_15
+7ba0b04b-307c-5ba0-bbe8-2c62e3bbcaed,04566624-ae31-5419-a2ef-64c2603eca21,迈力泰,2026-11-26,confirmed_classification,A,APP-02-01,1,direct_application,downstream_component,historical_approved_mapping
+2757f92f-5af3-564f-89ca-d8ec89d6ceaa,a7789c21-ba32-5f6d-8802-4eed33a9f3ab,盖科科技,2026-11-24,confirmed_classification,A,APP-12-04,1,direct_application,material_research,historical_approved_mapping
+2f761c35-8555-527a-9f5c-b9e4c0801b09,20141ac0-3bd3-520b-b30a-03483c5af384,昭原科技,2026-11-23,confirmed_classification,B,APP-01,1,industry_chain_application,material_software,task_13
+77ab1d9d-7be4-5b96-9c9d-a23ea2dedc97,2a5dfc6b-30e8-5c0c-8c82-55a1fccfd641,中科泰达,2026-11-23,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+6f7b21e9-fdc8-5f18-bdad-9813e4aef024,0eb80e0f-4906-502e-8c25-3a0e6f03a119,湃沃斯,2026-11-20,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+8c1dddc1-c802-58aa-80c2-a55b1f5563d3,ca575585-00df-52b9-a663-7e23a31e4bfb,航宇星瑞,2026-11-19,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+ce8de039-ae97-5d82-b732-0939aca1b33f,aef816e9-9c31-5b44-984b-606d7d796a94,聚塔时代,2026-11-19,confirmed_classification,A,APP-05-01,1,direct_application,,historical_approved_mapping
+bba37a65-4789-5a64-a03d-42b00bfe8456,b48db26b-b660-58f9-9544-713a3fd8c054,友山新材料,2026-11-19,confirmed_classification,A,APP-03-01-01,1,direct_application,material_manufacturer,historical_approved_mapping
+67759af5-3652-5297-88a7-13eb48ff6670,cdc46fbc-2fed-5359-b510-8f6e9104a4c4,磐钧新材料,2026-11-18,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+29578589-bba2-5595-b81e-bf2123f5a9ea,736f6e8b-c75a-5e9a-9618-426c939078d6,新泽熔创,2026-11-18,pending_boundary,D,,0,insufficient,material_equipment,task_15
+4d57cd38-b7be-5165-801d-8d87cf0a4a82,9003b194-06f5-5922-b4be-fb9df37b85b2,邃铸科技,2026-11-17,confirmed_classification,A,APP-01-03-02,1,direct_application,,historical_approved_mapping
+25e8097d-c2a2-56ba-9da4-43dbe70c3b09,7740a8c6-255b-55f6-9fc3-c259e6a0ffec,索理德新材料,2026-11-16,confirmed_classification,A,APP-03-02,1,direct_application,material_research,historical_approved_mapping
+25d23eb7-7170-509d-994f-0d2178ba9b81,80d2ef0c-bb9c-5fb9-8487-b4e95519e345,精瓷新材料,2026-11-16,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+b21b31be-43d3-5937-9c26-7d204cdf5ef6,70999d65-58e7-54a9-bbf4-77bf8d5c3e58,晶威光电,2026-11-16,confirmed_classification,A,APP-07-01,1,direct_application,,historical_approved_mapping
+4a0248fb-a92a-5ca6-bca7-bb44f84a285f,f77f3d89-f98a-56ae-b9be-5accde14ec41,氟升科技,2026-11-13,confirmed_classification,A,APP-11,1,direct_application,,historical_approved_mapping
+a0945a62-e41a-5344-8434-2ae9fd5e0906,d496d9ec-a511-5d23-86a3-fa5e278284a3,集萃高合,2026-11-11,provisional_classification,C,APP-11-03,1,reasonable_application_inference,material_manufacturer,task_13
+a5188d79-cc8e-5646-86a5-8ae7088dbd72,9e4302c2-8e14-516d-9a29-80d8d72a31ca,翎慧材料,2026-11-11,confirmed_classification,A,APP-01 | APP-03 | APP-07 | APP-08,4,direct_application,,historical_approved_mapping
+28691835-7e9c-5954-981e-8da366b60e96,d4d71901-6bbd-55f3-8b4b-41e4f5288fa9,申赛新,2026-11-11,confirmed_classification,A,APP-14-01,1,direct_application,,historical_approved_mapping
+3bbe5736-3cdc-5ea0-9caa-bdf79c080b52,1ef9fab5-3551-5b1f-be66-e65a1b131bb4,钻耐科思,2026-11-10,confirmed_classification,A,APP-01-03,1,direct_application,,historical_approved_mapping
+94131365-b3c3-5f83-970d-40ae12ad96bd,cfc2b465-8673-58ad-b517-bba2db42017c,思摩威,2026-11-10,confirmed_classification,A,APP-07-03 | APP-07-03-02,2,direct_application,downstream_component,historical_approved_mapping
+255aeee6-6831-5013-8053-ea0af163aad2,a9d68b5f-9f15-53be-8119-1ee2ffbdbb2d,东科聚芯,2026-11-10,confirmed_classification,A,APP-03,1,direct_application,material_research,historical_approved_mapping
+ab682f51-9e1b-508f-9cdf-3fdc020852b2,9fa1c005-2c5b-541b-9576-e8b998930c4a,聚利珑新材料,2026-11-09,confirmed_classification,B,APP-10,1,industry_chain_application,material_service,task_13
+e7dc6294-99d0-566f-8db4-8e21d8814e9e,fa006dcd-a52e-5d83-b115-2e236189ae56,中科重仪材料,2026-11-06,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+85c714d1-e760-56d1-971f-26c624df3a3b,b1767a36-06c8-5642-a499-519005b8ab34,锐磁电子,2026-11-05,confirmed_classification,A,APP-02-01,1,direct_application,downstream_component,historical_approved_mapping
+4cd8f321-80fa-5d76-9d26-27c6a438f387,bfcef74d-4f06-5d79-81dc-c79175d3666c,辰达新材,2026-11-05,confirmed_classification,A,APP-02,1,direct_application,material_equipment,historical_approved_mapping
+dd57e1d6-009c-5eb8-834b-e89842756acb,f6213d7f-70e9-5123-ac47-1661b6c55f27,燕源纳碳,2026-11-05,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+c6a9ec9a-894d-55c3-9094-fc4596b37e16,7bbcd23b-b602-529a-8d2a-897d3f044277,芯钺升,2026-11-04,confirmed_classification,A,APP-01,1,direct_application,material_research,historical_approved_mapping
+f1f759e0-b202-5de6-bef4-7f19d46203cf,01767266-e42c-5218-ba22-f1c71ae766ba,国纳纳能,2026-11-04,insufficient_evidence,D,,0,insufficient,material_research,task_15
+c59a317b-e3b0-5608-9a7d-9c7d915dc3ae,38245a34-bbd9-567f-a1ee-99f805b78034,国科炭美,2026-11-03,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+f8dd0420-9761-5a75-8ef0-2620dee275e6,a07e636b-590e-5e03-8768-d436ec7e20dd,思锐增材,2026-11-01,confirmed_classification,A,APP-05-01-01,1,direct_application,,historical_approved_mapping
+39f07be5-dbbf-5677-aee7-f55a7355ee87,9190ed99-5c33-57b8-b0f9-986852948003,旭瓷新,2026-10-30,confirmed_classification,A,APP-01-01-01,1,direct_application,,historical_approved_mapping
+1213aa5d-6b09-5cc6-a3cc-bf7cd9b77c02,星科源,星科源,2026-10-29,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+fa8d38d3-3c38-52be-a2f7-d6819a69e44c,9b5e1ad1-bfb1-5445-bad5-802b0676314f,新派得科技,2026-10-29,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+5647773c-62a1-5e64-9e01-4eeac97292a0,c287cae2-0b40-5c72-a527-c89bc98d272d,上海福瑞科技,2026-10-29,confirmed_classification,A,APP-01-04,1,direct_application,material_manufacturer,historical_approved_mapping
+ac9f1646-06f2-5d67-abb2-0f25e211e25d,2f08406d-5220-584c-a51e-0211f4c704bc,鸿星创新,2026-10-28,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+09cc92b1-cfd7-530b-8688-0a152e40ff23,dc8426b0-2685-568c-8f8c-3e638ed3f438,米蜂激光,2026-10-28,confirmed_classification,A,APP-12-02,1,direct_application,material_equipment,historical_approved_mapping
+6987e523-f024-54e3-92a1-fa75d1635be1,a3f074c8-217d-5895-bc7c-063ad1e8de8a,奇工致远,2026-10-28,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+762a46f7-0d18-51ab-b928-c11c3b4ae29d,8f5ec4b0-3222-5542-93f3-08195fbfaffd,南通金磁海纳,2026-10-28,confirmed_classification,A,APP-02,1,direct_application,material_manufacturer,historical_approved_mapping
+ce72747b-5b00-55e0-b999-82dbd6502d78,d2564426-4f1f-5833-8992-6d17df7dd292,南亚新材,2026-10-28,confirmed_classification,A,APP-01-02 | APP-01-02,2,direct_application,,historical_approved_mapping
+031b6b2f-035d-5b90-85a0-ee341ef56034,e8b04c6e-e864-5edc-b27a-684b3577a368,清协华和,2026-10-27,provisional_classification,C,APP-08-04,1,reasonable_application_inference,material_research,task_13
+85b9df85-afb4-51d3-9bf4-3add18ab6439,d7b83d54-b9bd-5c10-ba73-5dbd04736a39,量晶科技,2026-10-26,confirmed_classification,A,APP-02-04-03,1,direct_application,,historical_approved_mapping
+139ce9a8-99da-5ab4-82c7-b4d1c1fe42d7,b668dca1-7f85-55bf-8bdd-ccb70328bea9,合域科技,2026-10-23,confirmed_classification,A,APP-13-03-01,1,direct_application,,historical_approved_mapping
+7588d630-a0e5-51e1-a146-b4a2308670f4,dc3d62c2-269a-5b77-bf00-3de04100e901,臻锂新材,2026-10-22,confirmed_classification,A,APP-03-04,1,direct_application,downstream_component,historical_approved_mapping
+97562583-4a5b-52fa-ae4f-c39a7fd93340,784042dc-aa5a-5561-adea-721c84696bac,清致科技,2026-10-22,confirmed_classification,A,APP-03-02-03,1,direct_application,material_manufacturer,historical_approved_mapping
+14166b75-5695-5b4e-8750-780155f47829,87d57a71-8e8f-59e2-b9b4-aa3989a5767b,阿博特新材料,2026-10-21,confirmed_classification,A,APP-08,1,direct_application,material_manufacturer,historical_approved_mapping
+bef4a53f-b31e-5cc6-b0d4-8c61ff97dcf1,faeb6f8a-31f4-53dd-88a5-7b5951e31d1d,芯飞睿科技,2026-10-20,confirmed_classification,A,APP-07-01-05,1,direct_application,,historical_approved_mapping
+265367ed-309a-57e0-b7f3-6dbde1beee20,0d45cc37-6f16-539a-b318-d2b5238681c7,恒元半导体,2026-10-20,confirmed_classification,A,APP-07,1,direct_application,material_manufacturer,historical_approved_mapping
+f5fb9f2c-74be-59cd-9010-7f63af126eb1,58f40ab2-30c0-5aba-84a5-dc15cd7d109f,维时动力,2026-10-19,confirmed_classification,A,APP-08-01,1,direct_application,,historical_approved_mapping
+ac9e79a7-4740-5f1c-a9c7-55d838268c11,80d2ef0c-bb9c-5fb9-8487-b4e95519e345,精瓷新材料,2026-10-19,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+2e896d05-a8f9-5b5a-a374-a9f3c308a9c9,2556e220-79ef-5436-99a5-22c60150cd04,固纳科技,2026-10-18,confirmed_classification,A,APP-03-04,1,direct_application,material_research,historical_approved_mapping
+7d131299-1fa8-537e-ab09-04edc8ab012b,c7502318-a3f8-5dcf-a54f-1b0a6ad09df1,鼎泰芯源,2026-10-16,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+2ae80d2b-3f79-5974-9fa5-e779438a96ab,14fcc42c-313e-5136-82db-a8c7da7311e4,沐科恒益,2026-10-16,confirmed_classification,A,APP-01-03-03,1,direct_application,material_service,historical_approved_mapping
+d007d807-0975-525c-8cab-f60620122dff,43b159aa-9df3-5018-8e37-2a750bddab11,衡封新材,2026-10-15,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+15c7e5aa-4ef0-5001-b235-472ea0f7615b,0d989825-c681-5224-b648-47bbda0e85de,第一元素,2026-10-15,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,task_14
+ea81ba7a-7a07-56cd-bef4-6b4149d39dc9,fdccdbc5-df95-5fcc-ab1f-00b6e9c1a144,新万兴碳纤维,2026-10-15,confirmed_classification,A,APP-08-02-01,1,direct_application,material_manufacturer,historical_approved_mapping
+dc99dc5a-f641-5d52-bb70-36ce9fbdf6f0,8ea87ed8-523b-5cd7-a41e-ad1c71f83023,众远新,2026-10-15,confirmed_classification,A,APP-05-01,1,direct_application,,historical_approved_mapping
+97a0c99a-efa0-5574-b3ee-770aba5f42e0,120ed5f0-2b9d-515b-a27c-56f75fe57665,临界领域,2026-10-15,confirmed_classification,A,APP-02-04,1,direct_application,,historical_approved_mapping
+061316d6-b610-58b2-8c09-665e788984ac,508d4d2d-73aa-5385-b46b-4e314fe817a9,扑浪量子,2026-10-14,confirmed_classification,A,APP-07-03-03,1,direct_application,material_service,historical_approved_mapping
+b1024589-f5b4-5a5a-9153-e2a06dc68cdb,f56bffc3-52eb-58a7-a2ee-6e4d3ec38a4a,尤博瑞,2026-10-13,confirmed_classification,A,APP-09-03,1,direct_application,,historical_approved_mapping
+ce6aa920-d9b8-5be6-97c9-33f86cfa8da7,7450a30d-e441-52a4-9bf5-f6ac85a30ddf,墨光新能,2026-10-13,confirmed_classification,A,APP-06,1,direct_application,material_manufacturer,historical_approved_mapping
+991117c0-a853-522e-a28f-1b8f9f240f03,381a4095-dbe2-5234-8dde-9677f78cbf6b,一盛新材料,2026-10-13,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+904f452f-19aa-59d2-8bf6-f52d5ddfbad1,赛瑞克,赛瑞克,2026-10-12,provisional_classification,C,APP-13,1,reasonable_application_inference,material_manufacturer,task_13
+2548d5b2-6c23-51b1-b0c7-cef5006363f0,赛弥烯科技,赛弥烯,2026-10-12,confirmed_classification,A,APP-02,1,direct_application,,historical_approved_mapping
+3275d5ff-b724-551d-a821-2020beda6318,相变储能科技,相变储能,2026-10-12,confirmed_classification,A,APP-06-04,1,direct_application,material_equipment,historical_approved_mapping
+718209cb-3092-5f83-bd78-cad5961e2fbc,6539137f-3ae7-5bcb-86a7-8083f732b761,耀鸿电子,2026-10-10,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+1c3fd5cc-d1f7-5d62-8647-c6bdf4f58689,源归材料,源归材料,2026-10-10,confirmed_classification,A,APP-01-03 | APP-01-03,2,direct_application,material_research,historical_approved_mapping
+7f54ea93-c15f-58e9-b5a3-19aa2532d002,d500c379-0ee0-5252-80a3-6d02f1f0f480,威拉里,2026-10-10,confirmed_classification,A,APP-05,1,direct_application,,historical_approved_mapping
+c37925d0-222d-5f61-b40e-4d897e0402d9,21f803f3-c6c3-5c91-acf9-e230567dc590,海外华昇,2026-10-09,confirmed_classification,A,APP-01-04-01,1,direct_application,material_manufacturer,historical_approved_mapping
+efd2c167-8793-5863-ab0f-9b0415d5ea46,b4753820-495c-5dce-8fcb-2a315a35e658,奕诺炜特,2026-10-09,confirmed_classification,A,APP-07-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+bc40a2d3-f629-5f5a-bba4-e3b6e6b920df,禾材高科,禾材高科,2026-10-08,confirmed_classification,A,APP-08 | APP-10-03-03,2,direct_application,,historical_approved_mapping
+a4a65ca6-5151-5938-9836-95018bcc0878,9a04e833-a003-56a5-b218-87b7ac5265c1,中材晶体,2026-10-08,provisional_classification,C,APP-07-01 | APP-11-01,2,reasonable_application_inference,material_manufacturer,task_13
+319815dd-ad33-56bb-bc81-77306ce9285c,82e6b760-5f14-5b0b-876f-38641224e815,纳力新材料,2026-09-30,confirmed_classification,A,APP-03-04,1,direct_application,material_manufacturer,historical_approved_mapping
+068c5ba3-d44c-52c7-894f-0a7f6f7badf1,ec23a09a-4186-5b0d-9982-dc44a282d6ce,紫宇新材,2026-09-30,confirmed_classification,A,APP-01-03-02,1,direct_application,,historical_approved_mapping
+4d3f12b5-4e0a-56ca-89b4-8f7e53c9c628,b695965e-95b3-56f8-adf9-22f35728a0d3,易晟坤,2026-09-30,confirmed_classification,A,APP-01-03-02,1,direct_application,,historical_approved_mapping
+e28f487a-1afe-5264-905f-35f38475f1d1,6a22aece-f6d1-56e2-b0a0-a1e8fe89134e,德比电材,2026-09-30,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+5fd351cb-3288-5aa1-be7a-22fcfa3d9da6,dacfe18a-ca35-5b22-ba1c-63535036226b,速智通科技,2026-09-29,confirmed_classification,B,APP-12 | APP-14,2,industry_chain_application,material_research,task_13
+cff0d9a0-a126-5a7f-91f5-2bc441c7a79b,南京十精科技,十精科技,2026-09-29,confirmed_classification,A,APP-01-01,1,direct_application,,historical_approved_mapping
+b85991e5-35bf-585b-83f2-9d1061d4e50b,2ad8389c-603b-549f-be18-036086106486,动量材料,2026-09-29,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+95dac731-991a-59d5-96ec-4a99f58e105a,c18942d7-c1ca-576f-ac1d-67cc170def42,共跃星辰,2026-09-29,provisional_classification,C,APP-01,1,reasonable_application_inference,material_manufacturer,task_13
+c7934034-a2fd-55ed-81d7-b871b8119a75,8763803f-343b-54ef-a4d0-caa020f2731e,中幕智控,2026-09-29,confirmed_classification,A,APP-07-03,1,direct_application,,historical_approved_mapping
+a47845cf-306f-5d10-ac5a-184c527b5bdf,33bda7c5-6db6-5b1e-ab41-ffc6a738e932,美亚瑞新材料,2026-09-28,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+b8c3dd9e-f36c-588c-80ae-a40f46b9f887,bfc3cd71-2662-5a6f-aae2-ab3c958eeeeb,博林高材,2026-09-28,provisional_classification,C,APP-12,1,reasonable_application_inference,material_manufacturer,task_13
+62747094-39ef-5bcd-b533-682428896551,b1fa0f8e-645f-53d0-ae43-e0a80a6dfb6b,爱诺金属,2026-09-24,confirmed_classification,A,APP-06 | APP-08,2,direct_application,,historical_approved_mapping
+79c3ad43-5531-59bc-b2be-0fdd0f18ef5c,721a1989-c7ff-57e9-8581-1a9dd867916d,湘潭众创智联,2026-09-24,pending_boundary,D,,0,insufficient,material_software,task_15
+18c5c386-a4e5-5144-bd22-9a893dc39e15,23da9f21-0765-5786-a50f-9bf453521ac1,华芯密封科技,2026-09-24,confirmed_classification,A,APP-01 | APP-11-02-04,2,direct_application,,historical_approved_mapping
+db8363cd-253c-5ef7-95bb-8ca562595629,94ec8f45-2a06-519e-8cb4-75a41352f476,三秦光学制造,2026-09-24,confirmed_classification,A,APP-07-01-01,1,direct_application,,historical_approved_mapping
+4f82d2d4-5152-51b5-a668-0f34520da2cc,科旸,科旸新材料,2026-09-23,confirmed_classification,A,APP-09,1,direct_application,,historical_approved_mapping
+8e1f09bf-32fa-5ee9-a762-e24608031bb2,c5bf83f8-f951-5277-b28b-1b76ec61ade0,清景铜箔,2026-09-23,confirmed_classification,A,APP-03-04-03,1,direct_application,,historical_approved_mapping
+c02b7e80-2f55-58f7-b875-4040e07ad2e8,0286a162-af4c-5db4-b353-57e88be3a839,嘉资新材料,2026-09-23,confirmed_classification,A,APP-04,1,direct_application,,historical_approved_mapping
+3ac5e841-1fd1-5723-a549-1b18b71fcda6,5f0e99b0-a79d-5322-80f3-5f39b0bb731f,中科皓烨,2026-09-23,confirmed_classification,A,APP-07-01 | APP-08,2,direct_application,,historical_approved_mapping
+582de3bd-5c82-5600-baa3-7583c9d2eceb,f0704717-2b0b-52f4-be8d-3776af7670e7,纳佰新,2026-09-22,confirmed_classification,A,APP-01-03,1,direct_application,material_manufacturer,historical_approved_mapping
+ed71959c-3ebc-5504-9e9e-b7bb52113d29,正烯金属,正烯金属,2026-09-22,confirmed_classification,A,APP-05 | APP-06-01 | APP-08,3,direct_application,,historical_approved_mapping
+d604de7e-9869-53af-9ee3-e8bce8732c39,99aaf1a0-5ac6-528a-9478-9e4ff92e7a3c,光引聚合,2026-09-22,confirmed_classification,A,APP-01-02 | APP-01-03-02,2,direct_application,,historical_approved_mapping
+0357fea7-6cde-510e-94f4-5a2e43da8c4e,开洋新材,开洋新材料,2026-09-21,confirmed_classification,A,APP-13-01-03,1,direct_application,,historical_approved_mapping
+a836960b-62c5-5774-b6aa-5c89f1a32437,7b49d784-8439-53b9-b01c-734ca483d087,卡贝尼,2026-09-21,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+65cc5c45-3b4c-5c7b-8532-4d81dfcf9fda,dbaead9d-968d-589e-a5ca-ec44b73de121,中钢联新,2026-09-21,confirmed_classification,A,APP-11-03,1,direct_application,material_manufacturer,task_14
+cb2ec1fe-77ee-5794-a5cc-d756bf9586d4,78d50aa5-2509-5805-8d4b-a3856dbac2b4,清瓷科技,2026-09-20,confirmed_classification,A,APP-01-04-03,1,direct_application,,historical_approved_mapping
+164c23a0-4950-5cd6-b06e-a75cba0204ad,e475e15c-e7cb-5603-8ef3-049e39309624,清元电子,2026-09-20,confirmed_classification,A,APP-01-04-03,1,direct_application,,historical_approved_mapping
+8ba7ce99-63ca-539c-bbab-14edd5cc0fc9,0c87e6cf-76ee-5d4c-a38e-612c4ad7f8cf,鸿泰鼎新,2026-09-18,confirmed_classification,A,APP-14-03,1,direct_application,material_research,task_13
+aa86397f-58a3-551e-9b8c-4467fae1bd7e,5d3e70ba-be66-5a8e-b4c9-bac571c7a1b4,石墨烯,2026-09-18,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+0bb9bfa3-d3f9-5065-a876-c9256d9a0fea,44d2373a-f04f-57cb-b493-fcad90bb02e6,宇程科技,2026-09-18,confirmed_classification,A,APP-03-04,1,direct_application,,historical_approved_mapping
+63aa58cd-3588-57aa-80a3-d0bc4d74b799,81399c99-992e-55d5-a44e-faa9314e057e,禾臣新材料,2026-09-16,confirmed_classification,A,APP-01-03-03 | APP-07-03,2,direct_application,material_manufacturer,historical_approved_mapping
+ab5f0e93-c33d-59cd-b071-4a23b3c30e50,3844f494-f364-554f-bf9b-c86634cc2321,微纳电子材料,2026-09-16,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+d9622156-79a8-50ab-81e5-1b944b9979ae,创材深造,创材深造,2026-09-16,confirmed_classification,A,APP-05,1,direct_application,,historical_approved_mapping
+93f97728-2050-5887-9c10-145eb02b4047,e9234e6f-6613-5797-aed7-d0d6631a3e70,知熔新材,2026-09-15,confirmed_classification,A,APP-12-04,1,direct_application,material_research,historical_approved_mapping
+aed60b69-9955-5ef1-a8eb-f02dad5dd174,d28daa90-0c1e-5585-a36e-109ccd8aadc2,深格碳源,2026-09-15,confirmed_classification,A,APP-03-02-03 | APP-10-04,2,direct_application,,historical_approved_mapping
+246f1213-4673-596e-887b-90c1bb3cf190,dc9990b5-38c9-534b-9644-28e33285471c,金沙江电子,2026-09-14,confirmed_classification,A,APP-01,1,direct_application,material_research,historical_approved_mapping
+ed079251-2638-5f97-b143-b40d1e9ff708,54c6ade0-148a-53bb-9073-b671df81c8c1,虎石新材料,2026-09-11,confirmed_classification,A,APP-07-01 | APP-08,2,direct_application,,historical_approved_mapping
+4ccb0227-4ca6-5645-b401-aeb59e53a1b6,9519b819-4196-5ce3-b741-b7373f0f3c64,氟微实业,2026-09-11,confirmed_classification,A,APP-11-02-01,1,direct_application,,historical_approved_mapping
+528a9587-597d-5237-9da8-43ba5acc69dd,fb7f951c-25c7-511c-a1c8-5637e4c67814,政道光电,2026-09-11,confirmed_classification,A,APP-12-02,1,direct_application,,historical_approved_mapping
+f2ea8e9c-16bd-5456-992e-b658fa6c235f,c7a1c4ee-a61e-508f-bdca-9adf73128cbc,览锐光电,2026-09-10,confirmed_classification,A,APP-12-02,1,direct_application,material_research,historical_approved_mapping
+beb4f915-e84b-56fe-9f28-0587ee41f934,e7f9d205-d2c3-5661-921c-b9f088308ca8,熵铜新材料,2026-09-10,pending_boundary,D,,0,insufficient,material_manufacturer,task_15
+a8e87ea2-98f4-57c6-a5f6-9f52930299ce,d41e491a-fba7-5881-a7af-b87ccfde66cc,恒流科技,2026-09-10,confirmed_classification,A,APP-03,1,direct_application,material_service,historical_approved_mapping
+981a6083-f8a5-5f6c-87ed-ab799e7f4b48,aefa4625-92fd-5d4d-802c-dd23aa17db4b,合肥启宸,2026-09-10,confirmed_classification,A,APP-03-02-03,1,direct_application,,historical_approved_mapping
+fbadddf6-9174-5a34-8c61-0b849d6f4a9c,膜尔新材,膜尔新材,2026-09-09,confirmed_classification,A,APP-13-03-01,1,direct_application,,historical_approved_mapping
+a7a155d2-0a08-5917-b660-3c3a7bb37b5d,7845c541-3fa1-5116-82f1-b4343c98470a,洪量新材科技,2026-09-09,confirmed_classification,A,APP-01-04,1,direct_application,,historical_approved_mapping
+6a38cdd9-f6a0-5e54-bc34-778a0236ed5b,affc20cd-a1de-555b-b131-f6dae3c24b6e,江西大有,2026-09-09,confirmed_classification,A,APP-02-01-04,1,direct_application,,historical_approved_mapping
+8a9a48cb-8b7c-513d-a469-8bb757cdf745,9c7c92da-e7dc-5490-bdae-a774164abda9,昂迈创科技,2026-09-09,provisional_classification,C,APP-11,1,reasonable_application_inference,material_manufacturer,task_13
+68e0f7e4-baf3-5ee3-84fd-5fa4546d2591,5a45b20f-5d4a-5584-8f89-a879807ccc03,宏科电子,2026-09-09,confirmed_classification,A,APP-08,1,direct_application,material_manufacturer,historical_approved_mapping
+70f12f7a-e5a1-5f7c-92cd-917cf3f95403,78a64957-1799-5067-94b9-925cdabfc1bd,木基智材,2026-09-08,confirmed_classification,A,APP-08,1,direct_application,material_service,historical_approved_mapping
+6488d783-ce1e-552e-822d-d945d3aad355,eaae6355-3f2f-5ba2-a6af-9ef4ab33b340,旌晟超导,2026-09-08,confirmed_classification,A,APP-02-04-03,1,direct_application,,historical_approved_mapping
+5ccc1acc-4b67-517e-8ad2-7c27d9275295,扬州博恒,博恒新能源,2026-09-08,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+b74115e4-1edc-55a7-9298-3847f75ee39c,93fd1c12-74aa-5b97-98d9-bd0511cff2ab,茗朗科技,2026-09-07,confirmed_classification,A,APP-06-01,1,direct_application,material_manufacturer,historical_approved_mapping
+de890e56-9b05-508b-bd02-d6fc2ce99a22,f1cd6c29-5f71-5168-877e-a1b9bb150626,科睿迅,2026-09-07,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+3d3de0a4-f50f-5692-9b3a-23540ab4d0a2,70b1437f-2b12-511a-86f3-4f6fbb010e8c,芯晶半导体,2026-09-04,confirmed_classification,A,APP-01-03-01,1,direct_application,,historical_approved_mapping
+5cbeb6e1-c06f-5165-829f-ec3f90244d39,35edd21a-e8de-5b23-9e8f-34acda150cae,江苏通利集团,2026-09-04,confirmed_classification,A,APP-01 | APP-12-01-01 | APP-12-02,3,direct_application,,historical_approved_mapping
+a7d38325-45c1-524d-accb-3b36784b5bf6,创冷科技,创冷科技,2026-09-04,confirmed_classification,A,APP-12-04 | APP-12-04-06,2,direct_application,material_equipment,historical_approved_mapping
+b0a9de68-f10a-5e7a-a176-e8a66515e790,49758bab-7e4e-5f25-b0fc-63238869c583,先进连接科技,2026-09-04,confirmed_classification,A,APP-01-02,1,direct_application,material_manufacturer,historical_approved_mapping
+d1669fb9-4307-5847-8a1d-951745fce519,奇麟正维 KylinWay,奇麟正维KylinWay,2026-09-03,confirmed_classification,A,APP-02-04-03,1,direct_application,material_research,historical_approved_mapping
+adbe2f43-390d-5cd4-9ea2-834b36d6513a,47e2c363-047a-54c5-9a3a-66eaaa961db5,奇麟正维,2026-09-03,confirmed_classification,A,APP-09,1,direct_application,material_research,historical_approved_mapping
+89620317-0fd1-5ff8-88b7-01a035c2286c,5e1cfbb0-27ac-513f-b614-38c78da881b8,鼎犀智创,2026-09-02,confirmed_classification,A,APP-01 | APP-08,2,direct_application,material_software,historical_approved_mapping
+0f610f5f-9984-5a1a-b35a-6f2884f7e801,53b91f2f-8cd1-525c-8d76-2eec8308a4ea,晋兴矿业,2026-09-02,provisional_classification,C,APP-11,1,reasonable_application_inference,material_service,task_13
+316f122f-b836-5782-95dd-e12ae1605873,fa94556f-fe9b-5fce-ae72-e1d085f49ddc,夸夫超导,2026-09-02,confirmed_classification,A,APP-02-04,1,direct_application,,historical_approved_mapping
+a427163c-a635-53fc-9aa2-56c56ff1f13b,4f9c224b-7180-5894-b140-a6bd6f238b70,苏州东宝海星,2026-09-01,confirmed_classification,A,APP-08-03,1,direct_application,,historical_approved_mapping
+932c8bee-a7de-5a1c-9aba-eb09faebba9e,371128fe-4002-5b58-a566-de964047e2f1,廊坊长盛科技,2026-09-01,confirmed_classification,A,APP-08-02-01,1,direct_application,,historical_approved_mapping
+15259378-d0e5-5259-9f26-344e1f48f647,cab942d2-59c7-526b-809b-6d0a61c56df1,钛忆科技,2026-08-29,confirmed_classification,A,APP-08 | APP-09,2,direct_application,,historical_approved_mapping
+85c1a3bd-7cdd-50a9-a5e8-6f265dfc75f6,7f5d4a13-9896-557c-879a-8178d2e001e5,瑞波科,2026-08-26,confirmed_classification,A,APP-12-02,1,direct_application,material_manufacturer,historical_approved_mapping
+afb6c479-5128-5a10-beda-0483d28b57bb,2c76be6b-2455-5587-ba2c-0bdbe97f0d32,普兰纳米,2026-08-26,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+6fd14f18-c178-56d9-a4ae-496355c7be65,168ad2eb-d40a-570e-b0a7-026f989b9254,元芯刻微,2026-08-26,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+348d4f4e-b5e8-54f5-8cf7-4b1d5596b9ab,baf81831-0309-51d2-bdbe-1d2fcecd62e0,盈博莱新材,2026-08-25,confirmed_classification,A,APP-03-04-02,1,direct_application,material_manufacturer,historical_approved_mapping
+c5d96b0b-114b-5c32-9310-eeaf160f7145,8488fdd9-8783-5837-8742-5aa02ac31f9e,新开碳能,2026-08-25,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+09d3beb7-aff4-54ed-b73d-ec85731d3fe7,97e55534-ced2-583a-a9de-143264b71142,杉泽锐碳,2026-08-21,confirmed_classification,A,APP-11-01-01,1,direct_application,,historical_approved_mapping
+03837046-acc5-5bdb-8112-7fd8ed477afa,78887aef-4442-5dda-91cf-1f2ec40e7e4f,安燮新能源,2026-08-21,confirmed_classification,A,APP-03,1,direct_application,material_research,historical_approved_mapping
+94d614a3-5225-554c-8eee-a1ef33ffb650,e25af443-bf79-5e1e-a1d5-75ad0ca6abe1,天羿鲲腾,2026-08-21,confirmed_classification,A,APP-08-02,1,direct_application,,historical_approved_mapping
+028ebccb-279e-5734-9ad2-bae58b44d58f,9dca57a9-e52d-5fd6-b31f-8b514b9ec384,吉光新材料,2026-08-21,confirmed_classification,A,APP-12-02,1,direct_application,,historical_approved_mapping
+aa541b28-1f2c-5ae8-ad78-4006958e488f,31c411b8-2d40-586d-ac85-4e2e5edcd36e,中科玻声,2026-08-21,confirmed_classification,A,APP-10-03-01,1,direct_application,downstream_component,historical_approved_mapping
+a9c28842-7b61-588d-b2b1-ceac7b6f489d,3990a4ef-779d-534d-a5b8-4e15802d4178,诺思贝瑞新材料,2026-08-20,confirmed_classification,A,APP-05-02,1,direct_application,,historical_approved_mapping
+6e587707-df01-5c48-b800-615dca30ff93,膜尔新材,膜尔新材,2026-08-20,confirmed_classification,A,APP-13-03-01,1,direct_application,,historical_approved_mapping
+c59f78d4-dc5d-5c5f-a189-76eb11b5eb7a,e5e5828b-f9bf-5991-8997-3ff8610416e2,盈骅新材,2026-08-20,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+5fbf512e-a547-506b-b9b0-e42ca4532e98,6539137f-3ae7-5bcb-86a7-8083f732b761,耀鸿电子,2026-08-19,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+8ea66ba1-c073-5f74-96e6-b9d999f68fa0,5c324787-f4f9-5471-9152-b4f23a946fa1,汇清合一,2026-08-19,confirmed_classification,A,APP-03-02-03,1,direct_application,,historical_approved_mapping
+1a9d4a0a-48ec-57d8-b617-37765f8b4087,cfea313c-0dcc-5c3e-9277-5e6634ba87ff,星翰科技,2026-08-19,confirmed_classification,A,APP-10-02-05,1,direct_application,,historical_approved_mapping
+03bf565c-a797-535a-83be-9b82726143b2,570b5b48-3d12-5375-bc97-e5c020651dc6,墨睿科技,2026-08-19,confirmed_classification,A,APP-06-03-04,1,direct_application,,historical_approved_mapping
+47cf6c9f-4d51-50e8-9bcd-5877668fc0f3,eb441bf4-373a-5006-83b7-5b2ab2552db2,齐氟新材,2026-08-17,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+c497e92b-437a-5411-8522-f441ab628752,155d5a94-5832-5106-8333-9416e1257f85,华曦未来,2026-08-15,confirmed_classification,A,APP-07-01,1,direct_application,material_manufacturer,historical_approved_mapping
+34b1ce80-051d-5a58-ab19-f7a48d2c5ddc,51957d1f-9ba9-5292-8222-ca6d316d5c76,方硕材料,2026-08-14,confirmed_classification,A,APP-08-02,1,direct_application,,historical_approved_mapping
+3fc709d1-1c6c-520b-9ded-1d2f9e7dc8ea,303b250b-84df-5648-8224-0dead2c4f9de,卢米蓝,2026-08-14,confirmed_classification,A,APP-07-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+3afc375e-473b-5061-8980-b4b20f9a1429,d6e99b8e-7e7a-5ea8-91aa-601fd45b88d0,久耀电子,2026-08-14,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+a7912ae6-ef95-556c-a507-a5c999da5f76,e02fb410-0da7-509d-a2ec-5a6cb09280dd,领盛新材料,2026-08-13,confirmed_classification,A,APP-13-01,1,direct_application,,historical_approved_mapping
+4806cf14-8f28-508f-a7d4-287cced93fc4,078acda9-12d9-5811-be36-5d3c4d0fc97e,维桢新材,2026-08-13,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+eecdcc98-1957-57cf-8c35-73274fd058bf,dd0364b6-ef09-5d57-ba48-fefb1fe19711,智仑新材料,2026-08-13,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+2dc026e3-5533-55c7-8f8d-7ee85490464f,4c43f12e-6f70-55ab-9620-d644b2faa486,昇通新材料,2026-08-13,confirmed_classification,A,APP-02-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+0aa9794d-a37b-5331-97c7-4323943826fb,5c9688d0-3a6d-5422-958f-5adad2d60e8c,富瑞邦新,2026-08-13,confirmed_classification,A,APP-06 | APP-13-03,2,direct_application,,historical_approved_mapping
+16e94357-2478-5070-a459-21dd110db7ee,a52c263a-fe1f-51ab-85a5-b0c2250e3c9f,铸鼎工,2026-08-12,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+303397ff-db0c-5309-ba9c-1ce7b836fc66,951b3f47-86c9-5907-bf7b-e74e431de361,英诺创科,2026-08-12,confirmed_classification,A,APP-01-01-01,1,direct_application,,historical_approved_mapping
+89750401-0e54-55a2-9910-ac61fdcc78de,ecde0188-beb8-5fe3-8b38-c0acda434f88,凝英新材料,2026-08-12,confirmed_classification,A,APP-13-05,1,direct_application,material_manufacturer,historical_approved_mapping
+0f99eb42-7e40-503f-95ff-366a54b02c33,93fd1c12-74aa-5b97-98d9-bd0511cff2ab,茗朗科技,2026-08-11,confirmed_classification,A,APP-06-01,1,direct_application,material_manufacturer,historical_approved_mapping
+d640141a-6efe-5e00-b1b2-23dd33ef2d19,a0dca2f0-fabd-5baa-9a27-b9a37b871bc2,育材堂,2026-08-11,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+1d745a00-832b-5c82-827b-3131ab22485a,21f803f3-c6c3-5c91-acf9-e230567dc590,海外华昇,2026-08-11,confirmed_classification,A,APP-01-04-01,1,direct_application,material_manufacturer,historical_approved_mapping
+1508a6ae-1fa8-5ccd-ba0b-0a921dd26a86,32874747-92c7-5719-919b-bc65f7d6efce,希晶光电,2026-08-11,confirmed_classification,A,APP-07-03,1,direct_application,,historical_approved_mapping
+94975d38-2a07-5113-9964-595a9b6fbfe4,1e89b53b-f000-5337-9fb7-5ce93a7b4434,中耐新材,2026-08-11,confirmed_classification,A,APP-03 | APP-08,2,direct_application,material_manufacturer,historical_approved_mapping
+1e052303-1d15-5236-b913-c2a241bdea36,8699f9ad-8cbf-5a6d-86cb-d66b36e0973e,信汇新,2026-08-10,provisional_classification,C,APP-11-02,1,reasonable_application_inference,material_research,task_13
+0f25a806-e3ad-5350-bd4a-aca406a734a8,2ea27519-6c18-5455-acfc-c4a8dd42f11e,绿冰纳米,2026-08-09,confirmed_classification,A,APP-10-02 | APP-12-04-05,2,direct_application,,historical_approved_mapping
+1a72ab6e-e1f3-5549-b2d7-64c736e1b47b,4471beeb-c624-50f4-a4e6-f34a2a9fe5ec,翌江新材,2026-08-07,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+ca5af461-a175-544e-ada2-d66ee5b69e82,1711e91d-5aa7-5dd7-850c-3ce0ba9bc108,泉州宇极,2026-08-07,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+1fe46707-e77e-5662-8c7a-2a04ea49ddbe,1213fd7a-3af9-5283-ac67-519c66d42458,博粤新材料,2026-08-07,confirmed_classification,A,APP-03-03-02,1,direct_application,,historical_approved_mapping
+03e60ce0-2b5b-55c0-8afb-126213d79178,745ed319-860a-5df1-993c-24c6493aeb84,核素新材料,2026-08-06,provisional_classification,C,APP-12,1,reasonable_application_inference,material_manufacturer,task_13
+387c360b-86ce-5694-8c9b-eef76f6b911e,0b6e016b-d35f-5fac-a3c9-5d6dda69e3b1,宏德新材,2026-08-06,confirmed_classification,A,APP-08-02,1,direct_application,downstream_component,historical_approved_mapping
+d0a510b6-346d-5a43-914f-cd2573d15c9d,c36911a5-ddfd-517c-95b3-a30b4f1d5a4f,乾丰新,2026-08-06,pending_boundary,D,,0,insufficient,material_service,task_15
+f6f49836-0518-5ddd-928a-006050e32a5d,8f9173bc-52d4-5818-8874-2e41b120ec7b,中电工研,2026-08-06,confirmed_classification,A,APP-04,1,direct_application,material_equipment,historical_approved_mapping
+6673f0f2-fca9-563a-9132-a773405ceba9,9e899dba-f100-51db-9ab0-dfd2e2be95a5,浙江中硼新材料,2026-08-05,provisional_classification,C,APP-11-02,1,reasonable_application_inference,material_manufacturer,task_13
+dd4a6ebe-0f9c-5125-912a-047389d5e956,2261cbff-615a-5676-938d-cd0241cb5555,尚材三维,2026-08-05,confirmed_classification,A,APP-05,1,direct_application,,historical_approved_mapping
+81f82d2c-8488-5789-834d-3bde5f7330fd,f49898e6-8f19-5d96-932b-13a7cc113b80,乐禾医药,2026-08-05,pending_boundary,D,,0,insufficient,material_research,task_15
+4f0bad6d-6eb0-5a1e-8bf4-451dc83d2c7e,0eb80e0f-4906-502e-8c25-3a0e6f03a119,湃沃斯,2026-08-04,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+3d1f3aa9-f70f-5bb6-97d7-3da377fb6e19,2ede116e-c04d-55c0-a1b8-12d154a53d40,太洋科技,2026-08-04,provisional_classification,C,APP-11-03,1,reasonable_application_inference,material_processing,task_13
+96b16dab-f452-5771-9cd0-c89d7203de49,021c3c58-b41d-56e7-905f-3fb591703e2c,迈创峰,2026-08-03,confirmed_classification,A,APP-03-04,1,direct_application,material_service,historical_approved_mapping
+14a65bdf-027e-536e-b4a9-1f80b28480e3,3af131e3-d702-55cd-9350-62abdcf232b7,科源固能,2026-08-03,confirmed_classification,A,APP-03-03-04,1,direct_application,material_research,historical_approved_mapping
+9c9572ca-c441-50be-b8e3-8840ae6ce121,c7db5823-c386-5081-bf29-e57d3de2d5bb,物科超导,2026-08-03,confirmed_classification,A,APP-02-04-03,1,direct_application,,historical_approved_mapping
+9295ba0b-a25c-5a61-b3c7-752fa47afb9d,7e5ae8bc-5f0e-55fc-b3a8-af80da1a0ed9,亚美新材料,2026-08-03,confirmed_classification,A,APP-08,1,direct_application,material_manufacturer,task_13
+5e42ebf7-3b9a-512d-a232-5222ad494fc2,7de9493e-7a9d-5b5b-a2a9-bf0b4f164bfe,中伟半导,2026-08-03,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+06ff6898-19dc-5394-85fc-c5cee5654dd2,3dfb5118-d24d-5a6f-b11a-fa3021149403,理拓新材,2026-08-01,confirmed_classification,A,APP-03,1,direct_application,material_research,historical_approved_mapping
+65abd212-b06b-5a6f-a413-f611a2f577b7,b958c4ba-8c1d-567d-a9a7-cf6464d87b34,赛墨科技,2026-07-31,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+be85a2da-80e0-5395-ab9c-de1a0e609f28,93cd7fb6-253c-590a-86d4-f523a0dd13b4,清荷科技,2026-07-31,confirmed_classification,A,APP-07-03,1,direct_application,material_manufacturer,historical_approved_mapping
+ff102301-4b43-5640-b675-0ca30616bd2b,22a712dc-5efa-5132-897e-af5fb8b88a99,江门和创,2026-07-31,confirmed_classification,A,APP-03-02-03,1,direct_application,,historical_approved_mapping
+ac2f4077-a6e1-5be5-b47c-e7e939208b09,1997db36-af91-5322-86e6-b8bffbf79736,宁波银瓷新材料,2026-07-31,confirmed_classification,A,APP-11-01,1,direct_application,,historical_approved_mapping
+a7a1a12b-1a2b-5c70-af78-46b89ab6a280,a28fb855-f004-5d33-9c69-b5e3b0774a82,齐贤新材料,2026-07-30,confirmed_classification,A,APP-13,1,direct_application,material_manufacturer,historical_approved_mapping
+e4e4cb15-38c5-599e-8c08-f03022953f0f,743be741-f5df-58d3-a5ec-6f545ff324b0,福斯特电子,2026-07-30,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+b8d421fc-c0ba-543d-978d-686732ab369a,f93afb8f-02db-50da-b50d-ed98f0adedfe,晖阳新能源,2026-07-30,confirmed_classification,A,APP-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+8c07c118-c934-584e-b444-a795cff93b2e,829be2aa-535b-50be-90b0-5b33108bab0f,天曜新材料,2026-07-30,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+d71b071d-8be4-52d8-954d-6efb96132549,14475e41-ce5e-5f55-824a-b3ac873a5da5,卓微制造,2026-07-30,insufficient_evidence,D,,0,insufficient,material_research,task_15
+85e616e2-49ba-5ec4-8633-3cefc5b42b87,2ca047e8-71f1-565f-a938-a1b2e5a2243b,赛斯探索,2026-07-29,confirmed_classification,A,APP-10,1,direct_application,,historical_approved_mapping
+35ddc722-2656-58f9-88c9-afec0465920a,cceaf925-2311-56ad-8fa5-2d99e83741d6,明斯特新材料,2026-07-29,confirmed_classification,A,APP-01-03-02 | APP-05,2,direct_application,material_manufacturer,historical_approved_mapping
+37934ba5-ac45-5b30-99b4-1c589e498247,4d708b1c-460d-5d4c-b756-e29ccc08f2bf,埃尔默,2026-07-29,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+a65cabcb-c1f8-5a4f-a1bc-b87eff2f02a9,2bd9ea37-ff6f-50da-90aa-3a61d5d01fe2,默格材料,2026-07-28,confirmed_classification,A,APP-02-03-01,1,direct_application,material_equipment,historical_approved_mapping
+ad5dfc61-a0de-5fe4-9e0e-980c2a7dac15,f68831c3-1fbc-55ab-9dab-b4e4720b439c,旦源星途,2026-07-28,confirmed_classification,A,APP-08 | APP-10-03-03,2,direct_application,material_software,historical_approved_mapping
+9c44f7fd-f137-5f44-b9de-f716fa69cf71,国科超导,国科超导,2026-07-28,confirmed_classification,A,APP-02-04,1,direct_application,,historical_approved_mapping
+46bbb8c6-0146-5e70-ac10-bf8585fddd75,6a9e6668-4e6d-543a-911a-15fd1043ac41,锂硅新材,2026-07-27,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+7d56a547-2225-5a1a-84de-c3e7816fb23d,b47d999a-18e7-576d-b9fc-825bba9ed26c,派镀科技,2026-07-27,confirmed_classification,A,APP-12-04,1,direct_application,material_service,historical_approved_mapping
+7a29ab02-ec6a-5775-9068-fe8b304ff1c1,95dab998-dc30-5a76-bf05-cdfc8fa89c78,为先新瓷,2026-07-27,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+2e823910-6c90-5098-ba35-3d1b56032487,6e4438b1-c5b4-5c61-b649-639d0c7ac20d,致京新材,2026-07-26,confirmed_classification,A,APP-11-01,1,direct_application,material_manufacturer,historical_approved_mapping
+ab0f25a4-0f2e-5f18-8bf5-4162e0ba995c,53d81682-4d5c-55e0-b98f-bc02983d14cf,清大粉材,2026-07-24,confirmed_classification,A,APP-03,1,direct_application,material_research,historical_approved_mapping
+2120cde3-a339-5d56-9b1a-15ed79209e07,b18fbde6-275e-5c96-a2d3-55c3b8e2e3ad,致卓光电,2026-07-23,confirmed_classification,A,APP-07-01,1,direct_application,material_manufacturer,historical_approved_mapping
+a42a1768-762a-5604-a241-6bebbfc5b339,009c2a63-5f8d-5fd8-9647-15d7a0f5a701,聚通石英,2026-07-23,confirmed_classification,A,APP-07-02,1,direct_application,,historical_approved_mapping
+4da1ea2b-a2c5-503c-b19f-774fde47ece2,f0704717-2b0b-52f4-be8d-3776af7670e7,纳佰新,2026-07-23,confirmed_classification,A,APP-01-03,1,direct_application,material_manufacturer,historical_approved_mapping
+9a0e713a-fad6-5314-9617-b941c55cfa2c,c86ba4ca-e229-5841-9e26-1b8dc74ba217,电创新材料,2026-07-23,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+9b97d6a7-b01f-5bfa-a097-051c732656ff,7d64ff7f-f4ba-5acb-81e2-124085fa63ee,德信祥特材,2026-07-22,provisional_classification,C,APP-08-02,1,reasonable_application_inference,material_manufacturer,task_13
+ae0bb9b7-546b-50a2-8c28-8b7a912d855f,5c801ccc-aa0f-5802-91b8-f1905a9e42a9,宇杭先进科技,2026-07-21,confirmed_classification,A,APP-10-03-03,1,direct_application,,historical_approved_mapping
+70bd5b4d-5acb-5c6b-8f5a-4705a2cb88c1,473bd064-34dd-54fe-9a42-ef33274fca5b,中科能源材料,2026-07-21,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+56fb1146-742c-5ace-8ad1-a6dbbcd3ea02,d8348a1e-840e-5282-b8eb-26a47a641fcd,复元新材料,2026-07-20,confirmed_classification,A,APP-03-02-03,1,direct_application,,historical_approved_mapping
+79bccf7c-d9f9-5429-b1c5-5e2bfb8a9806,469c35bc-13eb-50ad-a919-e42beda5173c,奕源科技,2026-07-19,confirmed_classification,A,APP-01-03,1,direct_application,,historical_approved_mapping
+b6d143d5-231b-5c5e-9c04-db57f9d65e82,858cba54-d17c-5775-961b-66b74f90d2a0,佳信新材,2026-07-18,confirmed_classification,A,APP-01-04,1,direct_application,material_manufacturer,task_13
+3d7be451-888e-5342-9ae4-16836d75d238,玄电新材,玄电新材,2026-07-17,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+0725c663-2093-5f77-8248-a50617f10050,a3cb0c22-64c4-55db-8a93-2aea8ccf3739,奥卓新材料,2026-07-17,confirmed_classification,A,APP-11,1,direct_application,,historical_approved_mapping
+0a1be2c2-eb37-5ed2-aecf-8a89709700f7,cfa9e27a-3d3f-53da-8755-14ae63b63f40,青昀新材,2026-07-16,confirmed_classification,A,APP-09 | APP-11,2,direct_application,,historical_approved_mapping
+2fc388dc-af38-58d2-a463-68082dc0e5b1,3339982d-c4f2-5ea4-b826-ad8c10b22760,铂氢新能,2026-07-16,confirmed_classification,A,APP-04,1,direct_application,,historical_approved_mapping
+1d5cf37c-3f7c-5c92-aa32-853918fa304e,2db62822-3b51-5277-9602-9e1719f911de,中科科乐,2026-07-16,confirmed_classification,A,APP-10,1,direct_application,,historical_approved_mapping
+aaccb229-6e1d-5c3a-bd6d-451bc055ad4e,59c23b4d-fc06-55ad-8205-4da92a670472,中科晶益,2026-07-16,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+d58002ef-abc7-5d84-b69d-c90675576342,772f14e0-df8b-589a-b2c4-5be8f1720a9e,封睿电子材料,2026-07-15,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+1b820116-7859-5def-8295-2bed6525104b,5f9af591-0728-5ee1-8162-5cf00f13f46a,博来纳润,2026-07-15,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+2ab0cc8b-3b59-5098-b499-df73b4e60fce,938cfef7-aeb4-5693-b90f-9c0ee61bf3dc,浙江绿能纤材,2026-07-14,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+d634055f-631a-58b7-a794-36aaadcc1f2f,1d7f9572-69a8-572d-8fcd-e021633acca5,汉禾生物,2026-07-14,confirmed_classification,A,APP-03-02-03 | APP-13-06,2,direct_application,material_manufacturer,historical_approved_mapping
+2b4e8193-d30a-54cb-bf37-d88a3a7f700d,724478e7-b5f0-57fc-9901-33f020dddc64,大潮炭能,2026-07-14,confirmed_classification,A,APP-03-02-05,1,direct_application,,historical_approved_mapping
+effe552c-cf67-512e-a6aa-9de574dc1834,980d73fb-a794-5714-8feb-1d96528bb7ce,云路复材,2026-07-14,confirmed_classification,A,APP-14-01,1,direct_application,material_equipment,historical_approved_mapping
+686f5958-53f5-53ef-a834-f413cbf951a2,9a4ba114-36ca-55f8-83cc-8a14d82ba54e,东泰能源,2026-07-14,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+6d6eadf2-e69b-5de4-aa32-772a625249c9,dd0364b6-ef09-5d57-ba48-fefb1fe19711,智仑新材料,2026-07-13,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+38a22351-83eb-5329-ae2f-924055b28284,288abeb7-935c-5c6c-9766-06ec67f15019,宇叠智能,2026-07-13,confirmed_classification,A,APP-14-02,1,direct_application,,historical_approved_mapping
+4f636c99-14a0-534b-92ab-dfb25f1bfe67,a1cae91c-f4db-5b9c-a2ba-c27837e56a1e,兑泰新材料,2026-07-13,confirmed_classification,A,APP-13-04,1,direct_application,material_service,historical_approved_mapping
+a8ce3dd8-fd5c-54af-b2b0-04a0e81f26d7,21b95751-945c-5758-937b-c65cef0b38ff,佰思格,2026-07-13,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+c2c0419f-b6dd-5ca6-ba99-949166f46f62,f170541e-e47d-50e6-9617-d6fcdd0abdb5,科雷明斯,2026-07-10,confirmed_classification,A,APP-03,1,direct_application,material_equipment,historical_approved_mapping
+4a213bbf-e6be-5afa-9106-a1a93caa952b,76cf8d50-691c-554c-aac7-7603ca99ea78,科宜高分子,2026-07-10,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+9f746de1-d75f-5916-982a-c1607081cbcd,977ae41a-febc-5e8d-875c-dfb9380206ce,友山科技,2026-07-10,confirmed_classification,A,APP-03-01-01,1,direct_application,,historical_approved_mapping
+c3063492-8e13-5950-8da3-76f2251f704e,c3de7f53-d2e6-5ff9-9e25-66f4bf00a3c4,维极宇航,2026-07-09,confirmed_classification,A,APP-08-02,1,direct_application,material_research,historical_approved_mapping
+e04b7703-dc8c-5ae1-baf2-09af23b9b140,09b52d00-13a3-5433-8cf8-ef505dbc36f8,泽睿新材料,2026-07-09,confirmed_classification,A,APP-08-02-02,1,direct_application,,historical_approved_mapping
+cb8c47e9-f06f-5f7e-8955-c89aeea13c2e,a30aaad9-dc62-5b1e-bb1a-f8804860d61e,至华能源,2026-07-08,confirmed_classification,A,APP-03-02,1,direct_application,material_research,historical_approved_mapping
+33c9f690-2c1e-50ab-a980-3092d9dc1805,33eecea2-9fdd-5cfa-9fad-5be670a42435,巡航新材料,2026-07-08,confirmed_classification,A,APP-08-02,1,direct_application,material_equipment,historical_approved_mapping
+2178003e-1083-522c-bab5-fe90702f7bb5,26bc5afa-eb08-59b4-8177-c8e10a01b767,宇锵新材料,2026-07-08,confirmed_classification,A,APP-03-04 | APP-12-04-04,2,direct_application,material_manufacturer,historical_approved_mapping
+7b9e9165-4565-5c59-92cb-c90091f3c04a,36754c18-a075-51fe-8bc7-2f8a9f9a6b9f,秦港智材,2026-07-07,confirmed_classification,A,APP-11-04-04,1,direct_application,material_manufacturer,task_14
+d5b15fff-53b7-5ee9-bb8a-0b0ae9fdf411,c961fa85-0b72-5785-a9cb-3334036b0737,深轨变幻,2026-07-07,confirmed_classification,A,APP-06,1,direct_application,material_service,historical_approved_mapping
+19caeb5e-1824-5966-825b-5f6187b2e9d4,9decd256-01f7-5d4d-a62b-8ed642778cbf,贻如科技,2026-07-06,confirmed_classification,A,APP-14-03,1,direct_application,,historical_approved_mapping
+8908a233-53c6-5786-9f5d-947ff9d02b17,1781ffea-3c76-5c16-9832-a01657310c23,昱微新材料,2026-07-06,confirmed_classification,A,APP-01-04-02,1,direct_application,,historical_approved_mapping
+9e045031-bb46-51b9-be05-466fc4dbbed7,9c7c92da-e7dc-5490-bdae-a774164abda9,昂迈创科技,2026-07-06,provisional_classification,C,APP-11,1,reasonable_application_inference,material_manufacturer,task_13
+183c9834-25e2-5f84-9718-f2e67c8f1c5c,dc8426b0-2685-568c-8f8c-3e638ed3f438,米蜂激光,2026-07-04,confirmed_classification,A,APP-12-02,1,direct_application,material_equipment,historical_approved_mapping
+23ebb730-ff17-526d-9800-313b9cf331c7,7a7dc921-8b94-57d6-a1cc-cb952bfc0682,弘润清源,2026-07-03,confirmed_classification,A,APP-13-03,1,direct_application,,historical_approved_mapping
+b1d72fdb-d999-5a39-800f-35e1d802b361,006a6a92-fde5-5d59-a38f-8e61780f2de5,帕若德,2026-07-03,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+dbacc49f-846d-5c02-bf17-e3d33fba8aae,23f02cd5-1d7b-547b-a792-90d51183ab8a,驰韵科技,2026-07-02,confirmed_classification,A,APP-01-02,1,direct_application,material_equipment,historical_approved_mapping
+98f992dc-4b2b-5e3f-8dbf-403e0527ba1c,1fd39731-a982-5c2b-95c4-f00f8113c9d9,纳狮新材料,2026-07-02,confirmed_classification,A,APP-12-04-01,1,direct_application,material_manufacturer,historical_approved_mapping
+ae1f13b2-5c51-5950-98da-642df0826f95,b7ce87f5-7429-5148-92d8-faa0936d4890,寰采星,2026-07-02,confirmed_classification,A,APP-07-03,1,direct_application,material_research,historical_approved_mapping
+c2767146-f2d9-5377-b3ba-ef83f23cc2f1,盛显新材,盛显新材,2026-07-01,confirmed_classification,A,APP-07-03,1,direct_application,,historical_approved_mapping
+6e1c77ad-b5df-579d-af1e-386acfe89043,482d4a24-6881-58e9-ab5f-4376dd0b7e9e,载诚科技,2026-06-30,confirmed_classification,A,APP-14-02,1,direct_application,material_research,task_13
+70ad51de-5bdd-5f36-87d2-f37543df2132,fa9b52db-20a2-5ddf-b48a-91b9c07fe839,京旦新材料,2026-06-30,confirmed_classification,A,APP-01-04,1,direct_application,downstream_component,historical_approved_mapping
+e7839ddd-97ab-53fc-b19f-6a8eb913ac90,fdd87cfe-3f9a-5867-b53f-4f8f03c6edd5,高创稀土,2026-06-29,confirmed_classification,A,APP-08-03-02,1,direct_application,,historical_approved_mapping
+18b8f54e-be17-5150-b29e-61d6f37a3882,3115b031-69d3-590a-84cc-3f5d39d4d306,环龙新材,2026-06-29,confirmed_classification,A,APP-12-01,1,direct_application,,historical_approved_mapping
+64b5c6a0-569b-54cd-b3b7-e4d28eb60067,1e877afa-e02a-5a1c-8d59-15e2ee50adf2,中天胜,2026-06-29,confirmed_classification,A,APP-07,1,direct_application,,historical_approved_mapping
+51de4d2b-cc25-570a-9418-2ef7b67d1e43,39cd829b-e6c5-5213-827e-0ea086594aff,碳真芯材,2026-06-26,confirmed_classification,A,APP-06-03-06,1,direct_application,,historical_approved_mapping
+9434cd54-511c-5375-8a18-be400d8f6227,bacbde3c-e634-5fe8-9aaa-794c43e40199,内蒙新金山,2026-06-26,provisional_classification,C,APP-10,1,reasonable_application_inference,material_manufacturer,task_13
+10c39954-541f-5706-bd18-2670759fcfa8,a9b05215-5ba3-59fb-962f-9a2f59563863,领通新材,2026-06-24,confirmed_classification,A,APP-09-02-02,1,direct_application,,historical_approved_mapping
+781589fd-2833-579e-b4cf-72bb64ce77e1,源归材料,源归材料,2026-06-24,confirmed_classification,A,APP-01-03 | APP-01-03,2,direct_application,material_research,historical_approved_mapping
+68ae1997-eafb-549f-a541-e9c7064f3ea7,21b95751-945c-5758-937b-c65cef0b38ff,佰思格,2026-06-23,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+53ef9e9b-b02e-5839-b17e-609fc1a66e93,6b0f74e8-7125-5db8-806c-eabcd7070452,智聚未来,2026-06-22,provisional_classification,C,APP-13,1,reasonable_application_inference,material_manufacturer,task_13
+31bf5327-17d2-5c10-8e5a-59b6e1a3a523,7429b6f2-f22e-5f91-9ffd-1796708d202d,普利美材料,2026-06-18,confirmed_classification,A,APP-08,1,direct_application,material_manufacturer,historical_approved_mapping
+0e8aa120-d194-5d0c-9158-74b77dafa6fe,9b1c8b36-d852-5509-87c4-900ebb418439,锐欧光电,2026-06-17,confirmed_classification,A,APP-07-01-01,1,direct_application,,historical_approved_mapping
+c2b8f7c7-360c-5195-98f7-9dba8a65dccd,962f2351-ed0e-50b2-855c-e91d205fd0be,聚丰新材料,2026-06-17,confirmed_classification,A,APP-02-05-02 | APP-13-06,2,direct_application,,historical_approved_mapping
+b9fb38f8-7eec-598b-b502-3ac9418daac8,768e8450-2211-5cd3-91ea-bbca2be92e88,珈云新材料,2026-06-17,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+5506be90-5ed2-5449-9af4-b1182f61b568,cdc8fc4e-6968-5c3b-9313-257f335638e5,八咏新型材料,2026-06-17,confirmed_classification,A,APP-03-02,1,direct_application,material_processing,historical_approved_mapping
+71671ea8-5346-59a1-a054-832f5f1a1b3e,3c40cc47-c38f-54ae-8558-c1ddaa4ff2ba,中科优材,2026-06-17,confirmed_classification,A,APP-12-02,1,direct_application,,historical_approved_mapping
+7c9ad69d-b447-588e-b873-28b6b8c446e2,db289fca-b4e7-517f-913d-cdfef77600c9,云启新材料,2026-06-16,confirmed_classification,A,APP-07-03,1,direct_application,,historical_approved_mapping
+9a30359c-ec68-5cd5-866a-d8af5da9f7a8,7432cc20-bfc9-505c-97e4-0f4e6f922a8b,赛美泰克,2026-06-15,confirmed_classification,B,APP-01,1,industry_chain_application,material_equipment,task_13
+7302c212-eb0f-543d-be7a-5ff8e88ec0d2,231ef441-3bb0-5669-ab70-78455181049a,湖北航聚,2026-06-15,confirmed_classification,A,APP-11-04-05,1,direct_application,material_testing,historical_approved_mapping
+31acd606-3103-5be4-9a7e-9e060fc9b1fc,34513d42-5dde-5e9b-8c6a-cf374b723a15,安蒙微球,2026-06-15,confirmed_classification,B,APP-15-02,1,industry_chain_application,material_research,task_15
+26ef77a4-53fa-56c6-b0a2-17a4a5ceffc0,中科电墨,中科电墨,2026-06-13,confirmed_classification,A,APP-12-02,1,direct_application,downstream_component,historical_approved_mapping
+5e58edac-c260-5d94-9cee-4fc9a656945e,4e306bc5-2068-5957-808e-ea741c230fc0,淮瓷科技,2026-06-12,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+f6654199-f400-57e7-9e78-f852d6e0d57a,558873f5-0bd2-5058-9af5-cde7fbb8ed8b,超磁科技,2026-06-11,confirmed_classification,A,APP-02,1,direct_application,material_research,historical_approved_mapping
+6fedc4be-5fb5-59da-9d2b-4fddba963fba,5b69d447-d21d-5df0-87d8-732dc2e99fcc,星汉飞宏,2026-06-11,confirmed_classification,A,APP-08-02,1,direct_application,material_manufacturer,historical_approved_mapping
+08793efe-2fa4-55da-a97f-c1cb95a9ed2f,517afb5d-2a5a-563d-9dd7-338d39b2c0c6,绿锐新材料,2026-06-09,confirmed_classification,A,APP-04-03-05,1,direct_application,material_research,task_13
+e5c8ddbe-3c9b-51c4-b025-773d0f5b045e,墨锋科技,墨锋科技,2026-06-09,confirmed_classification,A,APP-06,1,direct_application,material_equipment,historical_approved_mapping
+2c6a44dd-f3a1-5acd-9778-05b92d938526,acc947af-57d0-596e-a097-5d65ebec776a,微石新材,2026-06-08,confirmed_classification,A,APP-06-02-04,1,direct_application,material_manufacturer,historical_approved_mapping
+f7c278a5-ff1c-5926-ba81-762911a45b4e,371128fe-4002-5b58-a566-de964047e2f1,廊坊长盛科技,2026-06-06,confirmed_classification,A,APP-08-02-01,1,direct_application,,historical_approved_mapping
+1bb09884-059a-59c5-a20f-4fc9618cd514,ee58e0ae-0e22-5e0b-b1a5-d2704a6f53fb,鲁班尺新,2026-06-05,confirmed_classification,A,APP-12-04-02,1,direct_application,material_service,historical_approved_mapping
+16fbd894-572f-5efc-8b3c-74efe77473c5,a0dca2f0-fabd-5baa-9a27-b9a37b871bc2,育材堂,2026-06-05,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+cfbd3ecd-0c55-55ae-8269-ff0e5cce000b,81399c99-992e-55d5-a44e-faa9314e057e,禾臣新材料,2026-06-05,confirmed_classification,A,APP-01-03-03 | APP-07-03,2,direct_application,material_manufacturer,historical_approved_mapping
+25620b72-7e99-5be6-a9e8-f043742d4576,8bbb0524-9897-536c-b4ed-b60ede3ba6d1,南南铝箔,2026-06-04,confirmed_classification,A,APP-03-04-04,1,direct_application,,historical_approved_mapping
+572ff612-36ea-50ad-a094-bf2e4f64d986,5639a70e-7ff0-5d84-8821-3f16ba51ed3f,苏维中合,2026-06-02,confirmed_classification,A,APP-08-02,1,direct_application,,historical_approved_mapping
+1dfccb1a-de09-55e6-8b33-65eca540c2f1,b56e1c40-3cfe-50df-8e9b-80506214df47,新晟海材料,2026-06-01,confirmed_classification,A,APP-03-01-01,1,direct_application,material_manufacturer,historical_approved_mapping
+be96d0af-a71b-55bd-b420-17d120831955,2f806b30-4a2d-598a-9ab6-22986914ea21,赛珀新材料,2026-05-29,provisional_classification,C,APP-01,1,reasonable_application_inference,material_research,task_13
+b017fdc2-5b89-5b5e-a57b-05f347af8a7b,7c47ccc6-b18c-54e3-8bd7-7f7cb88e1006,京博新材,2026-05-29,confirmed_classification,A,APP-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+45e01d56-b938-593e-aabc-8640e6a493f9,eaae6355-3f2f-5ba2-a6af-9ef4ab33b340,旌晟超导,2026-05-28,confirmed_classification,A,APP-02-04,1,direct_application,,historical_approved_mapping
+34977f35-4e7d-550d-93f9-96a062946d28,cf65a443-875b-593c-a6fc-fd30263bfe79,格源新材料,2026-05-27,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+1798e529-9ff7-5f5b-a29d-662e3d8022e7,213f8f48-cc8f-5aa4-9c2d-d337cd3964e1,拓邦华创,2026-05-26,confirmed_classification,A,APP-12,1,direct_application,,historical_approved_mapping
+c5a286af-7797-5623-a6d7-531623bd66e6,2f58d998-18bf-5425-80b1-fe9cd2a8b53b,博雅聚力,2026-05-26,confirmed_classification,A,APP-07-03,1,direct_application,,historical_approved_mapping
+3fa24ec4-9a59-5ee5-98af-4bf616345e9a,ce960c90-64a8-59ab-89f5-11ed62941151,极钼芯科技,2026-05-22,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+7a20608a-b146-51f2-942d-3178ba0749b4,2c76be6b-2455-5587-ba2c-0bdbe97f0d32,普兰纳米,2026-05-22,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+a4f2935f-2458-5cc5-83ec-5673b5bb2856,9816f74a-f953-5d42-a9d4-43840d49508c,拓荆字石,2026-05-22,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+49487623-5b8e-5a94-b761-b4a415ae54a0,18a3166d-3442-5046-b9e2-1825f1ef813b,戴尔蒙德,2026-05-22,confirmed_classification,A,APP-12,1,direct_application,material_manufacturer,historical_approved_mapping
+347d8115-7edf-53f2-bb11-27cf3bf2ac08,905d59cd-52e7-5f94-8e47-b5a2b2342ed6,仕天材料,2026-05-22,confirmed_classification,A,APP-08-04,1,direct_application,,historical_approved_mapping
+e9fe299c-af54-5f5d-b065-69ca271c4019,fa54fe4f-a8fb-5c59-b311-aa059817186f,启真光电,2026-05-21,confirmed_classification,B,APP-01,1,industry_chain_application,material_research,task_13
+449a76a9-8ebd-52fc-b79c-7b1d97922a9b,3ba08f1f-1778-5d34-b4e0-53b0142b300f,盖诺超菱,2026-05-20,confirmed_classification,A,APP-11-04,1,direct_application,material_service,historical_approved_mapping
+d17055fb-9713-5add-ba2f-3e9f1072fd29,621eb075-6bdc-5289-9fc7-f360264b66ff,德清德为,2026-05-15,confirmed_classification,A,APP-07,1,direct_application,material_manufacturer,historical_approved_mapping
+d3f29ae6-7813-54f7-9582-ee360d11c9fc,6b38896f-f2ed-5cc5-b443-82d9b27cbbbf,希森美克,2026-05-15,confirmed_classification,A,APP-12,1,direct_application,material_research,historical_approved_mapping
+2d4350be-ea1a-53f4-9908-63c5fd714d07,13ec40af-91a5-5196-a242-740f2a25b62b,武汉碳翁,2026-05-14,confirmed_classification,B,APP-03,1,industry_chain_application,material_manufacturer,task_13
+de12cf6c-9259-5457-871f-214a4965a5bb,ba6f0e8d-d532-5b4d-8b4b-f391867b3db6,易飞得材料,2026-05-14,insufficient_evidence,D,,0,insufficient,material_testing,task_15
+01e478d3-8a91-5991-a26b-0f3875a2bc9d,af12be87-9eab-5dc1-b185-4cd46bf87ecc,凌芯科技,2026-05-14,confirmed_classification,A,APP-10-03-01,1,direct_application,material_equipment,historical_approved_mapping
+4ad7284d-4bf0-5b1b-9960-eee430d5e9a9,61b9f1ac-5ce5-50e6-b819-5dc33cb0ab0c,木王科技,2026-05-13,confirmed_classification,A,APP-01,1,direct_application,material_testing,historical_approved_mapping
+dbc6dc5c-2b09-5aff-9cf5-d494653aea86,b81c8c47-caf4-5f42-bfe9-294539a936a9,景烁创联智能,2026-05-13,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+6cbf6943-41b1-57cb-985f-1d50fa85dc4b,1e89b53b-f000-5337-9fb7-5ce93a7b4434,中耐新材,2026-05-13,confirmed_classification,A,APP-03 | APP-08,2,direct_application,material_manufacturer,historical_approved_mapping
+8b246b14-4bc0-56fc-8d22-488355f8e545,72d5b2b8-2c22-53d2-9450-a279c3ca0432,先宁新材料,2026-05-12,confirmed_classification,B,APP-13-04,1,industry_chain_application,material_research,task_13
+7315e5f4-8031-54a9-a3cd-20d700842864,13ec40af-91a5-5196-a242-740f2a25b62b,武汉碳翁,2026-05-11,confirmed_classification,B,APP-03,1,industry_chain_application,material_manufacturer,task_13
+f4e0260c-7aa6-5d2c-a462-b97567fe9dba,cfc2b465-8673-58ad-b517-bba2db42017c,思摩威,2026-05-11,confirmed_classification,A,APP-07-03 | APP-07-03-02,2,direct_application,downstream_component,historical_approved_mapping
+215446e9-6401-5d9f-9288-01d836e1605d,febaf40e-d18f-52c8-8efe-4e34fe893302,智邦锂电,2026-05-08,confirmed_classification,A,APP-03,1,direct_application,material_research,historical_approved_mapping
+975efcae-5d4c-52ef-8706-14c1e9b9b1eb,249edf03-8c33-5223-8586-903d5ee8afd4,普冈电子,2026-05-08,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+0861cbd9-f429-50b1-b239-2448e43c6e67,16666f09-532d-5e11-aa77-33619c76119f,天石科丰,2026-04-30,confirmed_classification,A,APP-03-03-02,1,direct_application,,historical_approved_mapping
+4395b94b-f7ab-59f5-9d96-9f41b9623ebc,e423e67a-af2e-5605-b923-b56e9aa2195c,沃莱新材,2026-04-29,confirmed_classification,A,APP-10-02,1,direct_application,downstream_component,historical_approved_mapping
+06f7fd73-b5c9-5c20-a80d-97fcbf27f534,877aadce-57cc-5207-a2c8-f8cef10f9d99,埃力生,2026-04-29,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+fabf87d5-34fc-578e-89ca-fe78f2d403d5,714e1f9a-de73-52a7-8d91-1d84a8b3da56,华陆新材料,2026-04-29,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+6a2bdb1a-fef3-5bf6-b0fd-f53fb0f54b95,0660c7cd-7928-58c2-a633-9fb87018aeb7,旭晶光电,2026-04-28,confirmed_classification,A,APP-07-01-01,1,direct_application,,historical_approved_mapping
+78a8bac2-5327-5883-89ee-b66b3dda9056,9b155e9e-521a-51e9-bc6c-ae4b74f90830,华钨新材料,2026-04-28,confirmed_classification,A,APP-10,1,direct_application,,historical_approved_mapping
+4ffa5ee6-e490-508e-b094-10df8524ba88,d88c30fa-88f8-5aef-8dde-29088caffcb2,创能惠通,2026-04-28,confirmed_classification,A,APP-03-01,1,direct_application,material_manufacturer,historical_approved_mapping
+6a8c4199-5a40-531b-a96e-cef6ed4b974c,516a1f62-4a7b-5b0f-98c4-f4d42675e533,仙邦新材料,2026-04-28,confirmed_classification,A,APP-03 | APP-10-02-02,2,direct_application,material_manufacturer,historical_approved_mapping
+cdb51660-e70a-566a-a233-8e38869a7362,55203c90-dd69-575a-adb0-6dd6539d79c0,圣莱特,2026-04-27,confirmed_classification,A,APP-08-03,1,direct_application,material_manufacturer,historical_approved_mapping
+cdad381b-4009-5527-91ce-8e85885b8034,34bcdcea-0e19-59ef-aae8-4e7e94ca3477,沣锂科技,2026-04-24,confirmed_classification,B,APP-01,1,industry_chain_application,material_research,task_13
+7f2977ff-9598-55be-bd0f-5808f370040a,4cc12a6d-c733-530a-a5d5-d9e50ed49168,唐晶量子,2026-04-24,confirmed_classification,A,APP-07-03-01,1,direct_application,,historical_approved_mapping
+088d3507-3b82-55f8-bc48-b824161a0aa4,4f164245-af94-52ab-bfc1-520bc89f31d7,五河先导,2026-04-23,confirmed_classification,A,APP-07,1,direct_application,material_manufacturer,historical_approved_mapping
+7df35225-3b79-5045-af2e-cfd7de619738,08feb698-e552-5b94-82dd-cb642578d656,澜晶光电,2026-04-22,confirmed_classification,A,APP-07,1,direct_application,material_service,historical_approved_mapping
+4fab0d68-9f91-52a1-9804-d0e31ba71ec5,a85a9128-49a2-5982-aae1-b08f118e055a,国望高科,2026-04-22,confirmed_classification,A,APP-14-03,1,direct_application,material_manufacturer,task_13
+f11884c7-0e3f-5ab3-a28a-4125019cbd88,5f9af591-0728-5ee1-8162-5cf00f13f46a,博来纳润,2026-04-21,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+cb63b2e3-0a93-5624-822d-c7032852ec47,dfd46ed2-7c8b-5d7d-a3fb-a09958b7932f,晶正电子,2026-04-20,confirmed_classification,A,APP-07,1,direct_application,,historical_approved_mapping
+f7ee392a-7205-5dea-88a3-87bc33b6c27a,b7517a81-ed90-5a44-9f86-b8d488aaae00,天津中矿资源,2026-04-20,confirmed_classification,A,APP-01 | APP-07 | APP-10-01-03,3,direct_application,material_manufacturer,historical_approved_mapping
+ef48fe7d-fdc4-55be-b1c5-2943e7a80f81,5d3e0cf0-68da-59e0-9551-744670cc4d9b,合肥聚能超导,2026-04-20,confirmed_classification,A,APP-02-04,1,direct_application,,historical_approved_mapping
+f8ebdbba-0aa2-5699-af43-751d9f54af83,5841b19e-237d-5ff7-bc54-7bc67a28627c,万创新材,2026-04-20,confirmed_classification,A,APP-08,1,direct_application,material_manufacturer,historical_approved_mapping
+ee1e9f8a-91a0-5290-9c07-4d51515f98e0,b56e1c40-3cfe-50df-8e9b-80506214df47,新晟海材料,2026-04-17,confirmed_classification,A,APP-03-01-01,1,direct_application,material_manufacturer,historical_approved_mapping
+c192a1e4-d1f8-57a0-8e46-d7445350a187,a1cae91c-f4db-5b9c-a2ba-c27837e56a1e,兑泰新材料,2026-04-17,confirmed_classification,A,APP-13,1,direct_application,material_service,historical_approved_mapping
+63c17d7f-ddbb-55bb-b22c-3b86b60e815e,bb4da912-27ac-5f8c-b187-474cb7828f25,巨星新材,2026-04-16,confirmed_classification,A,APP-02-02-01,1,direct_application,,historical_approved_mapping
+0c5ced42-e34c-59b3-8314-afc9d0e70b1f,c41d8e3f-6b0b-5243-9fd6-7643a9c44a40,宝益科技,2026-04-16,confirmed_classification,A,APP-12-01-01,1,direct_application,,historical_approved_mapping
+d82c1182-0ba9-5a12-965b-89f048b36800,f423f1e6-22af-5f30-93ab-70dcae965632,奥科丽新材,2026-04-16,insufficient_evidence,D,,0,insufficient,material_research,task_15
+812063a1-28cd-5f8b-af96-23f95e2f4b1c,95d60035-bd1e-50cd-89d1-5669162274d3,上海一郎合金材料,2026-04-16,confirmed_classification,A,APP-08-01-01,1,direct_application,,historical_approved_mapping
+8ae95e1c-13e9-578a-be3b-904f60464a43,558ffd0f-11fc-5dfc-bb91-2a8fcfc739d0,金睿达稀土,2026-04-15,confirmed_classification,A,APP-02-02,1,direct_application,,historical_approved_mapping
+e0c8cf2a-3c7e-5037-9712-23db778863bd,dfd46ed2-7c8b-5d7d-a3fb-a09958b7932f,晶正电子,2026-04-15,confirmed_classification,A,APP-07,1,direct_application,,historical_approved_mapping
+e4c04a89-5d31-571b-a61e-61019b4ed786,16a941d5-0432-55fa-8efb-d05f9488bfa8,华友新材料,2026-04-15,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+31efb8d9-85d8-5555-a565-ccd0e8f05653,6e6324f3-d9fa-58a1-bb33-4eeb34afc8f6,方格分子,2026-04-13,provisional_classification,C,APP-12,1,reasonable_application_inference,material_manufacturer,task_13
+cc52c60a-34b5-5caa-b5d1-5cbf909d4153,b5f94441-6bc4-5ce8-8d42-ce7a8cff6e1e,顺铉新,2026-04-09,confirmed_classification,A,APP-12-01-01,1,direct_application,,historical_approved_mapping
+8a164ac5-9af5-5702-be52-0459c159167b,cb5ee81b-73df-52bc-a8fb-3019e79b8b42,致德新能源,2026-04-09,confirmed_classification,A,APP-03-02,1,direct_application,material_research,historical_approved_mapping
+bfd6f8ef-9512-562a-8a70-023575df0c64,1e9f7ddb-217b-5ebf-91cf-12c1b7307b84,硅源新能,2026-04-08,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+cc92db4f-a841-59e3-97ea-a1be49bf468d,8b1afd8a-72b8-59fa-8b4f-65e478b7e040,碳基工研,2026-04-06,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+4c35b6b6-be67-58d4-98f3-c2ef696e40e0,bfcad698-4d9b-5b7e-83aa-aadfde5031b7,佳膜环保,2026-04-03,provisional_classification,C,APP-12-03,1,reasonable_application_inference,material_manufacturer,task_13
+898417f6-ef7c-533a-9eae-931de3fdeea5,410865c4-868a-54da-9cea-79748381f74f,京磁新能源,2026-04-03,confirmed_classification,A,APP-02,1,direct_application,downstream_component,historical_approved_mapping
+53a2e4f3-fc16-5aa0-b67f-ef39329fac2b,bc901a1d-4d34-5f27-b323-b9fb36088d91,九州星际科技,2026-04-03,confirmed_classification,A,APP-11-05,1,direct_application,,historical_approved_mapping
+984deb72-7180-58d2-84fa-c3719cc4d4b2,570b5b48-3d12-5375-bc97-e5c020651dc6,墨睿科技,2026-04-02,confirmed_classification,A,APP-06-03-04,1,direct_application,,historical_approved_mapping
+ca0c6453-48ef-571d-af33-b9dc6895e015,737231da-c260-55ff-932a-b0f8f8a661db,卓润新材料,2026-04-02,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+627359f8-0040-583a-bb2d-007f214feea0,47e63751-0c6b-5ac7-b085-9317ed3a398a,大化国瑞,2026-04-01,confirmed_classification,A,APP-10-03-03,1,direct_application,,historical_approved_mapping
+00aa9c95-ca85-5a56-ac3e-afdab8ac49d6,ee7f613f-d187-5d24-a55c-19ac20c18c03,元泰能材,2026-04-01,confirmed_classification,A,APP-04,1,direct_application,,historical_approved_mapping
+548f3d38-3c45-5c70-8333-74c383fd4c62,b18fbde6-275e-5c96-a2d3-55c3b8e2e3ad,致卓光电,2026-03-30,confirmed_classification,A,APP-07-01,1,direct_application,material_manufacturer,historical_approved_mapping
+b60f017f-5769-5d2b-bf4c-7a1c4748fb7c,b18fbde6-275e-5c96-a2d3-55c3b8e2e3ad,致卓光电,2026-03-27,confirmed_classification,A,APP-07-01,1,direct_application,material_manufacturer,historical_approved_mapping
+ab33a290-8691-54d0-88a9-ab391389392f,aef36071-8e0d-5be8-a195-a403c15ce053,华宸锂硅,2026-03-27,confirmed_classification,A,APP-03-02-03,1,direct_application,material_manufacturer,historical_approved_mapping
+5fd94eca-e330-5aa4-a438-cf5651fde6ef,b2296033-52a5-5725-8107-c67d0aeb570f,荣耀电子,2026-03-26,confirmed_classification,A,APP-01-02,1,direct_application,material_manufacturer,historical_approved_mapping
+9e2bddec-402d-5d17-85a4-647b5703294b,b1f5e045-0e3d-529a-b70d-0422bfe03168,禾电科技,2026-03-26,confirmed_classification,A,APP-03-01,1,direct_application,,historical_approved_mapping
+399fa0c0-d2d0-5007-89d7-0e193c2f0e15,8f15b0fb-390b-5974-8215-8cdf93e1af9d,申玥半导体,2026-03-26,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+87f168c6-ac81-5d65-8073-244e1709d177,4856e8e7-8143-5a40-af25-dcd11a063fd6,泸州升宏,2026-03-26,confirmed_classification,A,APP-05,1,direct_application,,historical_approved_mapping
+009d6d74-9b91-5faa-86bb-4c1b9f07ac77,2697b95b-ad92-547e-a5f8-4c6c44e996a5,大连金煜,2026-03-26,confirmed_classification,A,APP-04,1,direct_application,material_equipment,historical_approved_mapping
+b6028955-6ea6-5246-bc0b-7e8c183bb622,f44908c0-e2c8-5d71-9692-141b01b24d4b,上峰芯材,2026-03-26,confirmed_classification,A,APP-01-02,1,direct_application,material_service,historical_approved_mapping
+8fc22ae9-a2a0-5f4b-a7c8-e182bd600e90,23da9f21-0765-5786-a50f-9bf453521ac1,华芯密封科技,2026-03-25,confirmed_classification,A,APP-01 | APP-11-02-04,2,direct_application,,historical_approved_mapping
+5d7adefa-020f-5330-bbfe-a154088d3f45,349dffe4-1b5d-58df-9c88-817fd83d733d,奈创陶瓷,2026-03-23,confirmed_classification,A,APP-01-01-01,1,direct_application,,historical_approved_mapping
+cc34ccc2-9f8d-5850-a669-ab85a683f95f,b1d8826f-a2e2-5a48-a4c5-11363f769aa4,卡涞复合,2026-03-23,confirmed_classification,A,APP-08-02,1,direct_application,downstream_component,historical_approved_mapping
+675003a1-8acd-5e53-9301-efcbb05ece92,Fungifuture,Fungifuture,2026-03-23,provisional_classification,C,APP-14-03,1,reasonable_application_inference,material_manufacturer,task_13
+c1b101d8-edbb-5c32-a264-2b604465240a,d4d71901-6bbd-55f3-8b4b-41e4f5288fa9,申赛新,2026-03-20,confirmed_classification,A,APP-14-01,1,direct_application,,historical_approved_mapping
+5ad03544-adf9-5417-af6c-db2f8a4248ad,5f0e99b0-a79d-5322-80f3-5f39b0bb731f,中科皓烨,2026-03-19,confirmed_classification,A,APP-07-01 | APP-08,2,direct_application,,historical_approved_mapping
+6fdb0117-afce-5d59-b891-b90a34a1a390,7c55a423-1f46-57f7-b08a-10d5e25e321d,鹏耀科技,2026-03-18,confirmed_classification,A,APP-10-03-03,1,direct_application,material_research,historical_approved_mapping
+cfafa439-ac9b-50ba-950b-b631a3f7dd84,57dd658b-d67f-57b5-8206-47343e89a92c,深睿探索,2026-03-18,confirmed_classification,B,APP-01,1,industry_chain_application,material_research,task_13
+5e58d045-6479-54c1-b621-5d8ca89279a2,1184f88b-a6f1-5cad-871a-589d2a7df2c4,硅宁半导体,2026-03-17,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+d59b9f40-dc19-5063-b493-d722c71843be,d20848b8-8e42-57ee-9beb-d73dfcd83e39,亨睿碳纤维,2026-03-16,confirmed_classification,A,APP-08-02,1,direct_application,,historical_approved_mapping
+2ca5c259-2105-5e89-b2d1-db187d823006,8a7d3d94-b25a-536b-9e5e-efb5504dd7ab,中隐新材料,2026-03-16,confirmed_classification,A,APP-02-03-01,1,direct_application,,historical_approved_mapping
+64405e9d-d712-5d18-b6cd-6baf1eae12ad,ec23a09a-4186-5b0d-9982-dc44a282d6ce,紫宇新材,2026-03-15,confirmed_classification,A,APP-01-03-02,1,direct_application,,historical_approved_mapping
+1588fac6-8ed1-5487-9ef7-9787f6520970,dc54b6de-6d90-53ca-b9af-ea36cfac0020,莱韦美特,2026-03-13,confirmed_classification,A,APP-08-03-02,1,direct_application,,historical_approved_mapping
+0bc51562-6b7b-5208-8ae9-a342a777a4dc,0231f050-89f2-5e0c-9200-b41c25425c87,晶镓半导体,2026-03-13,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+f5a3bde1-a2be-574f-b99d-d26db0929ec4,20fd535d-5723-5b98-bc0f-e97ab5f7d624,富霖新材,2026-03-12,confirmed_classification,A,APP-02-01-04,1,direct_application,material_manufacturer,historical_approved_mapping
+9fe33351-31ea-5eb5-b157-42e8b368e37a,f65c260d-58d8-55fe-b026-b3815289fe0a,宝顺昌,2026-03-11,confirmed_classification,A,APP-10-03-03,1,direct_application,,historical_approved_mapping
+adfba396-9442-562d-8bdf-1cb0cbeffca5,7b49d784-8439-53b9-b01c-734ca483d087,卡贝尼,2026-03-11,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+849700e9-dbaf-546e-bc91-c93c995ac857,97debd5b-b4a1-5fdb-9f7f-d46c23b272df,秀朗新,2026-03-10,confirmed_classification,A,APP-07-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+9460ef1b-156b-5069-89e2-8b7768db98a5,fbbfd28e-798f-5dad-8bf8-a84ef231c9fe,百川新,2026-03-10,confirmed_classification,A,APP-03 | APP-13-04-04,2,direct_application,material_recycling,historical_approved_mapping
+39006b3c-bc58-5b63-b899-bea8931a9b66,2ede116e-c04d-55c0-a1b8-12d154a53d40,太洋科技,2026-03-09,provisional_classification,C,APP-11-03,1,reasonable_application_inference,material_processing,task_13
+558b9bc6-7df1-5c34-9d32-e15137a91b91,6b5513f0-5310-509e-a224-1cefd09128d3,新扬新,2026-03-08,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+698f1839-0d8d-53c0-898e-a9b0765d56ef,e2d0cb72-e172-50ac-8b55-08f86075e49c,银和创新材,2026-03-06,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+e459d60d-3267-5d59-af16-09a0c8d30e6b,禾材高科,禾材高科,2026-03-05,confirmed_classification,A,APP-08 | APP-10-03-03,2,direct_application,,historical_approved_mapping
+b5b2bdb2-dfd1-5a0c-ad87-0d3ba8aea773,23b46d6a-32de-5e60-b97b-cb8527f23c3c,四川航大新材料,2026-03-04,provisional_classification,C,APP-11-02,1,reasonable_application_inference,material_manufacturer,task_13
+608625f1-3c30-53d6-a45a-cb117e97cb34,98ed0864-dd47-5a0c-9ef3-dfec66eadf37,世鑫新材,2026-03-02,confirmed_classification,A,APP-08-02-02,1,direct_application,,historical_approved_mapping
+998e4231-4c81-5673-8cf3-e3627e0399d1,66d98da6-47ae-5cae-93ed-4573f8f9e402,麓容新材料,2026-02-28,confirmed_classification,A,APP-03,1,direct_application,material_service,historical_approved_mapping
+ce0c02ac-1a36-5908-a59f-2477c438e0dd,4da26809-3671-5385-b5cf-a49932872042,浔图科技,2026-02-27,confirmed_classification,A,APP-09,1,direct_application,material_manufacturer,historical_approved_mapping
+12463e81-6174-57ff-b86c-54690db28e8b,5b6592a3-4b1d-5917-9468-94a2b7ad7093,新川新材料,2026-02-25,confirmed_classification,A,APP-05,1,direct_application,,historical_approved_mapping
+29416bc7-96da-5629-bf77-c3e909facd72,381a4095-dbe2-5234-8dde-9677f78cbf6b,一盛新材料,2026-02-25,confirmed_classification,A,APP-06-01,1,direct_application,,historical_approved_mapping
+f55c6366-f8d3-5684-86fe-0273c2293819,5c210e6c-ea52-5d87-b217-63f468366db3,淄博德源,2026-02-24,confirmed_classification,A,APP-11,1,direct_application,,historical_approved_mapping
+f340ca8c-efc7-5d20-b3dd-732436d260c0,e1818ab2-3e35-5191-9ec0-bfaac067c714,海普功能材料,2026-02-24,confirmed_classification,A,APP-13-03-01,1,direct_application,material_equipment,historical_approved_mapping
+7f9b0084-38e2-51fd-b6c8-ff800316fe8d,00288988-fc37-5071-aabe-ca98d8b40e9d,派拉纶,2026-02-24,confirmed_classification,A,APP-12-04,1,direct_application,unknown,historical_approved_mapping
+b2069d79-5852-5bb1-b372-6232ddfdd8ae,46b7a94c-ada8-5662-8146-95ec715581e5,猛成科技,2026-02-18,provisional_classification,C,APP-11-03,1,reasonable_application_inference,material_manufacturer,task_13
+0742aaad-e972-57a1-b75e-99392029f8d6,39f01582-e150-51ff-8820-75d66f3f70e4,钥熠电子,2026-02-14,confirmed_classification,A,APP-07-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+7a0869ea-4bcf-5d25-a493-02b89b99dc73,8bbb0524-9897-536c-b4ed-b60ede3ba6d1,南南铝箔,2026-02-14,confirmed_classification,A,APP-03-01 | APP-03-04-04,2,direct_application,,historical_approved_mapping
+f6ba31bf-4ed1-5d63-95a5-e1484fb14ce0,c7a1c4ee-a61e-508f-bdca-9adf73128cbc,览锐光电,2026-02-13,confirmed_classification,A,APP-12-02,1,direct_application,material_research,historical_approved_mapping
+be93c889-9692-5ad0-a062-d02adcef4a53,ca40e280-1498-586a-be07-f278291f7649,格纳应用,2026-02-13,confirmed_classification,B,APP-01,1,industry_chain_application,material_equipment,task_13
+77dff46c-6522-57d7-8fe9-4df1815a6291,9f71d1b5-ccdb-5f0b-b7d2-42b77607df6d,海谱润斯,2026-02-12,confirmed_classification,A,APP-07-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+0a85aae3-b0c5-53b3-b525-983375f1ab19,34179173-6008-562b-b65d-6a9f8a596cde,上超材料,2026-02-12,insufficient_evidence,D,,0,insufficient,material_service,task_15
+7fd646a7-979c-5281-8414-d265712207fe,cfa9e27a-3d3f-53da-8755-14ae63b63f40,青昀新材,2026-02-11,confirmed_classification,A,APP-09 | APP-11,2,direct_application,,historical_approved_mapping
+db765468-97f0-59d5-bb75-c7eae2d42695,8f9acc7d-9244-5e82-be9f-cb5c3541fe19,百柔新,2026-02-11,confirmed_classification,A,APP-01-04-01 | APP-05,2,direct_application,material_manufacturer,historical_approved_mapping
+5d9c8f27-29c6-580b-b457-f0cb37560614,52cb9593-40ec-5e19-b573-210d60df2be2,中科海锐,2026-02-11,confirmed_classification,A,APP-08,1,direct_application,,historical_approved_mapping
+bb4e5f01-25fe-5218-8ffb-275846ff2773,16e17324-1e56-5418-a54d-3b379de3e490,爱尔思轻合金,2026-02-10,confirmed_classification,A,APP-08-03 | APP-09,2,direct_application,material_processing,historical_approved_mapping
+958cb74d-11b9-5c9a-9ece-a2bb2d9f7270,232a6169-2345-54cd-bd25-d372ab8f5dbf,泽电新,2026-02-10,confirmed_classification,A,APP-11,1,direct_application,material_manufacturer,historical_approved_mapping
+229bb8aa-2c41-5464-9947-5df54168a09b,03fb8405-0fac-5a0d-99e1-c34464995378,凝石材料,2026-02-10,confirmed_classification,A,APP-05-03,1,direct_application,,historical_approved_mapping
+839ef053-58cc-5903-b7bc-bc80fdb6b627,47136c91-0b3b-56a9-864f-b189401a2f32,锐诺光学,2026-02-09,confirmed_classification,A,APP-07,1,direct_application,material_manufacturer,historical_approved_mapping
+fb5c0baa-2949-50e3-8427-2ec62349e2fe,272389ab-3905-52fa-86a7-f83f528985f5,吉研新材料,2026-02-09,confirmed_classification,A,APP-02-04,1,direct_application,material_manufacturer,task_13
+40cd1481-3371-521a-afd2-83466ebad184,201c08cd-655a-5cea-abd2-067e9a0e8a96,融通高科,2026-02-08,confirmed_classification,A,APP-03-01-01,1,direct_application,,historical_approved_mapping
+fedc5ba0-7b38-5995-abd6-3c77acf72e05,a7de93cd-3291-5a20-9691-9d3f40ef8661,镓创未来,2026-02-06,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+daf58765-bad3-5244-9c13-5ff71ac13ac3,a9ec4ed1-dffb-5304-991e-559e05bf6bae,锆臻新材料,2026-02-06,confirmed_classification,A,APP-11-04-05 | APP-12-04,2,direct_application,material_research,historical_approved_mapping
+2e9720b3-6445-594b-bf79-353a5a33a36c,93fd1c12-74aa-5b97-98d9-bd0511cff2ab,茗朗科技,2026-02-06,confirmed_classification,A,APP-06-01,1,direct_application,material_manufacturer,historical_approved_mapping
+0dacd964-2c8c-53fe-8ab3-25a074dbae50,f7886eb9-689d-53cd-9ba0-8a85d21c1ca3,福州爱因科技,2026-02-06,confirmed_classification,A,APP-01-01-01,1,direct_application,,historical_approved_mapping
+f28660d3-d915-5478-97c0-2d44ed5f0840,78887aef-4442-5dda-91cf-1f2ec40e7e4f,安燮新能源,2026-02-06,confirmed_classification,A,APP-03-03,1,direct_application,material_research,historical_approved_mapping
+c3679461-f31a-55c1-bcf6-6397b0248480,5137e102-6430-54e4-9987-78cf6dcac73e,华宇同方,2026-02-06,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+f47d25f7-d694-571b-8769-fdbb7be339a8,cb1606ca-8ba4-5067-b30b-098073dcf12f,问度色谱,2026-02-05,confirmed_classification,A,APP-13-01,1,direct_application,material_service,historical_approved_mapping
+cc48150b-89bb-5bcd-87d4-f61a46958745,30c3e670-c8f2-5c23-a5f8-aad7c3d057cd,博雅新材,2026-02-05,confirmed_classification,A,APP-07-01,1,direct_application,,historical_approved_mapping
+86811a01-aab7-5929-8675-51d0cf9d5581,98397e1f-5b74-53f4-ad53-21b8a86bb9dc,铂韬新,2026-02-04,confirmed_classification,A,APP-02-03,1,direct_application,material_manufacturer,historical_approved_mapping
+542bf053-aadb-5cf5-b172-0a8a8f953ed5,0e74c79f-0dc6-524e-9896-ec440b15f9c2,聚科高新,2026-02-02,confirmed_classification,A,APP-08-04-05,1,direct_application,material_research,historical_approved_mapping
+7279dd85-84ea-5ce5-bc23-33207619fc42,62a92a4b-0d74-55e3-a1eb-694d84207343,精微新材,2026-02-02,confirmed_classification,A,APP-01,1,direct_application,material_service,historical_approved_mapping
+5b2f957e-152f-5b49-be5c-3fbfc9987f5b,37b7fa30-ea18-5257-bc35-00563662e631,福建蓝海,2026-01-30,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+8cffc667-200d-5311-9f5a-92d96642095f,a72b329a-3a4c-570d-99b8-b96c0ca1ca9c,中阜材料,2026-01-30,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+e9ba7ca9-f823-5f1a-b0e0-80ee3f48ea14,45c6d397-0dbf-5c6c-ab1b-79282c7e6b12,钠科新材,2026-01-29,confirmed_classification,A,APP-03-02-05,1,direct_application,,historical_approved_mapping
+f004b061-aace-5a2c-91f9-be1bef2793ac,371128fe-4002-5b58-a566-de964047e2f1,廊坊长盛科技,2026-01-29,confirmed_classification,A,APP-08-02-01,1,direct_application,,historical_approved_mapping
+6ebe00eb-49e8-5377-99f3-31d5c605be1c,e359fb6d-939c-5e80-a200-7572d00d71d1,墨岩新材料,2026-01-29,provisional_classification,C,APP-03,1,reasonable_application_inference,material_industry_related,task_13
+9d36c8e7-27a1-5424-9ec2-5687038141e5,edccc5f4-a2c9-58f7-98ed-3f011f64c434,吉林华阳新材料,2026-01-29,confirmed_classification,A,APP-11,1,direct_application,material_service,historical_approved_mapping
+ebacd767-6c7c-5daf-b958-e58bed37d2e1,95d60035-bd1e-50cd-89d1-5669162274d3,上海一郎合金材料,2026-01-29,confirmed_classification,A,APP-08-01-01,1,direct_application,,historical_approved_mapping
+e8107a9a-21c0-5bb3-95ff-26301e8fbe9a,54304ecd-56a4-500e-9289-921b9a59ee2f,国隆纳米,2026-01-28,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+61430e23-4170-5d22-aa5a-fd6230a5248a,410273d8-f807-52e3-b5ca-880dedeaaf6d,创益合盛,2026-01-28,insufficient_evidence,D,,0,insufficient,material_research,task_15
+9a494b38-fc0e-50d4-b7e6-439525808e2c,43b159aa-9df3-5018-8e37-2a750bddab11,衡封新材,2026-01-27,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+13699212-dee4-5163-a376-9baad86a069d,14c35d69-ddca-5fd9-9b9c-8f75b1f0024d,贝欧亿,2026-01-26,confirmed_classification,A,APP-10-02-02,1,direct_application,,historical_approved_mapping
+fbe78672-65ee-5447-893a-4c6a8fc99788,9f0c2eae-e2a5-5823-836a-bb9f3634f321,膜介领航,2026-01-26,confirmed_classification,B,APP-03,1,industry_chain_application,material_manufacturer,task_13
+fbc9c4ff-27a4-5276-a0c3-6f2c390aa29d,4e410a06-525c-5257-9018-ac040cb676d0,安与合科技,2026-01-26,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+3a390e15-bc1e-50fe-8303-b6597fafdb34,dd152e7a-c506-595a-9cfd-de5d21b48083,因势新材料,2026-01-24,confirmed_classification,A,APP-03-03-02,1,direct_application,,historical_approved_mapping
+a4a98982-2592-5ac6-bee2-c78fdf020256,e66fd1be-dbb1-5c55-bf23-e9f9f53358bb,芯科众联科技,2026-01-23,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+96379e0e-31c9-592a-ade8-21c62be99d47,623eccbc-a9e9-548c-97f1-30d61b25b5a8,协鑫硅基,2026-01-23,confirmed_classification,A,APP-10,1,direct_application,material_manufacturer,historical_approved_mapping
+3e440ee4-67b5-5c82-b3ad-bb09cac5f303,c18942d7-c1ca-576f-ac1d-67cc170def42,共跃星辰,2026-01-23,provisional_classification,C,APP-01,1,reasonable_application_inference,material_manufacturer,task_13
+8ccc0eaf-91cf-511c-94fe-6860a1b1a8d9,5dacd018-4a60-54b7-bdaf-555fd3a50509,红点新材,2026-01-22,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+bc22ff7b-b0b1-56f6-9dc1-9d60707a9b10,00404950-14d4-51cd-9208-14574cdbb689,龙甲空天,2026-01-20,confirmed_classification,A,APP-08 | APP-11-04-05,2,direct_application,material_research,historical_approved_mapping
+3fef5f51-6391-5354-b760-d071e24d86f9,0c7dee04-f557-58b8-b083-0766930d5b60,瑞城宇航,2026-01-20,confirmed_classification,A,APP-08-02-01,1,direct_application,,historical_approved_mapping
+566cfa68-a3a2-5bac-a3d8-81c15718bd9b,3a19a2ae-604c-5ea9-96ce-3178458a0b9b,寰镁新材,2026-01-20,confirmed_classification,A,APP-08-03-02,1,direct_application,,historical_approved_mapping
+0b7213b0-b17e-5273-8660-c4e04454888a,641f1644-fe4c-510c-8c1b-36c8f83c6e9f,京博中聚,2026-01-20,confirmed_classification,A,APP-08-04,1,direct_application,,historical_approved_mapping
+07f2350e-d054-581f-a262-11a268ed188f,fd5645c2-d4da-515f-8830-955d83ef9d25,湍流电子,2026-01-19,confirmed_classification,A,APP-01,1,direct_application,,historical_approved_mapping
+34ef333d-c459-5646-8350-ab295a4a4040,1240d48b-c6bf-5be5-a69b-4d893a1b26fe,凯恩高科,2026-01-19,confirmed_classification,A,APP-01 | APP-08,2,direct_application,,historical_approved_mapping
+8af65403-52c2-5b9a-8421-b18df763f7b4,06f4fde8-4e76-5b77-af19-284f9e2a3414,五匠智创,2026-01-19,provisional_classification,C,APP-12-04,1,reasonable_application_inference,material_research,task_13
+c657ce76-e278-5174-bb03-f08ef85086a6,b1767a36-06c8-5642-a499-519005b8ab34,锐磁电子,2026-01-16,confirmed_classification,A,APP-02-01,1,direct_application,downstream_component,historical_approved_mapping
+c76109d6-f14b-54c3-8963-80ad79503b21,affc20cd-a1de-555b-b131-f6dae3c24b6e,江西大有,2026-01-16,confirmed_classification,A,APP-02-01-04,1,direct_application,,historical_approved_mapping
+73775c3b-d7a2-54ac-bef6-d26687ebbbfb,d6e23fcf-c932-56e1-bb40-ea10e01430b9,晶途新材料,2026-01-15,confirmed_classification,A,APP-11-04-03,1,direct_application,,historical_approved_mapping
+a18a1b2b-6cf2-53ca-be76-19eea3bbd19b,45c663f6-cfd2-5653-86a8-ac7798f6194e,博恩实业,2026-01-15,confirmed_classification,A,APP-02-03-02,1,direct_application,material_research,historical_approved_mapping
+b1626bab-6b2f-5d6f-a1e8-822fa2eff738,17beee7b-7e84-52b1-b582-276f11bd32a0,唯酷光电,2026-01-13,confirmed_classification,A,APP-07-03,1,direct_application,downstream_component,historical_approved_mapping
+912a3cd1-4627-5c52-b02f-d0993ea889bc,929bb54e-0225-5c59-b4a4-b56cdc50cfd8,微纯生物,2026-01-12,confirmed_classification,A,APP-09,1,direct_application,,historical_approved_mapping
+635abfdf-1ec4-52aa-9672-00c39bd24192,经海纬象,经海纬象,2026-01-10,confirmed_classification,A,APP-13-04-01,1,direct_application,,historical_approved_mapping
+f729b924-a6eb-53b3-a844-5cf2fc69edfa,b48db26b-b660-58f9-9544-713a3fd8c054,友山新材料,2026-01-08,confirmed_classification,A,APP-03-01-01,1,direct_application,material_manufacturer,historical_approved_mapping
+6900b2d3-1fb4-574a-b9aa-d8946e364845,b15f4af3-9344-5562-9fcd-5ed595bb9c32,中科毕,2026-01-07,confirmed_classification,A,APP-02-01,1,direct_application,,historical_approved_mapping
+cf9a2110-ce53-54ca-a02a-348bcb0d3ad3,6490bb47-503a-5c2b-b503-4d6632591919,福豆新材,2026-01-06,confirmed_classification,A,APP-03-01,1,direct_application,material_manufacturer,historical_approved_mapping
+c8deaea2-6798-5e71-b6a0-72d87908d222,7d032a65-9c8c-56df-bf2c-6965df36749f,思科赛,2026-01-06,confirmed_classification,B,APP-09,1,industry_chain_application,material_research,task_13
+80dd8be4-e4c2-571b-9276-fe93d9cc784a,9eb9114b-694a-521f-a5e8-b35c735673b0,中源裕泽,2026-01-06,provisional_classification,C,APP-13,1,reasonable_application_inference,material_manufacturer,task_13
+94e06638-b351-5020-b15b-2740e97a3dd4,049b064d-7208-584c-a18f-00736419b91c,豪然喷射,2026-01-05,confirmed_classification,A,APP-08-03-01,1,direct_application,,historical_approved_mapping
+cde6cc0a-5bc2-5c98-b9e1-3be6fa75b8b0,b0e7dc4e-0888-56b6-9144-839c3f67b7c6,美特新材料,2026-01-05,confirmed_classification,A,APP-03-01,1,direct_application,material_manufacturer,historical_approved_mapping
+fe3f743a-897b-55b0-85c4-448035a0834d,b057cfa6-6f5f-50c1-972f-9cf32a36faec,九垚科技,2026-01-05,confirmed_classification,A,APP-03-02-03,1,direct_application,,historical_approved_mapping
+a7454dfe-d9b3-5182-aca8-8738b3044136,9dca57a9-e52d-5fd6-b31f-8b514b9ec384,吉光新材料,2026-01-04,confirmed_classification,A,APP-12-02,1,direct_application,,historical_approved_mapping
+7de3e835-f066-5cdc-aa04-698624b8fc03,714e1f9a-de73-52a7-8d91-1d84a8b3da56,华陆新材料,2026-01-04,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+32e44564-d387-5f0f-a197-30a4b60da6dd,155d5a94-5832-5106-8333-9416e1257f85,华曦未来,2026-01-04,confirmed_classification,A,APP-07-01,1,direct_application,material_manufacturer,historical_approved_mapping
+572b99e2-0c04-5e43-8f61-6ebc37186de2,a86bb287-2677-557f-ba52-b64dd71325e4,中体新,2026-01-04,confirmed_classification,A,APP-05-01,1,direct_application,,historical_approved_mapping
+2b4d67e2-d3c0-5361-821c-81a7200880a9,eb441bf4-373a-5006-83b7-5b2ab2552db2,齐氟新材,2025-12-31,confirmed_classification,A,APP-01-02,1,direct_application,,historical_approved_mapping
+167698c6-bbf4-57c4-951e-bc28f5c64440,0e74c79f-0dc6-524e-9896-ec440b15f9c2,聚科高新,2025-12-31,confirmed_classification,A,APP-08-04-05,1,direct_application,material_research,historical_approved_mapping
+d4dd1457-84ed-54a4-a9fa-2c1aaae28b3c,f4384081-136c-52d1-915d-c616186999e0,环洋新,2025-12-31,provisional_classification,C,APP-11,1,reasonable_application_inference,material_manufacturer,task_13
+688d9c90-bd37-519f-a9e2-2e4fafeffeba,72b09608-4475-51c2-93c9-abb8a5e897d1,本松新,2025-12-31,confirmed_classification,A,APP-08-04,1,direct_application,,historical_approved_mapping
+a7959a60-a026-5b51-bf36-04128ca85402,fbef0177-85b5-5155-9b87-b972bdf31f87,德斯泰新,2025-12-31,confirmed_classification,A,APP-08 | APP-10-02-02 | APP-12-01,3,direct_application,,historical_approved_mapping
+f0168bbf-b689-528f-be13-064fab0e8d37,a261f86a-97fd-5341-98df-277c2aeb1a29,聚科优选,2025-12-30,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+e74ef7d7-d820-516b-92ac-01d5f9a4d5d7,c5c62949-38f6-54a6-83f4-23d66c57b560,新广益,2025-12-30,confirmed_classification,A,APP-12-01,1,direct_application,,historical_approved_mapping
+f93409b6-9152-594f-b157-19886ae6ea89,e6aaae76-06fa-54fe-b713-5626aa84d3ca,拓烯新材料,2025-12-30,confirmed_classification,A,APP-07,1,direct_application,,historical_approved_mapping
+59a3d412-4445-5b8d-84ac-82cd2a9f7e24,5c31a9fd-8c7e-5604-ab6c-e7ba94b0c2d9,创欣材料,2025-12-30,confirmed_classification,A,APP-12-02,1,direct_application,material_research,historical_approved_mapping
+6a5573bd-c68d-53ef-a1db-a7f900a978da,5eb73a6f-6ea0-5be1-bc4b-d4a9f178c2c1,众山精密,2025-12-30,confirmed_classification,B,APP-14-02,1,direct_application,material_manufacturer,task_13
+3783fb2b-6632-52f4-92ef-0c13f69ecad6,529eda16-83d4-5daa-ac72-1a797e0b6b31,伊帕思,2025-12-30,confirmed_classification,A,APP-01-03,1,direct_application,downstream_component,historical_approved_mapping
+4969b215-2d94-5ea8-9ca6-48614c3556cc,e77a8fee-eb5b-5b16-85e5-993b8a1bbca7,澳盛科技,2025-12-29,confirmed_classification,A,APP-08-02-01 | APP-10-05-01,2,direct_application,,historical_approved_mapping
+8604fc55-913c-5451-b1d5-d91290057eb3,c00f9c6b-7180-589e-95a1-e7d79d3e325a,海力威新,2025-12-29,confirmed_classification,A,APP-08-04,1,direct_application,material_manufacturer,historical_approved_mapping
+a7224a87-b447-54ab-8e1c-8c2299018de2,8a97cc4e-9717-5613-9ecd-af6a21368d1d,朴烯晶,2025-12-29,confirmed_classification,A,APP-01 | APP-03-04,2,direct_application,,historical_approved_mapping
+d1a396df-7800-5d13-97dc-9f91536ef922,f9a4721f-b906-5013-88a1-d76583d695ec,宇航精创,2025-12-29,confirmed_classification,A,APP-08,1,direct_application,material_equipment,historical_approved_mapping
+8a1f3d08-a501-526b-a3c7-7108782cafc7,ab8d04c0-df0c-59c8-bb32-800cb424c17f,宁聚生物,2025-12-29,confirmed_classification,A,APP-09-04,1,direct_application,material_manufacturer,historical_approved_mapping
+c48804c9-62f8-51f7-a6b3-29ddd46b60bd,d45d33ab-7eb5-54db-83c4-5d9cf7e293d6,佰利联新材料,2025-12-29,confirmed_classification,A,APP-12-05,1,direct_application,material_manufacturer,task_15
+6f7040f8-c668-5af8-957c-439806070391,27731f66-851d-55f8-b75f-6b1d4da5b4c6,佑鑫石英,2025-12-29,confirmed_classification,A,APP-07-01-02,1,direct_application,,historical_approved_mapping
+d91b25b6-8122-552c-bcf0-700585652d09,6a9e6668-4e6d-543a-911a-15fd1043ac41,锂硅新材,2025-12-26,confirmed_classification,A,APP-03-02,1,direct_application,,historical_approved_mapping
+c80a2689-7074-513a-ab9e-606c729c717c,cab942d2-59c7-526b-809b-6d0a61c56df1,钛忆科技,2025-12-26,confirmed_classification,A,APP-08 | APP-09,2,direct_application,,historical_approved_mapping
+052d03ef-2744-5b2a-bf4c-e75f54688444,35dfaa8e-a0ec-5535-a896-f37d16c05ab3,尚欣晶工,2025-12-26,confirmed_classification,A,APP-01-03-04,1,direct_application,material_research,historical_approved_mapping
+caf1998b-61c2-5254-b9cc-98a776e0c931,faf24b03-4b9a-54f2-b572-ede809dd66be,多肯新,2025-12-26,provisional_classification,C,APP-08-04,1,reasonable_application_inference,material_manufacturer,task_14
+e3cb8eb0-81b0-5603-9c17-ae9de8f690f9,4cabb192-6a68-5349-a07a-9f24c921cd2c,博胜材料,2025-12-26,confirmed_classification,A,APP-01-01-01 | APP-01-01-02,2,direct_application,,historical_approved_mapping
+64745dc0-0028-55cb-98b0-6639008e259a,0dd8750b-cc34-5e42-a35d-28ce203e5552,卓米智能,2025-12-26,confirmed_classification,A,APP-08 | APP-09,2,direct_application,material_processing,historical_approved_mapping
+0f2fa5aa-65a2-5274-a2fa-3c5f6b7c96f3,ec320709-d80b-5294-be75-22daf2a2e79d,聚蓝新材料,2025-12-25,confirmed_classification,B,APP-13,1,industry_chain_application,material_service,task_13
+ee662656-bcf1-5a37-8b59-3911c1d9f860,59773ab8-f430-5fd8-b3aa-1c831ce90d84,清融科技,2025-12-25,confirmed_classification,A,APP-01-04-03,1,direct_application,,historical_approved_mapping
+f081b40f-ecc3-52a9-ab66-e8c319c24375,f65c260d-58d8-55fe-b026-b3815289fe0a,宝顺昌,2025-12-25,confirmed_classification,A,APP-10-03-03,1,direct_application,,historical_approved_mapping
+6b4a5fc5-52f2-569b-9fbd-5ef44f390690,16666f09-532d-5e11-aa77-33619c76119f,天石科丰,2025-12-25,confirmed_classification,A,APP-03-03-02,1,direct_application,,historical_approved_mapping
+4cd7e7c1-69c5-5580-a4aa-a2b2f5725ccb,f7e5fedc-a999-54bf-bdef-9ea5d194db11,凌志新能源,2025-12-25,confirmed_classification,A,APP-01 | APP-08,2,direct_application,,historical_approved_mapping
+0f542f29-f18c-52d0-baeb-d3ea81cf8f18,99aaf1a0-5ac6-528a-9478-9e4ff92e7a3c,光引聚合,2025-12-25,confirmed_classification,A,APP-01-02 | APP-01-03-02,2,direct_application,,historical_approved_mapping
+b5e7d183-f52e-554f-be65-1143728a1503,180ccaed-bf6e-55f7-94b6-81e01f3fde0e,龙博新材,2025-12-24,confirmed_classification,A,APP-12-04,1,direct_application,,historical_approved_mapping
+288e30ab-736d-5d5a-95d5-f7168c9d22ec,72add9d0-d73e-5d80-a7f2-a998fc227d37,英创新材,2025-12-24,confirmed_classification,A,APP-09,1,direct_application,material_manufacturer,historical_approved_mapping
+c7e46f6e-7cc8-5916-b51e-c10bcbdffb6c,65ca2107-67ed-5b47-8b82-5026dbf93597,稀碳科技,2025-12-24,confirmed_classification,B,APP-03,1,industry_chain_application,material_research,task_13
+eadf3094-3b1e-5653-a19e-942e5d286238,b547ba48-4a6c-59d7-8483-1b0d19027d7c,工牛新材料,2025-12-24,confirmed_classification,A,APP-12-03,1,direct_application,material_manufacturer,task_13
+c3ac4172-b6a2-5f41-9d41-a7e723f081b7,d500c379-0ee0-5252-80a3-6d02f1f0f480,威拉里,2025-12-24,confirmed_classification,A,APP-05,1,direct_application,,historical_approved_mapping
+87bff760-536c-542e-bc0d-0a9d299e422c,4803cc6a-dac8-54b4-b1a6-8f04aa5b493e,辰灏科技,2025-12-23,confirmed_classification,A,APP-12-03,1,direct_application,,historical_approved_mapping
+1eee2164-8447-5a21-a46a-84863498c090,62f6b471-1384-558c-9507-e57f16f220f8,缙禧纳米,2025-12-23,confirmed_classification,A,APP-03,1,direct_application,material_manufacturer,historical_approved_mapping
+b111805d-8214-51c9-a2fd-aa0f799ae23d,b3d34740-f7fc-55f0-b567-c82c0f506bfc,中珀新材,2025-12-23,confirmed_classification,A,APP-12-04,1,direct_application,material_research,historical_approved_mapping
+335006ba-b1f8-5aa8-b8bd-118de3fe770c,5ef00b29-b948-5bfd-a08e-1cfa53d19c68,欧科汀,2025-12-22,confirmed_classification,B,APP-10,1,industry_chain_application,material_manufacturer,task_13
+8437d19b-936f-5dc7-8627-b4561600857f,b7ce87f5-7429-5148-92d8-faa0936d4890,寰采星,2025-12-22,confirmed_classification,A,APP-07-03,1,direct_application,material_research,historical_approved_mapping
+26a0eda4-e09f-5229-914f-8f02583681a4,5a45b20f-5d4a-5584-8f89-a879807ccc03,宏科电子,2025-12-22,confirmed_classification,A,APP-08,1,direct_application,material_manufacturer,historical_approved_mapping
+d3dda5f2-3869-5f66-a4c1-e2878ff952e3,d895581a-cc16-59aa-aa95-1092e99a0967,堇天材料,2025-12-22,insufficient_evidence,D,,0,insufficient,material_research,task_15
+63f89f4a-b2af-510e-ae2c-56bc8d4b2b4e,243a46ad-f801-5484-ab3a-d7df3a99176b,启和新材料,2025-12-22,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+9fc35a06-fa11-59aa-ab7f-0f1c544822c0,67656cc8-b039-5abc-8071-cb8091a50a4c,山西湖大特塑,2025-12-20,confirmed_classification,A,APP-09-03,1,direct_application,,historical_approved_mapping
+33aa961d-2ecc-57ef-824e-f65137b4466f,3266fb8c-688d-5fea-b838-05b9d86156f0,联素科材,2025-12-19,confirmed_classification,B,APP-01 | APP-10 | APP-11,3,direct_application,material_manufacturer,task_13
+cc528b7e-d7f0-58a5-a8ff-80bad15fc18f,6492235f-62b9-50a1-97c0-04dc405f3478,硼茂科技,2025-12-19,confirmed_classification,A,APP-01 | APP-07 | APP-09,3,direct_application,material_manufacturer,historical_approved_mapping
+991ae638-66a2-5348-b43e-132c7f42e4d2,d6d32ab6-749c-5592-b771-8c5a6667cac5,怡钛积,2025-12-19,confirmed_classification,A,APP-12-02,1,direct_application,material_manufacturer,historical_approved_mapping
+c29dc963-b053-51e0-8f58-08c2525c57b1,2556e220-79ef-5436-99a5-22c60150cd04,固纳科技,2025-12-19,confirmed_classification,A,APP-03-04,1,direct_application,material_research,historical_approved_mapping
+682c8503-684a-5ddf-9cfa-5c0b8e64abf7,a11c3214-9e46-5bd5-ad6a-f7830ec2371e,华瓷聚力,2025-12-19,confirmed_classification,A,APP-01-01-02 | APP-10-01,2,direct_application,,historical_approved_mapping
+f85b822f-7d6d-524b-8a16-3a4effc2c846,2a5dfc6b-30e8-5c0c-8c82-55a1fccfd641,中科泰达,2025-12-19,confirmed_classification,A,APP-08 | APP-10-03-03,2,direct_application,,historical_approved_mapping
+f2d321cf-f6f0-5f50-a0e3-18b2d912886a,b2d8cb56-220b-56cb-afa1-0ea5ad78036f,中科景合,2025-12-19,confirmed_classification,B,APP-03,1,industry_chain_application,material_manufacturer,task_13
+accbc64e-613c-54f8-aafa-bc41f98cd780,231ef441-3bb0-5669-ab70-78455181049a,湖北航聚,2025-12-18,confirmed_classification,A,APP-11-04-05,1,direct_application,material_testing,historical_approved_mapping
+b7b65fa3-dc6f-5704-ad4c-d222c38761fa,382459e0-763a-586b-8309-6eff12bc783d,惠之星新,2025-12-18,confirmed_classification,A,APP-12-02,1,direct_application,material_manufacturer,historical_approved_mapping
+d1357d69-2b0a-54f1-a47f-61e687c33dc4,120ed5f0-2b9d-515b-a27c-56f75fe57665,临界领域,2025-12-18,confirmed_classification,A,APP-02-04,1,direct_application,,historical_approved_mapping
+7385c8d1-99f8-5649-8873-295d22ab7a44,cc431608-a4e3-52cd-85fa-f765fbe278ee,艾拓南方,2025-12-17,confirmed_classification,A,APP-14,1,direct_application,material_research,task_13
+7b660052-f84a-5950-825e-2e1ab7c5934d,ecdddf0f-71a2-55df-bfa2-2ba9d51fe3f8,弘德光电,2025-12-17,confirmed_classification,A,APP-12-02,1,direct_application,material_manufacturer,historical_approved_mapping
+b2c7e6a5-c16d-5462-b608-8dc4d71c94a5,18c4a375-7477-5cd0-b0b3-d1991c85a330,金美新,2025-12-16,confirmed_classification,A,APP-03-04,1,direct_application,material_manufacturer,historical_approved_mapping
+f9919ea3-71b4-53b6-9422-7528ef64389c,d64bac26-701c-5b8a-bcab-a1aad241f77e,熠立增材,2025-12-16,confirmed_classification,A,APP-05,1,direct_application,,historical_approved_mapping
+77ef9d98-ffee-52cf-9557-ea1d6353c392,8d3be854-62d4-5cd1-8fa0-7f34c75c276f,滨光能,2025-12-16,confirmed_classification,A,APP-10-02-01,1,direct_application,material_manufacturer,historical_approved_mapping
+d14e03a7-d21f-54a1-a6e0-b01cfc631f71,e9234e6f-6613-5797-aed7-d0d6631a3e70,知熔新材,2025-12-15,confirmed_classification,A,APP-12-04,1,direct_application,material_research,historical_approved_mapping
+86c7a082-4ad1-5ad6-a379-1be674faeb20,江帆圭智,江帆圭智,2025-12-15,confirmed_classification,A,APP-03-02-03,1,direct_application,,historical_approved_mapping
+5c24873b-d9f3-5b36-9644-5225df56c0a9,2fb25482-d57d-561f-985a-81854a2b16be,晟博新材料,2025-12-15,confirmed_classification,A,APP-03-01,1,direct_application,material_research,historical_approved_mapping
+2f2a80e0-e884-54bc-884b-4b684a4cfede,cac1c3bc-d4da-576a-affd-2d09b660d921,中科赛高,2025-12-15,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+389194c8-fde3-51c4-9d2c-888d347b804f,e9dc2f17-2b8a-54b4-86cd-43ffe51d078e,中科元贞,2025-12-15,insufficient_evidence,D,,0,insufficient,material_research,task_15
+082eef27-ccb8-5878-b0a1-3062596b4548,4ba37590-13e1-5175-9e88-c73e318a948c,积硅电子,2025-12-12,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+d54562af-f6b4-50b7-b58d-f436bb5ffaa6,14fcc42c-313e-5136-82db-a8c7da7311e4,沐科恒益,2025-12-12,confirmed_classification,A,APP-01-03-03,1,direct_application,material_service,historical_approved_mapping
+00b7b422-c740-53ab-9174-087bca518b73,1b239dc2-571f-5e03-8dfa-8c4b3fabd8c6,航聚新材料,2025-12-11,pending_boundary,D,,0,insufficient,material_manufacturer,task_15
+1066ab75-6265-593f-b22e-c58b013d3a6e,206bf4a2-0cb3-5448-b06b-da3ae18fdea9,睿纯科技,2025-12-11,confirmed_classification,B,APP-12-03,1,industry_chain_application,material_research,task_13
+b3e9bf09-1ed3-5b2e-b278-e30566ccae82,0c7dee04-f557-58b8-b083-0766930d5b60,瑞城宇航,2025-12-11,confirmed_classification,A,APP-08-02-01,1,direct_application,,historical_approved_mapping
+63a0d2a8-6258-51f9-beec-ffa5de6bf884,5cf24585-3dae-52ce-81e4-5e16cddb2618,进化硅,2025-12-09,confirmed_classification,B,APP-13-04,1,direct_application,material_manufacturer,task_13
+db71c964-8640-5c8f-a9ec-139458418417,420641f4-fe5d-54fb-a710-b65c5f60a729,聚芯光子,2025-12-09,confirmed_classification,A,APP-07-02,1,direct_application,,historical_approved_mapping
+de383466-4761-5d3f-bfc9-08810331f424,9f71d1b5-ccdb-5f0b-b7d2-42b77607df6d,海谱润斯,2025-12-09,confirmed_classification,A,APP-07-03-02,1,direct_application,material_manufacturer,historical_approved_mapping
+ab826c8a-8b68-5b55-a854-bf373561940e,4d708b1c-460d-5d4c-b756-e29ccc08f2bf,埃尔默,2025-12-09,confirmed_classification,A,APP-06,1,direct_application,,historical_approved_mapping
+75bc863b-d061-5544-b7df-177d8b6f6bd1,b7edfd89-b6b8-5ce3-bc79-d12571f667b0,启源新材料,2025-12-09,confirmed_classification,A,APP-03-01,1,direct_application,material_manufacturer,historical_approved_mapping
+bc0eb0a9-8bc1-5e8e-ae80-4815710d014e,63725626-7b97-5285-8727-d58de6faae6e,领翼智造,2025-12-08,confirmed_classification,A,APP-08,1,direct_application,material_manufacturer,task_13
+ed5ef809-c6cc-5fb4-a453-e9a826ccbbfb,5556bcf0-46d1-5c5c-8b04-72dadb0096a2,芯东进,2025-12-08,confirmed_classification,A,APP-01-03,1,direct_application,material_manufacturer,historical_approved_mapping
+964f48a7-8d97-5036-a83d-759725f5f096,68d94ff3-7061-5678-9b42-d412b6165a8b,易星新材料,2025-12-08,confirmed_classification,A,APP-01,1,direct_application,material_manufacturer,historical_approved_mapping
+083986f6-a512-51a3-9056-49b1f0ed5b74,d05631d9-7ff1-57c2-a2b5-ccced1de51c3,华清电子,2025-12-08,confirmed_classification,A,APP-01-01-01,1,direct_application,,historical_approved_mapping
+0cc1dfa5-1863-5025-98ca-773d2bf85924,db9e93d4-cc6d-57d0-b064-408244315a2f,内蒙古鑫元,2025-12-08,confirmed_classification,A,APP-10-01-02,1,direct_application,,historical_approved_mapping
+9d2adff1-8842-57fe-b314-934ac03470fb,af910483-87b1-5ea0-94cf-de89512d768c,惟哲新,2025-12-05,confirmed_classification,A,APP-02-05-01 | APP-08,2,direct_application,,historical_approved_mapping
+783d47b9-2652-52be-8b2b-b97432614fee,2284ec4c-007a-54f9-a2e3-5a06f7f6f567,中科博能,2025-12-05,insufficient_evidence,D,,0,insufficient,material_manufacturer,task_15
+0da077ca-ef38-5a8d-b88c-3216acfad477,7c55a423-1f46-57f7-b08a-10d5e25e321d,鹏耀科技,2025-12-04,confirmed_classification,A,APP-10-03-03,1,direct_application,material_research,historical_approved_mapping
+7d636d50-3c0a-5f58-8de4-f6855b30168a,3844f494-f364-554f-bf9b-c86634cc2321,微纳电子材料,2025-12-04,confirmed_classification,B,APP-01,1,industry_chain_application,material_manufacturer,task_13
+567c920f-c945-54a5-a861-97389b8bea21,扬州博恒,博恒新能源,2025-12-04,confirmed_classification,A,APP-03,1,direct_application,,historical_approved_mapping
+6e9c9152-32e0-5d2e-8b5c-a998b4e00acf,cfe3dc28-360f-53c2-b6bf-404d91b5f26d,九州星际,2025-12-04,confirmed_classification,A,APP-11-05,1,direct_application,,historical_approved_mapping

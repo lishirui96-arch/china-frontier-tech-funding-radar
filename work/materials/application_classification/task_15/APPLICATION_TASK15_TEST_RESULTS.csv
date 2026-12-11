@@ -1,0 +1,13 @@
+﻿test_scope,result,details
+closed_workset,PASS,25 V6 Other events and all stable_event_id values reconciled; no new financing events
+individual_review,PASS,"25 independent final decisions with evidence, confidence and specific reason"
+taxonomy_approval_control,PASS,Only six explicitly authorized nodes approved; 316 nodes = 15 L1 + 64 L2 + 237 L3; 304 approved
+event_set_reconciliation,PASS,506 confirmed + 29 provisional + 23 Other = 558; mutually exclusive
+mapping_reconciliation,PASS,601 active mappings; 58 multi-application events
+duplicate_pair_regression,PASS,No new duplicate event-category pairs; three historical pairs unchanged
+app15_boundary_control,PASS,APP-15 did not absorb unknown-use manufacturers or unsupported platform candidates
+boundary_review,PASS,Six material-boundary events remain individually documented; none deleted from the 558 denominator
+v6_immutability,PASS,"V6 mappings, Other, confidence and version snapshot hashes match Task 14 manifest"
+material_dimension_regression,PASS,Material V5 runtime files exactly match canonical files
+materials_specialized_pytest,PASS,"124 passed, 1 existing deprecation warning"
+full_pytest,PASS,"229 passed, 1 existing deprecation warning"
