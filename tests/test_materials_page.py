@@ -301,10 +301,12 @@ def test_task16_product_function_classification_is_formally_visible():
     assert event_id not in other.text
 
 
-def test_task16_application_home_shows_product_function_and_other_reconciliation():
+def test_application_home_hides_secondary_classification_metric_cards():
     response = client.get("/materials?window=365&dimension=application")
     assert response.status_code == 200
-    assert "产品功能分类事件" in response.text and "14 起" in response.text
+    assert "正式应用分类事件" in response.text
+    assert "暂定应用分类事件" not in response.text
+    assert "产品功能分类事件" not in response.text
     assert "Other共9起：用途未定3起，材料边界待核验6起" in response.text
 
 
