@@ -1,0 +1,7 @@
+﻿proposal_id,proposed_parent_id,proposed_level,proposed_name,business_definition,approval_status,affected_events,overlap_control
+APP-15,,1,跨领域材料研发与产业技术服务,面向多个材料门类、且无法由单一终端应用节点承接的独立研发、中试、检测与技术解决方案业务。,pending_human_approval,7,仅适用于已核实真实平台或服务业务且无明确主导下游行业；有明确行业服务对象时仍归入现有应用节点。
+APP-15-01,APP-15,2,通用材料研发平台,跨材料体系开展研发或成果转化、无单一主导终端行业的平台。,pending_human_approval,4,不得承接仅有宽泛工商经营范围的企业。
+APP-15-02,APP-15,2,材料中试与产业化服务,提供概念验证、中试熟化、原型制造和成果产业化的材料服务平台。,pending_human_approval,1,需有中试设施或公开服务内容。
+APP-15-03,APP-15,2,材料检测与表征,跨行业提供材料性能检测、表征和验证服务。,pending_human_approval,1,不包含只销售通用仪器而无材料检测服务的企业。
+APP-15-04,APP-15,2,材料技术开发与解决方案,跨行业提供材料配方、工艺开发、技术推广与综合解决方案。,pending_human_approval,1,已有明确下游行业时应使用该行业现有节点。
+APP-12-05,APP-12,2,涂料、油墨与颜料应用材料,服务涂料、油墨、塑料着色与颜料体系的功能粉体和配方材料。,pending_human_approval,1,与APP-12-04成品涂层/镀层区分；本节点承接颜填料及涂料配方材料。

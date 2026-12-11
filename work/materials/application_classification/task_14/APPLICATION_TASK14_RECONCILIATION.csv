@@ -1,0 +1,8 @@
+﻿metric,before,after,delta
+effective_events,558,558,0
+confirmed_classified_events,501,504,3
+provisional_classified_events,28,29,1
+other_events,29,25,-4
+active_mappings,595,599,4
+multi_application_events,58,58,0
+taxonomy_nodes,310,310,0

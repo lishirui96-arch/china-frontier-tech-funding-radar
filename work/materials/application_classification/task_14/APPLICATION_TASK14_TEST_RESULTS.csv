@@ -1,0 +1,12 @@
+﻿test_scope,result,details
+closed_workset,PASS,"29 V5 Other events, 28 companies and all stable_event_id values reconciled"
+individual_review,PASS,"29 independent decisions with product, evidence, path/confidence and specific reason"
+event_set_reconciliation,PASS,504 confirmed + 29 provisional + 25 Other = 558; mutually exclusive
+mapping_reconciliation,PASS,599 active mappings; 58 multi-application events
+duplicate_pair_regression,PASS,Only three historical duplicate event-category pairs remain
+taxonomy_control,PASS,Formal V3 taxonomy unchanged at 310 nodes; six proposals remain unapproved
+boundary_review,PASS,Six boundary companies independently reviewed; all remain evidence-insufficient; no deletion recommendation
+v5_immutability,PASS,"V5 mappings, Other and confidence review hashes match Task 13 manifest"
+material_dimension_regression,PASS,Material V5 runtime files exactly match canonical files
+materials_specialized_pytest,PASS,121 passed
+full_pytest,PASS,"226 passed, 1 existing deprecation warning"

@@ -17,9 +17,9 @@ EXPECTED = {
     (30, "material"): (31, 30, 1, 0, 31),
     (30, "application"): (31, 27, 4, 0, 31),
     (90, "material"): (131, 126, 4, 1, 130),
-    (90, "application"): (131, 122, 8, 1, 130),
+    (90, "application"): (131, 124, 6, 1, 130),
     (365, "material"): (560, 537, 21, 2, 558),
-    (365, "application"): (560, 529, 29, 2, 558),
+    (365, "application"): (560, 533, 25, 2, 558),
 }
 
 
@@ -114,7 +114,7 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
     ("material", "MAT-OTHER", 0, 21, 2, 23, 21),
-    ("application", "APP-OTHER", 29, 0, 2, 31, 29),
+    ("application", "APP-OTHER", 25, 0, 2, 27, 25),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
@@ -279,7 +279,30 @@ def test_task09_target_is_absent_from_other_page():
     response = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
     assert response.status_code == 200
     assert event_id not in response.text
-    assert "当前窗口29起" in response.text
+    assert "当前窗口25起" in response.text
+
+
+@pytest.mark.parametrize("category_id,company,event_id", [
+    ("APP-03", "第一元素", "15c7e5aa-4ef0-5001-b235-472ea0f7615b"),
+    ("APP-11-03", "中钢联新", "65cc5c45-3b4c-5c7b-8532-4d81dfcf9fda"),
+    ("APP-11-04-04", "秦港智材", "7b9e9165-4565-5c59-92cb-c90091f3c04a"),
+])
+def test_task14_confirmed_events_render_and_leave_other(category_id, company, event_id):
+    category = client.get(f"/materials/categories/{category_id}?window=365&dimension=application")
+    other = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
+    assert category.status_code == other.status_code == 200
+    assert company in category.text and event_id in category.text
+    assert event_id not in other.text
+
+
+def test_task14_duoken_provisional_label_and_confidence():
+    event_id = "caf1998b-61c2-5254-b9cc-98a776e0c931"
+    detail = client.get(f"/events/{event_id}")
+    other = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
+    assert detail.status_code == other.status_code == 200
+    assert "合理推断，待进一步验证" in detail.text
+    assert "置信度：C" in detail.text
+    assert event_id not in other.text
 
 
 @pytest.mark.parametrize("category_id,company,event_id", [
