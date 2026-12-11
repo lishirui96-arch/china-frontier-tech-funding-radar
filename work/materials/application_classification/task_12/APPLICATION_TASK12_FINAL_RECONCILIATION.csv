@@ -1,0 +1,11 @@
+﻿metric,before,after,delta
+effective_events,558,558,0
+classified_events,454,461,7
+other_events,104,97,-7
+active_mappings,516,523,7
+multi_application_events,55,55,0
+taxonomy_nodes,310,310,0
+task12_reviewed_events,0,104,104
+pending_evidence,94,94,0
+pending_taxonomy_approval,8,3,-5
+resolved_parent_mapping,0,7,7

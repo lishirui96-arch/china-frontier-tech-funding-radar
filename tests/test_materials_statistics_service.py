@@ -27,16 +27,13 @@ def test_canonical_classification_basis_matches_runtime_files(runtime, canonical
 
 
 @pytest.mark.parametrize("days", [30, 90, 365])
-@pytest.mark.parametrize("dimension, category_count", [("material", 7), ("application", 14)])
+@pytest.mark.parametrize("dimension, category_count", [("material", 7), ("application", 15)])
 def test_six_window_dimension_combinations_reconcile(service, days, dimension, category_count):
     result = service.window(days, dimension)
     stats = result["primary_category_statistics"]
     assert len(stats) == category_count
     category_total = sum(item["event_count"] for item in stats)
-    if dimension == "material":
-        assert category_total >= result["chart_denominator"]
-    else:
-        assert category_total == result["chart_denominator"]
+    assert category_total >= result["chart_denominator"]
     assert result["chart_denominator"] + result["out_of_scope_event_count"] == result["source_event_count"]
     assert result["other_event_count"] == stats[-1]["event_count"]
     assert len({event_id for item in stats for event_id in item["event_ids"]}) == result["chart_denominator"]
@@ -79,9 +76,134 @@ def test_taxonomy_tree_retains_all_formal_nodes(service):
 
     material = list(flatten(service.window(365, "material")["taxonomy_tree"]))
     application = list(flatten(service.window(365, "application")["taxonomy_tree"]))
-    assert len(material) + len(application) == 449
+    assert len(material) + len(application) == 464
     assert len([node for node in material if node["category_level"] == 1]) == 6
-    assert len([node for node in application if node["category_level"] == 1]) == 13
+    assert len([node for node in application if node["category_level"] == 1]) == 14
+
+
+def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service):
+    def flatten(nodes):
+        for node in nodes:
+            yield node
+            yield from flatten(node["children"])
+
+    nodes = list(flatten(service.window(365, "application")["taxonomy_tree"]))
+    by_id = {node["category_id"]: node for node in nodes}
+    assert len(by_id) == 310
+    assert {level: sum(node["category_level"] == level for node in nodes) for level in (1, 2, 3)} == {
+        1: 14, 2: 59, 3: 237,
+    }
+    for node in nodes:
+        if node["category_level"] == 1:
+            assert node["parent_id"] == ""
+        else:
+            assert by_id[node["parent_id"]]["category_level"] == node["category_level"] - 1
+
+
+def test_application_web_reconciles_events_mappings_and_r1_decisions(service):
+    result = service.window(365, "application")
+    assert result["classified_event_count"] == 461
+    assert result["candidate_classified_event_count"] == 236
+    assert result["other_event_count"] == 97
+    assert result["application_mapping_count"] == 523
+    assert result["multi_application_event_count"] == 55
+    assert result["classified_event_count"] + result["other_event_count"] == 558
+
+    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    assert "13699212-dee4-5163-a376-9baad86a069d" not in other_ids
+    approved_detail = service.application_event_detail("13699212-dee4-5163-a376-9baad86a069d")
+    assert approved_detail is not None
+    assert {row["category_id"] for row in approved_detail["mappings"]} == {"APP-10-02-02"}
+    assert "6e9c9152-32e0-5d2e-8b5c-a998b4e00acf" not in other_ids
+
+
+def test_task12_canonical_application_sources_and_review_outcomes(service):
+    application_dir = CLASSIFICATION_BASIS_DIR / "application"
+    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V2.csv"
+    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V4.csv"
+    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V4.csv"
+
+    approved = {
+        "4a0248fb-a92a-5ca6-bca7-bb44f84a285f": "APP-11",
+        "7df35225-3b79-5045-af2e-cfd7de619738": "APP-07",
+        "70ad51de-5bdd-5f36-87d2-f37543df2132": "APP-01-04",
+        "0725c663-2093-5f77-8248-a50617f10050": "APP-11",
+        "912a3cd1-4627-5c52-b02f-d0993ea889bc": "APP-09",
+        "a7a155d2-0a08-5917-b660-3c3a7bb37b5d": "APP-01-04",
+        "9d36c8e7-27a1-5424-9ec2-5687038141e5": "APP-11",
+    }
+    result = service.window(365, "application")
+    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    assert approved.keys().isdisjoint(other_ids)
+    for event_id, category_id in approved.items():
+        detail = service.application_event_detail(event_id)
+        assert detail is not None
+        assert {row["category_id"] for row in detail["mappings"]} == {category_id}
+
+    pending_taxonomy_ids = {
+        "6a5573bd-c68d-53ef-a1db-a7f900a978da",
+        "7385c8d1-99f8-5649-8873-295d22ab7a44",
+        "8ba7ce99-63ca-539c-bbab-14edd5cc0fc9",
+    }
+    assert pending_taxonomy_ids <= other_ids
+
+
+def test_task09_target_has_two_verified_pending_primary_mappings_and_left_other(service):
+    event_id = "35ddc722-2656-58f9-88c9-afec0465920a"
+    result = service.window(365, "application")
+    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    assert event_id not in other_ids
+    detail = service.application_event_detail(event_id)
+    assert detail is not None
+    assert detail["event"]["company"] == "明斯特新材料"
+    assert detail["event"]["date"] == "2026-07-29"
+    assert detail["event"]["round"] == "A轮"
+    assert {row["category_id"] for row in detail["mappings"]} == {"APP-01-03-02", "APP-05"}
+    assert all(row["mapping_type"] == "primary_pending_confirmation" for row in detail["mappings"])
+    assert all(row["primary_pending_confirmation"] == "yes" for row in detail["mappings"])
+    by_category = {row["category_id"]: row for row in detail["mappings"]}
+    assert by_category["APP-01-03-02"]["l1_name"] == "半导体与先进封装材料"
+    assert by_category["APP-01-03-02"]["l2_name"] == "晶圆制造"
+    assert by_category["APP-01-03-02"]["l3_name"] == "光刻胶"
+    assert by_category["APP-05"]["l1_name"] == "增材制造材料"
+    assert by_category["APP-05"]["l2_name"] == ""
+    assert detail["event"]["investors"]
+    assert detail["event"]["source_url"]
+
+
+def test_primary_pending_confirmation_is_preserved(service):
+    detail = service.category_detail(365, "application", "APP-08")
+    pending_ids = {row["stable_event_id"] for row in detail["primary_pending_events"]}
+    assert "a7959a60-a026-5b51-bf36-04128ca85402" in pending_ids
+
+
+def test_task10_approved_events_left_other_without_new_duplicate_pairs(service):
+    approved_ids = {
+        "f93409b6-9152-594f-b157-19886ae6ea89", "adbe2f43-390d-5cd4-9ea2-834b36d6513a",
+        "6cbf6943-41b1-57cb-985f-1d50fa85dc4b", "94975d38-2a07-5113-9964-595a9b6fbfe4",
+        "70f12f7a-e5a1-5f7c-92cd-917cf3f95403", "a7912ae6-ef95-556c-a507-a5c999da5f76",
+        "0da077ca-ef38-5a8d-b88c-3216acfad477", "6fdb0117-afce-5d59-b891-b90a34a1a390",
+    }
+    result = service.window(365, "application")
+    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    assert approved_ids.isdisjoint(other_ids)
+    assert approved_ids <= {row["stable_event_id"] for row in result["financing_events"]}
+    for event_id in approved_ids:
+        detail = service.application_event_detail(event_id)
+        assert detail is not None
+        pairs = [(row["category_id"], row["mapping_type"]) for row in detail["mappings"]]
+        assert len(pairs) == len(set(pairs))
+
+
+@pytest.mark.parametrize("event_id", [
+    "6cbf6943-41b1-57cb-985f-1d50fa85dc4b",
+    "94975d38-2a07-5113-9964-595a9b6fbfe4",
+])
+def test_task10_zhongnai_multilabel_mappings_are_pending_primary(service, event_id):
+    detail = service.application_event_detail(event_id)
+    assert detail is not None
+    assert {row["category_id"] for row in detail["mappings"]} == {"APP-03", "APP-08"}
+    assert all(row["mapping_type"] == "primary_pending_confirmation" for row in detail["mappings"])
 
 
 def test_v5_sources_and_statuses_are_active(service):

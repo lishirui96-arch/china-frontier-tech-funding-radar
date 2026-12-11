@@ -167,6 +167,34 @@ def v30_classified_rows(events: list[dict], taxonomy: dict[str, list[dict]]) -> 
     return f'<div class="table-scroll classified-table"><table class="taxonomy-table"><thead><tr><th>日期</th><th>企业</th><th>赛道</th><th>轮次</th><th>金额</th><th>投资方</th><th>来源</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
+def application_event_mapping_panel(detail: dict) -> str:
+    event = detail["event"]
+    mappings = detail["mappings"]
+    labels = "".join(
+        f'''<li><a href="/materials/categories/{esc(row['category_id'])}?window=365&amp;dimension=application">
+        <b>{esc(row['category_name'])}</b><small>一级：{esc(row.get('l1_name') or '未细分')}；二级：{esc(row.get('l2_name') or '未细分')}；三级：{esc(row.get('l3_name') or '未细分')}</small></a>
+        <span class="material-status-tag">{'主次待确认' if row.get('primary_pending_confirmation') == 'yes' else esc(row.get('mapping_type'))}</span></li>'''
+        for row in mappings
+    )
+    evidence = next((row.get("evidence_url") for row in mappings if row.get("evidence_url")), "")
+    evidence_link = (
+        f'<a href="{esc(evidence)}" target="_blank" rel="noopener noreferrer">查看分类依据<i data-lucide="external-link"></i></a>'
+        if evidence else ""
+    )
+    source = event.get("source_url") or ""
+    source_link = (
+        f'<a href="{esc(source)}" target="_blank" rel="noopener noreferrer">查看原始融资新闻<i data-lucide="external-link"></i></a>'
+        if source else ""
+    )
+    return f'''<section class="panel event-detail application-event-detail" data-event-id="{esc(event['stable_event_id'])}">
+      <h2>材料应用分类</h2>
+      <p>{esc(event.get('date'))} · {esc(event.get('round') or '未披露')} · stable_event_id：{esc(event['stable_event_id'])}</p>
+      <p><b>核心产品：</b>{esc(event.get('core_product') or event.get('main_material') or event.get('intro') or '待补充')}</p>
+      <p><b>融资金额：</b>{esc(event.get('amount_original') or '未披露')}；<b>投资方：</b>{esc(event.get('investors') or '未披露')}</p>
+      <ul class="application-event-labels">{labels}</ul>{source_link} {evidence_link}
+    </section>'''
+
+
 def v30_event_rows(events: list[dict]) -> str:
     if not events: return empty_state("暂无关联融资事件", "当前主题尚无已归类记录。")
     rows = []
@@ -519,12 +547,19 @@ async def events(request: Request):
         return page("融资事件",f'<div class="page-shell subpage"><a class="back" href="/">← 返回首页资本流向</a><span class="kicker">FUNDING RECORDS</span><h1>融资事件{esc(label)}{esc(round_label)}{esc(window_label)}</h1><p class="lede">共{len(rows)}条，其中{classified}条已归入一级分类；企业下方展示主营业务画像。</p><section class="panel event-detail">{v30_classified_rows(rows,taxonomy)}</section></div>',"/events")
     return listing("融资事件","VERIFIED EVENTS","文档数与唯一融资事件数严格分离。","暂无已发布融资事件","/events")
 async def event_detail(request: Request):
-    event=service.event(request.path_params["event_id"])
+    event_id=request.path_params["event_id"]
+    application_detail=materials_service.application_event_detail(event_id)
+    event=service.event(event_id)
     if not event:
-        event=service.historical_event(request.path_params["event_id"])
+        event=service.historical_event(event_id)
         if event:
-            body=f'<div class="page-shell subpage"><a class="back" href="/?window=360">← 返回近360天融资记录</a><span class="kicker">360-DAY CANDIDATE EVENT</span><h1>{esc(event.get("company_name_standard") or "融资事件")}</h1><p class="lede">360天候选融资事件 · 原始来源与分类信息</p><section class="panel event-detail">{v30_classified_rows([event],service.v30_taxonomy())}</section></div>'
+            application_panel=application_event_mapping_panel(application_detail) if application_detail and application_detail["mappings"] else ""
+            body=f'<div class="page-shell subpage"><a class="back" href="/?window=360">← 返回近360天融资记录</a><span class="kicker">360-DAY CANDIDATE EVENT</span><h1>{esc(event.get("company_name_standard") or "融资事件")}</h1><p class="lede">360天候选融资事件 · 原始来源与分类信息</p><section class="panel event-detail">{v30_classified_rows([event],service.v30_taxonomy())}</section>{application_panel}</div>'
             return page(str(event.get("company_name_standard") or "融资事件详情"),body,"/events")
+    if application_detail and application_detail["mappings"]:
+        material_event=application_detail["event"]
+        body=f'<div class="page-shell subpage"><a class="back" href="/materials?window=365&amp;dimension=application">← 返回应用分类</a><span class="kicker">MATERIAL APPLICATION EVENT</span><h1>{esc(material_event.get("company"))}</h1><p class="lede">材料融资事件 · 应用分类标签与原始来源</p>{application_event_mapping_panel(application_detail)}</div>'
+        return page(str(material_event.get("company") or "融资事件详情"),body,"/events")
     return listing(event.get("company_name") if event else "融资事件详情","EVENT DETAIL","金额原文、轮次、投资方与主要证据来源。","该事件不在当前有效 Release 中","/events")
 
 

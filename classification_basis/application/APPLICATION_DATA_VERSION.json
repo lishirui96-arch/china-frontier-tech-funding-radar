@@ -1,0 +1,11 @@
+{
+  "version": "task12-v4",
+  "published_date": "2026-12-11",
+  "effective_events": 558,
+  "classified_events": 461,
+  "other_events": 97,
+  "active_mappings": 523,
+  "taxonomy_nodes": 310,
+  "source_task": "work/materials/application_classification/task_12",
+  "taxonomy_policy": "No pending node was approved; seven events use existing approved parent nodes."
+}

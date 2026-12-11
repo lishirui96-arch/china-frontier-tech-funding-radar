@@ -1,0 +1,9 @@
+﻿proposal_id,event_sequences,company,proposal_type,proposed_parent_id,proposed_name,status,reason
+TASK11-GAP-001,2,氟升科技,new_node,APP-11,电线电缆绝缘与绕包材料,taxonomy_pending,PTFE绕包膜用于电力与射频电缆的用途明确，但正式树缺少电缆绝缘/绕包材料节点。
+TASK11-GAP-002,3,澜晶光电,new_node,APP-07,辐射探测晶体材料,taxonomy_pending,闪烁晶体用于辐射探测的用途明确，但正式树缺少辐射探测晶体材料节点。
+TASK11-PENDING-003,1 | 51 | 68,鸿泰鼎新 | 艾拓南方 | 众山精密,review_pending_nodes,APP-14,消费、纺织与柔性应用节点复核,taxonomy_pending,相关用途证据存在，但APP-14路径仍待人工批准。
+TASK11-PENDING-004,28,微纯生物,review_pending_node,APP-09,生物制药分离纯化材料,taxonomy_pending,色谱填料用于生物制药分离纯化，但APP-09-05仍待人工批准。
+TASK11-PENDING-005,80,奥卓新材料,review_pending_node,APP-11,安全防护材料,taxonomy_pending,聚氨酯防爆材料用途明确，但APP-11-05安全防护材料仍待人工批准。
+TASK11-PENDING-006,82 | 137,洪量新材科技 | 京旦新材料,review_pending_node_boundary,APP-10,电容器材料节点边界复核,taxonomy_pending,现有APP-10-04待审批，且铝电解电容与超级电容边界需要人工复核。
+TASK11-PENDING-007,79,内蒙新金山,review_pending_node,APP-10,风能材料,taxonomy_pending,碳纤维项目具有风电产业关联，但APP-10-05/APP-10-05-01仍待人工批准，且直接叶片应用证据不足。
+TASK11-PENDING-008,29,绿冰纳米,review_pending_node,APP-12-04,辐射制冷涂层,taxonomy_pending,已按正式光伏组件父级和防污涂层节点接入；辐射制冷细分用途仍等待APP-12-04-06审批。

@@ -1,0 +1,10 @@
+﻿metric,before,after,delta
+effective_events,558,558,0
+classified_events,414,454,40
+other_events,144,104,-40
+active_mappings,447,516,69
+multi_application_events,30,55,25
+task11_approved_l1_deepest,0,16,16
+task11_approved_l2_deepest,0,7,7
+task11_approved_l3_deepest,0,17,17
+duplicate_event_category_pairs,3,3,0

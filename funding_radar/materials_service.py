@@ -10,6 +10,7 @@ from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MATERIALS_DIR = PROJECT_ROOT / "work" / "materials"
+APPLICATION_DATA_DIR = PROJECT_ROOT / "classification_basis" / "application"
 
 
 class MaterialsDataError(RuntimeError):
@@ -23,6 +24,9 @@ class MaterialsDataService:
     MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V5.csv"
     TAXONOMY_FILE = "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     MATERIAL_TREE_FILE = "MATERIALS_TAXONOMY_1207_V2_MATERIAL.json"
+    APPLICATION_WEB_TAXONOMY_FILE = APPLICATION_DATA_DIR / "APPLICATION_TAXONOMY_V2.csv"
+    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V4.csv"
+    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V4.csv"
     VALID_CLASSIFIED_STATUSES = {
         "classified_l1", "classified_l2", "classified_l3",
         "classified_direct", "classified_related", "classified_inferred",
@@ -57,15 +61,22 @@ class MaterialsDataService:
 
     def _read_csv(self, name: str, required: set[str]) -> list[dict[str, str]]:
         path = self.materials_dir / name
+        return self._read_csv_path(path, required, name)
+
+    @staticmethod
+    def _read_csv_path(path: Path, required: set[str], label: str | Path) -> list[dict[str, str]]:
         if not path.is_file():
-            raise MaterialsDataError(f"missing materials dataset: {name}")
+            raise MaterialsDataError(f"missing materials dataset: {label}")
         with path.open("r", encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)
             fields = set(reader.fieldnames or [])
             missing = required - fields
             if missing:
-                raise MaterialsDataError(f"{name} missing fields: {', '.join(sorted(missing))}")
+                raise MaterialsDataError(f"{label} missing fields: {', '.join(sorted(missing))}")
             return [dict(row) for row in reader]
+
+    def _read_application_csv(self, path: Path, required: set[str]) -> list[dict[str, str]]:
+        return self._read_csv_path(path, required, path.relative_to(PROJECT_ROOT))
 
     def _read_taxonomy(self) -> list[dict[str, str]]:
         required = {
@@ -97,7 +108,10 @@ class MaterialsDataService:
         material_csv = [row for row in full if row["taxonomy_dimension"] == "material"]
         if {row["category_id"] for row in material} != {row["category_id"] for row in material_csv}:
             raise MaterialsDataError("material taxonomy JSON and full CSV node sets differ")
-        return material + [row for row in full if row["taxonomy_dimension"] == "application"]
+        application = self._read_application_csv(self.APPLICATION_WEB_TAXONOMY_FILE, required)
+        if len(application) != 310:
+            raise MaterialsDataError("website application taxonomy must contain 310 nodes")
+        return material + application
 
     @staticmethod
     def _unique(rows: list[dict[str, str]], key: str, label: str) -> dict[str, dict[str, str]]:
@@ -122,7 +136,11 @@ class MaterialsDataService:
         )
 
     @staticmethod
-    def _event_view(row: dict[str, str], dimension: str, group: str = "") -> dict[str, Any]:
+    def _event_view(
+        row: dict[str, str], dimension: str, group: str = "",
+        classification: dict[str, str] | None = None,
+    ) -> dict[str, Any]:
+        classification = classification or {}
         l1 = row.get(f"{dimension}_l1_name", "")
         l2 = row.get(f"{dimension}_l2_name", "")
         l3 = row.get(f"{dimension}_l3_name", "")
@@ -144,23 +162,24 @@ class MaterialsDataService:
             "summary": row.get("summary", ""),
             "core_product": row.get("core_product", "") or row.get("intro", ""),
             "main_material": row.get("main_material", ""),
+            "material_category_path": row.get("material_category_path", ""),
             "source_url": source_url,
             "display_source_url": source_url,
             "source_links": [{"name": "原始来源", "url": source_url}] if source_url else [],
             "classification_evidence_url": evidence_url,
             "detail_url": source_url or "#",
             "detail_external": True,
-            "category_id": row.get(f"{dimension}_l3_id") or row.get(f"{dimension}_l2_id") or row.get(f"{dimension}_l1_id"),
-            "category_path": row.get(f"{dimension}_category_path", ""),
-            "l1_id": row.get(f"{dimension}_l1_id", ""),
-            "l2_id": row.get(f"{dimension}_l2_id", ""),
-            "l3_id": row.get(f"{dimension}_l3_id", ""),
-            "primary_material_category": l1 or "其他",
-            "secondary_material_category": l2 or group or "细分分类待核验",
-            "topics": [l3] if l3 else [],
+            "category_id": classification.get("category_id") or row.get(f"{dimension}_l3_id") or row.get(f"{dimension}_l2_id") or row.get(f"{dimension}_l1_id"),
+            "category_path": classification.get("category_path") or row.get(f"{dimension}_category_path", ""),
+            "l1_id": classification.get("l1_id") or row.get(f"{dimension}_l1_id", ""),
+            "l2_id": classification.get("l2_id") or row.get(f"{dimension}_l2_id", ""),
+            "l3_id": classification.get("l3_id") or row.get(f"{dimension}_l3_id", ""),
+            "primary_material_category": classification.get("l1_name") or l1 or "其他",
+            "secondary_material_category": classification.get("l2_name") or l2 or group or "细分分类待核验",
+            "topics": [classification.get("l3_name") or l3] if (classification.get("l3_name") or l3) else [],
             "other_group": group,
             "material_boundary_status": row.get("material_boundary_status", ""),
-            "review_reason": row.get("material_boundary_reason", "") or row.get(f"{dimension}_evidence", ""),
+            "review_reason": classification.get("review_reason") or row.get("material_boundary_reason", "") or row.get(f"{dimension}_evidence", ""),
             "audit_label": group or "已分类",
             "needs_review": bool(group and group != "不纳入材料统计"),
             "review_warnings": [row.get("material_boundary_reason", "") or row.get(f"{dimension}_evidence", "")] if group else [],
@@ -169,6 +188,34 @@ class MaterialsDataService:
             "classification_basis_type": basis_type,
             "classification_basis_label": MaterialsDataService.CLASSIFICATION_BASIS_LABELS.get(basis_type, ""),
             "material_provisional": row.get("material_provisional", "no"),
+            "application_mapping_type": classification.get("mapping_type", ""),
+            "primary_pending_confirmation": classification.get("primary_pending_confirmation", "no"),
+            "application_mapping_count": int(classification.get("mapping_count") or 0),
+            "unclassified_reason_code": classification.get("unclassified_reason_code", ""),
+        }
+
+    @staticmethod
+    def _classification_from_mapping(
+        mapping: dict[str, str], node_by_id: dict[str, dict[str, str]], mapping_count: int,
+    ) -> dict[str, str]:
+        chain: dict[int, dict[str, str]] = {}
+        current = node_by_id[mapping["category_id"]]
+        while current:
+            chain[int(current["category_level"])] = current
+            parent_id = current.get("parent_id", "")
+            current = node_by_id.get(parent_id) if parent_id else None
+        return {
+            "category_id": mapping["category_id"],
+            "category_path": mapping["category_path"],
+            "l1_id": chain.get(1, {}).get("category_id", ""),
+            "l1_name": chain.get(1, {}).get("category_name", ""),
+            "l2_id": chain.get(2, {}).get("category_id", ""),
+            "l2_name": chain.get(2, {}).get("category_name", ""),
+            "l3_id": chain.get(3, {}).get("category_id", ""),
+            "l3_name": chain.get(3, {}).get("category_name", ""),
+            "mapping_type": mapping["mapping_type"],
+            "primary_pending_confirmation": mapping.get("primary_pending_confirmation", "no"),
+            "mapping_count": str(mapping_count),
         }
 
     def _taxonomy_tree(
@@ -219,11 +266,179 @@ class MaterialsDataService:
 
         return [build(node) for node in by_parent.get("", [])]
 
+    def _application_window(self, days: int) -> dict[str, Any]:
+        rows = self._read_csv(self.EVENTS_FILE, {
+            "stable_event_id", "company_id", "date", "company", "round", "investors", "intro", "summary",
+            "main_material", "core_product", "detail_url", "source_url", "material_boundary_status",
+            "external_evidence_source_url", "application_l1_id", "application_l1_name",
+            "application_l2_id", "application_l2_name", "application_l3_id", "application_l3_name",
+            "application_category_path", "application_confidence", "application_evidence",
+            "application_classification_status", "business_role", "classification_basis_type", "material_provisional",
+        })
+        event_by_id = self._unique(rows, "stable_event_id", "V5 classified events")
+        data_as_of = max(date.fromisoformat(row["date"]) for row in rows)
+        start = data_as_of - timedelta(days=days - 1)
+        visible = [row for row in rows if start <= date.fromisoformat(row["date"]) <= data_as_of]
+        visible.sort(key=lambda row: (row["date"], row.get("company", ""), row["stable_event_id"]), reverse=True)
+        visible_ids = {row["stable_event_id"] for row in visible}
+
+        taxonomy = self._read_taxonomy()
+        application_nodes = [row for row in taxonomy if row["taxonomy_dimension"] == "application"]
+        node_by_id = {row["category_id"]: row for row in application_nodes}
+        l1_nodes = sorted(
+            (node for node in application_nodes if node["category_level"] == "1"),
+            key=lambda node: int(node["display_order"]),
+        )
+        mappings = self._read_application_csv(self.APPLICATION_WEB_MAPPING_FILE, {
+            "stable_event_id", "category_id", "category_path", "mapping_type", "mapping_status",
+            "display_active", "candidate_scope", "primary_pending_confirmation",
+        })
+        active_mappings = [
+            row for row in mappings
+            if row["display_active"] == "yes" and row["stable_event_id"] in visible_ids
+            and row["category_id"] in node_by_id
+        ]
+        mappings_by_event: dict[str, list[dict[str, str]]] = defaultdict(list)
+        category_event_ids: dict[str, set[str]] = defaultdict(set)
+        for mapping in active_mappings:
+            event_id = mapping["stable_event_id"]
+            mappings_by_event[event_id].append(mapping)
+            current = node_by_id[mapping["category_id"]]
+            while current:
+                category_event_ids[current["category_id"]].add(event_id)
+                parent_id = current.get("parent_id", "")
+                current = node_by_id.get(parent_id) if parent_id else None
+
+        excluded = [row for row in visible if row["material_boundary_status"] == "out_of_scope"]
+        effective = [row for row in visible if row["material_boundary_status"] != "out_of_scope"]
+        classified = [row for row in effective if row["stable_event_id"] in mappings_by_event]
+        other_source = self._read_application_csv(self.APPLICATION_WEB_OTHER_FILE, {
+            "stable_event_id", "unclassified_reason_code", "unclassified_reason", "display_group",
+        })
+        other_by_id = {row["stable_event_id"]: row for row in other_source}
+        pending = [row for row in effective if row["stable_event_id"] in other_by_id]
+        unassigned = {
+            row["stable_event_id"] for row in effective
+            if row["stable_event_id"] not in mappings_by_event and row["stable_event_id"] not in other_by_id
+        }
+        if unassigned:
+            raise MaterialsDataError(f"application web data leaves events unassigned: {sorted(unassigned)[:3]}")
+        denominator = len(effective)
+
+        def preferred_mapping(event_id: str) -> dict[str, str]:
+            priority = {"primary": 0, "primary_pending_confirmation": 1, "secondary": 2}
+            return sorted(
+                mappings_by_event[event_id],
+                key=lambda row: (priority.get(row["mapping_type"], 3), -int(node_by_id[row["category_id"]]["category_level"]), row["category_id"]),
+            )[0]
+
+        event_views: dict[str, dict[str, Any]] = {}
+        for row in visible:
+            event_id = row["stable_event_id"]
+            group = ""
+            classification: dict[str, str] = {}
+            if row["material_boundary_status"] == "out_of_scope":
+                group = "不纳入材料统计"
+            elif event_id in mappings_by_event:
+                selected = preferred_mapping(event_id)
+                classification = self._classification_from_mapping(selected, node_by_id, len(mappings_by_event[event_id]))
+            else:
+                group = "其他（待进一步分类）"
+                reason = other_by_id[event_id]
+                classification = {
+                    "review_reason": reason["unclassified_reason"],
+                    "unclassified_reason_code": reason["unclassified_reason_code"],
+                }
+            event_views[event_id] = self._event_view(row, "application", group, classification)
+
+        stats: list[dict[str, Any]] = []
+        for node in l1_nodes:
+            grouped_ids = category_event_ids.get(node["category_id"], set())
+            grouped = [event_by_id[event_id] for event_id in grouped_ids]
+            stats.append({
+                "category_id": node["category_id"],
+                "display_order": int(node["display_order"]),
+                "category_name": node["category_name"],
+                "event_count": len(grouped_ids),
+                "company_count": len({row["company_id"] for row in grouped}),
+                "share": len(grouped_ids) / denominator if denominator else 0.0,
+                "event_ids": sorted(grouped_ids),
+            })
+        other_ids = {row["stable_event_id"] for row in pending}
+        stats.append({
+            "category_id": "APP-OTHER", "display_order": len(l1_nodes) + 1,
+            "category_name": "其他（待进一步分类）", "event_count": len(other_ids),
+            "company_count": len({row["company_id"] for row in pending}),
+            "share": len(other_ids) / denominator if denominator else 0.0,
+            "event_ids": sorted(other_ids),
+        })
+        groups = {
+            "待分类": [event_views[row["stable_event_id"]] for row in pending],
+            "材料边界待核验": [],
+            "不纳入材料统计": [event_views[row["stable_event_id"]] for row in excluded],
+        }
+        financing_events = [event_views[row["stable_event_id"]] for row in visible]
+        distribution = []
+        for item in stats:
+            if not item["event_ids"]:
+                continue
+            item_rows = [event_by_id[event_id] for event_id in item["event_ids"]]
+            distribution.append({
+                "category_id": item["category_id"], "primary_category": item["category_name"],
+                "name": item["category_name"], "event_count": item["event_count"],
+                "company_count": item["company_count"], "share": item["share"],
+                "event_ids": item["event_ids"], "companies": sorted({row["company"] for row in item_rows}),
+                "latest_date": max(row["date"] for row in item_rows),
+            })
+        rounds_by_l1: dict[str, Counter[str]] = defaultdict(Counter)
+        for node in l1_nodes:
+            for event_id in category_event_ids.get(node["category_id"], set()):
+                rounds_by_l1[node["category_id"]][event_by_id[event_id].get("round", "待披露")] += 1
+        hot_tracks = [{
+            **item, "representative_companies": "",
+            "round_distribution": "、".join(f"{name} {count}起" for name, count in sorted(rounds_by_l1[item["category_id"]].items())),
+        } for item in distribution]
+
+        multi_ids = {event_id for event_id, items in mappings_by_event.items() if len(items) > 1}
+        candidate_ids = {
+            row["stable_event_id"] for row in active_mappings if row["candidate_scope"] != "formal_v5"
+        }
+        return {
+            "status": "ready", "window": days, "dimension": "application",
+            "coverage_start": start.isoformat(), "coverage_end": data_as_of.isoformat(),
+            "data_as_of": data_as_of.isoformat(), "source_event_count": len(visible),
+            "included_material_event_count": sum(row["material_boundary_status"] == "included_material" for row in visible),
+            "pending_boundary_event_count": sum(row["material_boundary_status"] == "pending_boundary_review" for row in visible),
+            "out_of_scope_event_count": len(excluded), "classified_event_count": len(classified),
+            "candidate_classified_event_count": len(candidate_ids), "other_event_count": len(pending),
+            "chart_denominator": denominator, "application_mapping_count": len(active_mappings),
+            "multi_application_event_count": len(multi_ids),
+            "unique_company_count": len({row["company_id"] for row in effective}),
+            "source_unique_company_count": len({row["company_id"] for row in visible}),
+            "primary_category_statistics": stats,
+            "taxonomy_tree": self._taxonomy_tree(taxonomy, visible, "application", category_event_ids),
+            "other_groups": groups, "financing_events": financing_events,
+            "days": days, "cutoff_date": data_as_of.isoformat(), "start_date": start.isoformat(),
+            "end_date": data_as_of.isoformat(),
+            "coverage_status": f"数据截至{data_as_of.isoformat()}；窗口按自然日首尾均包含。",
+            "metrics": {
+                "candidate_event_count": denominator, "company_count": len({row["company_id"] for row in effective}),
+                "classified_event_count": len(classified), "pending_review_count": len(pending),
+                "covered_topic_count": sum(item["event_count"] > 0 for item in stats[:-1]),
+                "taxonomy_topic_count": len(application_nodes),
+            },
+            "distribution": distribution, "hot_tracks": hot_tracks, "latest_events": financing_events,
+            "review_queue_count": len(pending),
+            "methodology": "应用分类事件按stable_event_id去重，分类映射按标签计数；同一事件可在多个应用节点展示，但独立融资事件只计1次。R1仅retain_verified进入展示，pending_evidence与reject_mapping保留审计但不计入分类。其他（待进一步分类）是展示分组，不是虚拟分类节点。",
+        }
+
     def window(self, days: int = 30, dimension: str = "material") -> dict[str, Any]:
         if days not in self.WINDOWS:
             raise ValueError("materials window must be 30, 90 or 365")
         if dimension not in self.DIMENSIONS:
             raise ValueError("materials dimension must be material or application")
+        if dimension == "application":
+            return self._application_window(days)
 
         rows = self._read_csv(self.EVENTS_FILE, {
             "stable_event_id", "company_id", "date", "company", "round", "investors", "intro", "summary",
@@ -396,6 +611,8 @@ class MaterialsDataService:
 
     def category_detail(self, days: int, dimension: str, category_id: str) -> dict[str, Any]:
         """Return one formal taxonomy node and its primary/secondary event drill-down."""
+        if dimension == "application":
+            return self._application_category_detail(days, category_id)
         data = self.window(days, dimension)
         taxonomy = self._read_taxonomy()
         node_by_id = {
@@ -459,4 +676,110 @@ class MaterialsDataService:
             "secondary_events": secondary_events,
             "refinement_pending_events": refinement_pending,
             "chart_denominator": data["chart_denominator"],
+        }
+
+    def application_event_detail(self, event_id: str) -> dict[str, Any] | None:
+        """Return one V5 event with every active website application mapping."""
+        rows = self._read_csv(self.EVENTS_FILE, {
+            "stable_event_id", "company_id", "date", "company", "round", "investors", "intro", "summary",
+            "main_material", "core_product", "detail_url", "source_url", "material_boundary_status",
+            "external_evidence_source_url", "application_l1_id", "application_l1_name",
+            "application_l2_id", "application_l2_name", "application_l3_id", "application_l3_name",
+            "application_category_path", "application_confidence", "application_evidence",
+            "application_classification_status", "business_role", "classification_basis_type", "material_provisional",
+        })
+        event = next((row for row in rows if row["stable_event_id"] == event_id), None)
+        if event is None:
+            return None
+        taxonomy = {
+            row["category_id"]: row
+            for row in self._read_taxonomy()
+            if row["taxonomy_dimension"] == "application"
+        }
+        mappings = [
+            row for row in self._read_application_csv(self.APPLICATION_WEB_MAPPING_FILE, {
+                "stable_event_id", "category_id", "category_name", "category_path", "category_level",
+                "mapping_type", "display_active", "evidence_url", "evidence_excerpt", "evidence_level",
+                "primary_pending_confirmation",
+            })
+            if row["stable_event_id"] == event_id
+            and row["display_active"] == "yes"
+            and row["category_id"] in taxonomy
+        ]
+        for mapping in mappings:
+            hierarchy = self._classification_from_mapping(mapping, taxonomy, len(mappings))
+            mapping.update({
+                "l1_id": hierarchy["l1_id"], "l1_name": hierarchy["l1_name"],
+                "l2_id": hierarchy["l2_id"], "l2_name": hierarchy["l2_name"],
+                "l3_id": hierarchy["l3_id"], "l3_name": hierarchy["l3_name"],
+            })
+        mappings.sort(key=lambda row: (-int(row["category_level"]), row["category_id"]))
+        return {"event": self._event_view(event, "application"), "mappings": mappings}
+
+    def _application_category_detail(self, days: int, category_id: str) -> dict[str, Any]:
+        data = self._application_window(days)
+        taxonomy = [row for row in self._read_taxonomy() if row["taxonomy_dimension"] == "application"]
+        node_by_id = {row["category_id"]: row for row in taxonomy}
+        if category_id not in node_by_id:
+            raise MaterialsDataError(f"unknown application category: {category_id}")
+
+        def flatten(nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            result: list[dict[str, Any]] = []
+            for node in nodes:
+                result.append(node)
+                result.extend(flatten(node["children"]))
+            return result
+
+        flat_tree = flatten(data["taxonomy_tree"])
+        tree_by_id = {node["category_id"]: node for node in flat_tree}
+        selected = tree_by_id[category_id]
+        descendant_ids = {node["category_id"] for node in flatten([selected])}
+        event_by_id = {row["stable_event_id"]: row for row in data["financing_events"]}
+        active = [
+            row for row in self._read_application_csv(self.APPLICATION_WEB_MAPPING_FILE, {
+                "stable_event_id", "category_id", "mapping_type", "display_active",
+            })
+            if row["display_active"] == "yes" and row["stable_event_id"] in event_by_id
+            and row["category_id"] in descendant_ids
+        ]
+        primary_ids = {
+            row["stable_event_id"] for row in active if row["mapping_type"] == "primary"
+        }
+        pending_primary_ids = {
+            row["stable_event_id"] for row in active if row["mapping_type"] == "primary_pending_confirmation"
+        }
+        secondary_ids = {
+            row["stable_event_id"] for row in active if row["mapping_type"] == "secondary"
+        } - primary_ids - pending_primary_ids
+        primary_events = sorted(
+            (event_by_id[event_id] for event_id in primary_ids),
+            key=lambda row: (row["date"], row["company"]), reverse=True,
+        )
+        pending_primary_events = sorted(
+            (event_by_id[event_id] for event_id in pending_primary_ids),
+            key=lambda row: (row["date"], row["company"]), reverse=True,
+        )
+        secondary_events = sorted(
+            (event_by_id[event_id] for event_id in secondary_ids),
+            key=lambda row: (row["date"], row["company"]), reverse=True,
+        )
+        level = int(selected["category_level"])
+        refinement_pending = [
+            row for row in primary_events
+            if level < 3 and not row.get(f"l{level + 1}_id", "")
+        ]
+        ancestors = []
+        current = node_by_id[category_id]
+        while current.get("parent_id"):
+            current = node_by_id[current["parent_id"]]
+            ancestors.append({
+                "category_id": current["category_id"], "category_name": current["category_name"],
+                "category_level": int(current["category_level"]),
+            })
+        ancestors.reverse()
+        return {
+            "window": days, "dimension": "application", "data_as_of": data["data_as_of"],
+            "node": selected, "ancestors": ancestors, "primary_events": primary_events,
+            "primary_pending_events": pending_primary_events, "secondary_events": secondary_events,
+            "refinement_pending_events": refinement_pending, "chart_denominator": data["chart_denominator"],
         }
