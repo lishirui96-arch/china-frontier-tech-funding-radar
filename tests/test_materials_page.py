@@ -307,6 +307,7 @@ def test_application_home_hides_secondary_classification_metric_cards():
     assert "正式应用分类事件" in response.text
     assert "暂定应用分类事件" not in response.text
     assert "产品功能分类事件" not in response.text
+    assert "其他分类" in response.text and "用途未定及材料边界待核验" in response.text
     assert "Other共9起：用途未定3起，材料边界待核验6起" in response.text
 
 

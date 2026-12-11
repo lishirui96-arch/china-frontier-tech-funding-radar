@@ -178,7 +178,7 @@ def render_materials_page(data: dict, page: int = 1) -> str:
         <article><i data-lucide="layers-3"></i><div><span>材料融资及待核验候选事件</span><strong>{data['chart_denominator']} 起</strong><small>不含明确排除事件</small></div></article>
         <article><i data-lucide="building-2"></i><div><span>候选事件涉及企业</span><strong>{data['unique_company_count']} 家</strong><small>按company_id去重</small></div></article>
         {f'<article><i data-lucide="badge-check"></i><div><span>正式应用分类事件</span><strong>{data["confirmed_classified_event_count"]} 起</strong><small>S/A/B级，经核验分类</small></div></article>' if dimension == 'application' else f'<article><i data-lucide="network"></i><div><span>{classified_label}</span><strong>{data["classified_event_count"]} 起</strong><small>{classified_note}</small></div></article>'}
-        {'' if dimension == 'application' else f'<article><i data-lucide="shield-alert"></i><div><span>其他类别事件</span><strong>{data["other_event_count"]} 起</strong><small>{other_note}</small></div></article>'}
+        {f'<article><i data-lucide="shield-alert"></i><div><span>其他分类</span><strong>{data["other_event_count"]} 起</strong><small>用途未定及材料边界待核验</small></div></article>' if dimension == 'application' else f'<article><i data-lucide="shield-alert"></i><div><span>其他类别事件</span><strong>{data["other_event_count"]} 起</strong><small>{other_note}</small></div></article>'}
       </section>
       <p class="materials-notice">近{days}天数据窗口：{esc(data['coverage_start'])}至{esc(data['coverage_end'])}；来源事件{data['source_event_count']}起，明确排除{data['out_of_scope_event_count']}起。{esc(application_state_note)}数据截止日：{esc(data['data_as_of'])}。</p>
       <section class="materials-main-grid">
