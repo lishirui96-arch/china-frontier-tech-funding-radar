@@ -170,11 +170,19 @@ def v30_classified_rows(events: list[dict], taxonomy: dict[str, list[dict]]) -> 
 def application_event_mapping_panel(detail: dict) -> str:
     event = detail["event"]
     mappings = detail["mappings"]
+    potential_mappings = detail.get("potential_mappings", [])
+    basis_labels = {
+        "direct_application": "直接应用分类",
+        "industry_chain_application": "产业链相关应用分类",
+        "reasonable_application_inference": "合理推断分类",
+        "product_function_classification": "产品功能分类",
+    }
     labels = "".join(
         f'''<li><a href="/materials/categories/{esc(row['category_id'])}?window=365&amp;dimension=application">
         <b>{esc(row['category_name'])}</b><small>一级：{esc(row.get('l1_name') or '未细分')}；二级：{esc(row.get('l2_name') or '未细分')}；三级：{esc(row.get('l3_name') or '未细分')}</small></a>
         <span class="material-status-tag">{'合理推断，待进一步验证' if row.get('verification_status') == 'provisional_classification' else ('主次待确认' if row.get('primary_pending_confirmation') == 'yes' else esc(row.get('mapping_type')))}</span>
-        <small>置信度：{esc(row.get('classification_confidence') or '—')}；依据：{esc(row.get('classification_basis_type') or '—')}；阶段：{esc(row.get('application_stage') or '—')}</small>
+        <small>置信度：{esc(row.get('classification_confidence') or '—')}；依据：{esc(basis_labels.get(row.get('classification_basis_type'), row.get('classification_basis_type') or '—'))}；阶段：{esc(row.get('application_stage') or '—')}</small>
+        {f'<small>产品功能：{esc(row.get("product_function"))}；终端行业：未作确认</small>' if row.get('classification_basis_type') == 'product_function_classification' else ''}
         {f'<small>推断说明：{esc(row.get("inference_reason"))}</small>' if row.get('inference_reason') else ''}</li>'''
         for row in mappings
     )
@@ -188,12 +196,30 @@ def application_event_mapping_panel(detail: dict) -> str:
         f'<a href="{esc(source)}" target="_blank" rel="noopener noreferrer">查看原始融资新闻<i data-lucide="external-link"></i></a>'
         if source else ""
     )
+    potential_labels = "".join(
+        f'''<li><a href="/materials/categories/{esc(row['category_id'])}?window=365&amp;dimension=application">
+        <b>{esc(row['category_name'])}</b><small>潜在用途：{esc(row.get('potential_application'))}</small></a>
+        <span class="material-status-tag">潜在应用，企业实际用途未验证</span>
+        <small>映射范围：{esc(row.get('mapping_scope'))}</small>
+        <small>判断说明：{esc(row.get('inference_reason'))}</small>
+        <a href="{esc(row.get('product_evidence_url'))}" target="_blank" rel="noopener noreferrer">企业产品证据<i data-lucide="external-link"></i></a>
+        <a href="{esc(row.get('technical_application_evidence_url'))}" target="_blank" rel="noopener noreferrer">技术应用证据<i data-lucide="external-link"></i></a></li>'''
+        for row in potential_mappings
+    )
+    formal_section = (
+        f'<h3>正式及暂定应用映射</h3><ul class="application-event-labels">{labels}</ul>'
+        if mappings else ""
+    )
+    potential_section = (
+        f'<h3>潜在应用映射</h3><p>以下关系只说明已核实产品与技术用途存在可靠关联，不代表企业已商业化、取得客户或明确进入该市场，也不计入正式或暂定分类统计。</p><ul class="application-event-labels">{potential_labels}</ul>'
+        if potential_mappings else ""
+    )
     return f'''<section class="panel event-detail application-event-detail" data-event-id="{esc(event['stable_event_id'])}">
       <h2>材料应用分类</h2>
       <p>{esc(event.get('date'))} · {esc(event.get('round') or '未披露')} · stable_event_id：{esc(event['stable_event_id'])}</p>
       <p><b>核心产品：</b>{esc(event.get('core_product') or event.get('main_material') or event.get('intro') or '待补充')}</p>
       <p><b>融资金额：</b>{esc(event.get('amount_original') or '未披露')}；<b>投资方：</b>{esc(event.get('investors') or '未披露')}</p>
-      <ul class="application-event-labels">{labels}</ul>{source_link} {evidence_link}
+      {formal_section}{potential_section}{source_link} {evidence_link}
     </section>'''
 
 
@@ -555,10 +581,10 @@ async def event_detail(request: Request):
     if not event:
         event=service.historical_event(event_id)
         if event:
-            application_panel=application_event_mapping_panel(application_detail) if application_detail and application_detail["mappings"] else ""
+            application_panel=application_event_mapping_panel(application_detail) if application_detail and (application_detail["mappings"] or application_detail.get("potential_mappings")) else ""
             body=f'<div class="page-shell subpage"><a class="back" href="/?window=360">← 返回近360天融资记录</a><span class="kicker">360-DAY CANDIDATE EVENT</span><h1>{esc(event.get("company_name_standard") or "融资事件")}</h1><p class="lede">360天候选融资事件 · 原始来源与分类信息</p><section class="panel event-detail">{v30_classified_rows([event],service.v30_taxonomy())}</section>{application_panel}</div>'
             return page(str(event.get("company_name_standard") or "融资事件详情"),body,"/events")
-    if application_detail and application_detail["mappings"]:
+    if application_detail and (application_detail["mappings"] or application_detail.get("potential_mappings")):
         material_event=application_detail["event"]
         body=f'<div class="page-shell subpage"><a class="back" href="/materials?window=365&amp;dimension=application">← 返回应用分类</a><span class="kicker">MATERIAL APPLICATION EVENT</span><h1>{esc(material_event.get("company"))}</h1><p class="lede">材料融资事件 · 应用分类标签与原始来源</p>{application_event_mapping_panel(application_detail)}</div>'
         return page(str(material_event.get("company") or "融资事件详情"),body,"/events")

@@ -8,6 +8,15 @@ from funding_radar.materials_service import MaterialsDataService
 ROOT = Path(__file__).resolve().parents[1]
 MATERIALS_DIR = ROOT / "work" / "materials"
 CLASSIFICATION_BASIS_DIR = ROOT / "classification_basis"
+APPLICATION_OTHER_GROUPS = ("潜在应用", "已确认材料业务但用途未确定", "材料边界待核验")
+
+
+def application_other_ids(result):
+    return {
+        row["stable_event_id"]
+        for name in APPLICATION_OTHER_GROUPS
+        for row in result["other_groups"][name]
+    }
 
 
 @pytest.fixture(scope="module")
@@ -27,7 +36,7 @@ def test_canonical_classification_basis_matches_runtime_files(runtime, canonical
 
 
 @pytest.mark.parametrize("days", [30, 90, 365])
-@pytest.mark.parametrize("dimension, category_count", [("material", 7), ("application", 16)])
+@pytest.mark.parametrize("dimension, category_count", [("material", 7), ("application", 17)])
 def test_six_window_dimension_combinations_reconcile(service, days, dimension, category_count):
     result = service.window(days, dimension)
     stats = result["primary_category_statistics"]
@@ -60,11 +69,14 @@ def test_dynamic_data_as_of_and_inclusive_windows(service):
 
 def test_other_groups_are_mutually_exclusive(service):
     result = service.window(365, "application")
-    pending = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    potential = {row["stable_event_id"] for row in result["other_groups"]["潜在应用"]}
+    unknown = {row["stable_event_id"] for row in result["other_groups"]["已确认材料业务但用途未确定"]}
     boundary = {row["stable_event_id"] for row in result["other_groups"]["材料边界待核验"]}
     excluded = {row["stable_event_id"] for row in result["other_groups"]["不纳入材料统计"]}
-    assert not (pending & boundary or pending & excluded or boundary & excluded)
-    assert len(pending | boundary) == result["other_event_count"]
+    groups = [potential, unknown, boundary, excluded]
+    assert all(not (left & right) for index, left in enumerate(groups) for right in groups[index + 1:])
+    assert len(potential | unknown | boundary) == result["other_event_count"]
+    assert (len(potential), len(unknown), len(boundary)) == (0, 3, 6)
     assert len(excluded) == result["out_of_scope_event_count"]
 
 
@@ -76,9 +88,9 @@ def test_taxonomy_tree_retains_all_formal_nodes(service):
 
     material = list(flatten(service.window(365, "material")["taxonomy_tree"]))
     application = list(flatten(service.window(365, "application")["taxonomy_tree"]))
-    assert len(material) + len(application) == 470
+    assert len(material) + len(application) == 479
     assert len([node for node in material if node["category_level"] == 1]) == 6
-    assert len([node for node in application if node["category_level"] == 1]) == 15
+    assert len([node for node in application if node["category_level"] == 1]) == 16
 
 
 def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service):
@@ -89,9 +101,9 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 
     nodes = list(flatten(service.window(365, "application")["taxonomy_tree"]))
     by_id = {node["category_id"]: node for node in nodes}
-    assert len(by_id) == 316
+    assert len(by_id) == 325
     assert {level: sum(node["category_level"] == level for node in nodes) for level in (1, 2, 3)} == {
-        1: 15, 2: 64, 3: 237,
+        1: 16, 2: 72, 3: 237,
     }
     for node in nodes:
         if node["category_level"] == 1:
@@ -100,26 +112,31 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
             assert by_id[node["parent_id"]]["category_level"] == node["category_level"] - 1
 
 
-def test_application_web_reconciles_task13_confidence_sets(service):
+def test_application_web_reconciles_task16_event_states(service):
     result = service.window(365, "application")
-    assert result["confirmed_classified_event_count"] == 506
+    assert result["confirmed_classified_event_count"] == 520
     assert result["provisional_classified_event_count"] == 29
-    assert result["classified_event_count"] == 535
+    assert result["classified_event_count"] == 549
+    assert result["product_function_classified_event_count"] == 14
     assert result["candidate_classified_event_count"] == 29
-    assert result["other_event_count"] == 23
-    assert result["application_mapping_count"] == 601
+    assert result["other_event_count"] == 9
+    assert result["application_mapping_count"] == 615
+    assert result["potential_application_event_count"] == 0
+    assert result["potential_application_mapping_count"] == 0
+    assert result["confirmed_material_application_unknown_count"] == 3
+    assert result["application_pending_boundary_count"] == 6
     assert result["multi_application_event_count"] == 58
     assert result["classified_event_count"] + result["other_event_count"] == 558
 
     confirmed = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "confirmed_classification"}
     provisional = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "provisional_classification"}
-    other = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    other = application_other_ids(result)
     assert not (confirmed & provisional or confirmed & other or provisional & other)
-    assert len(confirmed) == 506
+    assert len(confirmed) == 520
     assert len(provisional) == 29
-    assert len(other) == 23
+    assert len(other) == 9
 
-    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    other_ids = application_other_ids(result)
     assert "13699212-dee4-5163-a376-9baad86a069d" not in other_ids
     approved_detail = service.application_event_detail("13699212-dee4-5163-a376-9baad86a069d")
     assert approved_detail is not None
@@ -127,11 +144,52 @@ def test_application_web_reconciles_task13_confidence_sets(service):
     assert "6e9c9152-32e0-5d2e-8b5c-a998b4e00acf" not in other_ids
 
 
-def test_task13_canonical_application_sources_and_review_outcomes(service):
+def test_task16_canonical_application_sources_and_review_outcomes(service):
     application_dir = CLASSIFICATION_BASIS_DIR / "application"
-    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V4.csv"
-    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V7.csv"
-    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V7.csv"
+    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V5.csv"
+    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V8.csv"
+    assert service.APPLICATION_WEB_POTENTIAL_FILE == application_dir / "APPLICATION_POTENTIAL_MAPPINGS_V8.csv"
+    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V8.csv"
+
+
+@pytest.mark.parametrize("event_id,category_id", [
+    ("dd57e1d6-009c-5eb8-834b-e89842756acb", "APP-16-03"),
+    ("b1d72fdb-d999-5a39-800f-35e1d802b361", "APP-16-04"),
+    ("ca0c6453-48ef-571d-af33-b9dc6895e015", "APP-16-02"),
+    ("f0168bbf-b689-528f-be13-064fab0e8d37", "APP-16-02"),
+    ("d3dda5f2-3869-5f66-a4c1-e2878ff952e3", "APP-16-03"),
+    ("2f2a80e0-e884-54bc-884b-4b684a4cfede", "APP-16-05"),
+    ("783d47b9-2652-52be-8b2b-b97432614fee", "APP-16-04"),
+    ("c53af44c-d99c-5c71-8336-2fc272f31cf8", "APP-16-08"),
+    ("d71b071d-8be4-52d8-954d-6efb96132549", "APP-16-08"),
+    ("f1f759e0-b202-5de6-bef4-7f19d46203cf", "APP-16-08"),
+    ("de12cf6c-9259-5457-871f-214a4965a5bb", "APP-16-07"),
+    ("8cffc667-200d-5311-9f5a-92d96642095f", "APP-16-01"),
+    ("61430e23-4170-5d22-aa5a-fd6230a5248a", "APP-16-03"),
+    ("389194c8-fde3-51c4-9d2c-888d347b804f", "APP-16-06"),
+])
+def test_task16_product_function_mapping_is_formal_and_scoped(service, event_id, category_id):
+    detail = service.application_event_detail(event_id)
+    assert detail is not None
+    assert {row["category_id"] for row in detail["mappings"]} == {category_id}
+    assert detail["potential_mappings"] == []
+    mapping = detail["mappings"][0]
+    assert mapping["classification_basis_type"] == "product_function_classification"
+    assert mapping["mapping_scope"] == "cross_industry_product_function"
+    assert mapping["terminal_application_status"] == "not_asserted"
+    assert mapping["verification_status"] == "confirmed_classification"
+
+    result = service.window(365, "application")
+    assert event_id not in application_other_ids(result)
+    assert event_id in next(item["event_ids"] for item in result["primary_category_statistics"] if item["category_id"] == "APP-16")
+
+
+def test_task16_product_function_mapping_is_visible_in_category_detail(service):
+    detail = service.category_detail(365, "application", "APP-16-03")
+    assert "dd57e1d6-009c-5eb8-834b-e89842756acb" in {
+        row["stable_event_id"] for row in detail["primary_events"]
+    }
+    assert "dd57e1d6-009c-5eb8-834b-e89842756acb" in detail["node"]["event_ids"]
 
 
 @pytest.mark.parametrize("event_id,category_id,confidence", [
@@ -181,7 +239,7 @@ def test_task14_mapping_metadata(service, event_id, category_id, confidence, sta
         "9d36c8e7-27a1-5424-9ec2-5687038141e5": "APP-11",
     }
     result = service.window(365, "application")
-    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    other_ids = application_other_ids(result)
     assert approved.keys().isdisjoint(other_ids)
     for event_id, category_id in approved.items():
         detail = service.application_event_detail(event_id)
@@ -215,7 +273,7 @@ def test_task13_provisional_mapping_metadata(service, event_id):
 def test_task09_target_has_two_verified_pending_primary_mappings_and_left_other(service):
     event_id = "35ddc722-2656-58f9-88c9-afec0465920a"
     result = service.window(365, "application")
-    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    other_ids = application_other_ids(result)
     assert event_id not in other_ids
     detail = service.application_event_detail(event_id)
     assert detail is not None
@@ -249,7 +307,7 @@ def test_task10_approved_events_left_other_without_new_duplicate_pairs(service):
         "0da077ca-ef38-5a8d-b88c-3216acfad477", "6fdb0117-afce-5d59-b891-b90a34a1a390",
     }
     result = service.window(365, "application")
-    other_ids = {row["stable_event_id"] for row in result["other_groups"]["待分类"]}
+    other_ids = application_other_ids(result)
     assert approved_ids.isdisjoint(other_ids)
     assert approved_ids <= {row["stable_event_id"] for row in result["financing_events"]}
     for event_id in approved_ids:

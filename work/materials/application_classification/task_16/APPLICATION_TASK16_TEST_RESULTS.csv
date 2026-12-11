@@ -1,0 +1,9 @@
+﻿test,result,detail
+task16_data_validation,PASS,520 confirmed; 29 provisional; 14 product-function; 9 Other; 615 mappings; 325 nodes
+materials_service_and_page_tests,PASS,141 passed; 1 third-party deprecation warning
+full_pytest,PASS,246 passed; 1 third-party deprecation warning
+six_window_dimension_combinations,PASS,30/90/365 days x material/application
+v8_runtime_sources,PASS,taxonomy V5; mappings V8; Other V8
+http_acceptance,PASS,7 key URLs returned HTTP 200 and expected HTML text
+material_v5_unchanged,PASS,No Git diff in material-dimension V5 canonical/runtime files
+manual_browser_visual_acceptance,PENDING_USER_CONFIRMATION,Not claimed as completed; programmatic acceptance passed

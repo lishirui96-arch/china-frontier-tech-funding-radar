@@ -1,0 +1,25 @@
+{
+  "version": "task16-v8",
+  "published_date": "2026-12-11",
+  "effective_events": 558,
+  "confirmed_classified_events": 520,
+  "provisional_classified_events": 29,
+  "product_function_classified_events": 14,
+  "other_events": 9,
+  "confirmed_material_application_unknown_events": 3,
+  "pending_material_boundary_events": 6,
+  "active_mappings": 615,
+  "product_function_mappings": 14,
+  "potential_mappings": 0,
+  "multi_application_events": 58,
+  "taxonomy_nodes": 325,
+  "approved_taxonomy_nodes": 313,
+  "taxonomy_levels": {
+    "level_1": 16,
+    "level_2": 72,
+    "level_3": 237
+  },
+  "source_task": "work/materials/application_classification/task_16",
+  "classification_policy": "Product-function classifications are formal mappings of verified products or manufacturing technologies; they do not assert a verified terminal industry application.",
+  "reconciliation": "520 confirmed + 29 provisional + 9 Other = 558."
+}

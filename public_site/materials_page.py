@@ -165,6 +165,11 @@ def render_materials_page(data: dict, page: int = 1) -> str:
         if dimension == "application" else "可靠primary主分类"
     )
     other_note = "其他（待进一步分类）" if dimension == "application" else "待分类及边界待核验"
+    application_state_note = (
+        f"Other共{data.get('other_event_count', 0)}起：用途未定{data.get('confirmed_material_application_unknown_count', 0)}起，"
+        f"材料边界待核验{data.get('application_pending_boundary_count', 0)}起。"
+        if dimension == "application" else ""
+    )
     method_note = data.get("methodology", "")
     return f'''
     <div class="materials-page" data-window="{days}" data-dimension="{dimension}">
@@ -173,9 +178,9 @@ def render_materials_page(data: dict, page: int = 1) -> str:
         <article><i data-lucide="layers-3"></i><div><span>材料融资及待核验候选事件</span><strong>{data['chart_denominator']} 起</strong><small>不含明确排除事件</small></div></article>
         <article><i data-lucide="building-2"></i><div><span>候选事件涉及企业</span><strong>{data['unique_company_count']} 家</strong><small>按company_id去重</small></div></article>
         {f'<article><i data-lucide="badge-check"></i><div><span>正式应用分类事件</span><strong>{data["confirmed_classified_event_count"]} 起</strong><small>S/A/B级，经核验分类</small></div></article><article><i data-lucide="scan-search"></i><div><span>暂定应用分类事件</span><strong>{data["provisional_classified_event_count"]} 起</strong><small>合理推断，待进一步验证</small></div></article>' if dimension == 'application' else f'<article><i data-lucide="network"></i><div><span>{classified_label}</span><strong>{data["classified_event_count"]} 起</strong><small>{classified_note}</small></div></article>'}
-        <article><i data-lucide="shield-alert"></i><div><span>其他类别事件</span><strong>{data['other_event_count']} 起</strong><small>{other_note}</small></div></article>
+        {f'<article><i data-lucide="component"></i><div><span>产品功能分类事件</span><strong>{data.get("product_function_classified_event_count", 0)} 起</strong><small>已计入正式分类，未声称终端行业</small></div></article>' if dimension == 'application' else f'<article><i data-lucide="shield-alert"></i><div><span>其他类别事件</span><strong>{data["other_event_count"]} 起</strong><small>{other_note}</small></div></article>'}
       </section>
-      <p class="materials-notice">近{days}天数据窗口：{esc(data['coverage_start'])}至{esc(data['coverage_end'])}；来源事件{data['source_event_count']}起，明确排除{data['out_of_scope_event_count']}起。数据截止日：{esc(data['data_as_of'])}。</p>
+      <p class="materials-notice">近{days}天数据窗口：{esc(data['coverage_start'])}至{esc(data['coverage_end'])}；来源事件{data['source_event_count']}起，明确排除{data['out_of_scope_event_count']}起。{esc(application_state_note)}数据截止日：{esc(data['data_as_of'])}。</p>
       <section class="materials-main-grid">
         <article class="materials-panel material-distribution">
           <h2>各{dimension_label}类型融资事件次数与占比 <small>{data['chart_denominator']}起图表样本（近{days}天）</small></h2>
@@ -237,6 +242,11 @@ def render_material_category_page(detail: dict) -> str:
         detail.get("primary_pending_events", []),
         "应用标签已有证据支持，但当前资料不足以可靠指定唯一主分类，保留primary_pending_confirmation。",
     ) if detail.get("primary_pending_events") else ""
+    potential = detail_event_section(
+        "潜在应用映射",
+        detail.get("potential_events", []),
+        "仅表示已核实产品与该技术应用存在可靠关联；企业实际用途、客户与商业化状态尚未验证，不计入正式或暂定分类统计。",
+    ) if detail.get("potential_events") else ""
     return f'''
     <div class="materials-page material-category-page" data-window="{days}" data-dimension="{dimension}">
       <nav class="material-breadcrumb" aria-label="面包屑">{breadcrumb}</nav>
@@ -249,6 +259,7 @@ def render_material_category_page(detail: dict) -> str:
       {detail_event_section('分类关联融资事件', detail['primary_events'], '展示计入当前分类统计的事件；材料维度包含主分类及明确的多标签分类。')}
       {pending_primary}
       {secondary}
+      {potential}
     </div>'''
 
 
@@ -258,8 +269,9 @@ def render_other_category_page(data: dict, category_id: str) -> str:
     display_number = 7 if dimension == "material" else 15
     groups = data["other_groups"]
     if dimension == "application":
-        events = groups["待分类"]
+        events = groups["潜在应用"] + groups["已确认材料业务但用途未确定"] + groups["材料边界待核验"]
         reasons = sorted({event.get("unclassified_reason_code") or "历史遗留" for event in events})
+        states = sorted({event.get("other_group") or "其他（待进一步分类）" for event in events})
         materials = sorted({event.get("main_material") or "材料待补充" for event in events})
         years = sorted({str(event.get("date", ""))[:4] for event in events if event.get("date")}, reverse=True)
         rows = []
@@ -270,12 +282,13 @@ def render_other_category_page(data: dict, category_id: str) -> str:
             source = event.get("source_url") or "#"
             rows.append(f'''<li class="material-detail-event application-other-event"
               data-company="{esc(event.get('company'))}" data-product="{esc(product)}"
-              data-date="{esc(event.get('date'))}" data-material="{esc(material)}" data-reason="{esc(reason_code)}">
-              <div><b>{esc(event.get('company'))}</b><span class="material-status-tag">其他（待进一步分类）</span></div>
+              data-date="{esc(event.get('date'))}" data-material="{esc(material)}" data-reason="{esc(reason_code)}" data-state="{esc(event.get('other_group'))}">
+              <div><b>{esc(event.get('company'))}</b><span class="material-status-tag">{esc(event.get('other_group') or '其他（待进一步分类）')}</span></div>
               <p>{esc(event.get('date'))} · {esc(event.get('round') or '未披露')} · {esc(product)}</p>
               <small>材料：{esc(material)}；{esc(event.get('category_path') or event.get('material_category_path') or '材料分类信息见V5')}</small>
               <small>未分类原因：{esc(event.get('review_reason') or '历史遗留，待复核')}</small>
               <small>stable_event_id：{esc(event.get('stable_event_id'))}；company_id：{esc(event.get('company_id'))}</small>
+              {f'<a href="/events/{esc(event.get("stable_event_id"))}">查看潜在应用依据<i data-lucide="arrow-up-right"></i></a>' if event.get('final_application_state') == 'potential_application_unverified' else ''}
               <a href="{esc(source)}" target="_blank" rel="noopener noreferrer">原始来源<i data-lucide="external-link"></i></a>
             </li>''')
         options = lambda values: "".join(f'<option value="{esc(value)}">{esc(value)}</option>' for value in values)
@@ -287,11 +300,12 @@ def render_other_category_page(data: dict, category_id: str) -> str:
             <label>搜索企业或产品<input id="application-other-search" type="search" placeholder="输入企业名称或产品名称"></label>
             <label>融资年份<select id="application-other-year"><option value="">全部年份</option>{options(years)}</select></label>
             <label>材料类型<select id="application-other-material"><option value="">全部材料</option>{options(materials)}</select></label>
+            <label>审核状态<select id="application-other-state"><option value="">全部状态</option>{options(states)}</select></label>
             <label>未分类原因<select id="application-other-reason"><option value="">全部原因</option>{options(reasons)}</select></label>
             <span id="application-other-result-count">显示 {len(events)} 起</span>
           </section>
           <section class="materials-panel material-detail-events"><ul id="application-other-list">{''.join(rows)}</ul></section>
-          <script>(function(){{const list=[...document.querySelectorAll('.application-other-event')];const q=document.getElementById('application-other-search');const y=document.getElementById('application-other-year');const m=document.getElementById('application-other-material');const r=document.getElementById('application-other-reason');const count=document.getElementById('application-other-result-count');function apply(){{const term=q.value.trim().toLowerCase();let shown=0;list.forEach(function(item){{const ok=(!term||(item.dataset.company+' '+item.dataset.product).toLowerCase().includes(term))&&(!y.value||item.dataset.date.startsWith(y.value))&&(!m.value||item.dataset.material===m.value)&&(!r.value||item.dataset.reason===r.value);item.hidden=!ok;if(ok)shown++;}});count.textContent='显示 '+shown+' 起';}}[q,y,m,r].forEach(function(input){{input.addEventListener('input',apply);input.addEventListener('change',apply);}});}})();</script>
+          <script>(function(){{const list=[...document.querySelectorAll('.application-other-event')];const q=document.getElementById('application-other-search');const y=document.getElementById('application-other-year');const m=document.getElementById('application-other-material');const s=document.getElementById('application-other-state');const r=document.getElementById('application-other-reason');const count=document.getElementById('application-other-result-count');function apply(){{const term=q.value.trim().toLowerCase();let shown=0;list.forEach(function(item){{const ok=(!term||(item.dataset.company+' '+item.dataset.product).toLowerCase().includes(term))&&(!y.value||item.dataset.date.startsWith(y.value))&&(!m.value||item.dataset.material===m.value)&&(!s.value||item.dataset.state===s.value)&&(!r.value||item.dataset.reason===r.value);item.hidden=!ok;if(ok)shown++;}});count.textContent='显示 '+shown+' 起';}}[q,y,m,s,r].forEach(function(input){{input.addEventListener('input',apply);input.addEventListener('change',apply);}});}})();</script>
         </div>'''
     viewable = sum(len(events) for events in groups.values())
     group_html = []

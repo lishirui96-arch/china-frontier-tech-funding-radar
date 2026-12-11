@@ -1,0 +1,10 @@
+﻿category_id,category_name,parent_id,category_level,business_definition,inclusion_and_exclusion_boundary,duplicate_review,approval_status,approval_basis,approved_date,other_historical_nodes_changed
+APP-16,跨行业材料产品功能与制造技术,,1,企业真实产品或制造技术已核实，但尚无可靠证据指向单一终端行业时，按跨行业工程功能建立的应用维度补充分类。,只有产品、工艺或工程功能得到企业级证据支持时使用；已有明确终端应用时优先使用APP-01至APP-14，平台服务使用APP-15。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-01,跨行业高性能工程材料,APP-16,2,具备结构承载、耐高温、耐磨、耐腐蚀或综合工程性能，且服务多个工业领域的高性能工程材料。,排除仅有‘高性能新材料’宣传、没有具体产品或工程性能证据的企业。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-02,通用工程塑料及改性材料,APP-16,2,PEEK、聚烯烃及其他工程塑料、改性树脂和发泡聚合物等跨行业高分子工程材料。,需确认企业实际树脂或改性材料产品；明确汽车、医疗或电子用途时使用相应终端节点。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-03,碳素及功能碳材料,APP-16,2,石墨、碳纳米管、石墨烯及煤基碳材料等具有导电、导热、增强或化工过程功能的跨行业碳材料。,不得仅凭碳材料名称推断储能、散热或半导体终端应用。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-04,工业纤维及复合增强材料,APP-16,2,芳纶浆粕、碳纤维复合制品及其他用于增强、耐磨、摩擦控制或结构复合的工业纤维和复合材料。,需核实纤维、增强体或复合材料产品；终端行业明确时优先使用对应行业节点。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-05,工业催化与化工功能材料,APP-16,2,用于催化反应、化工过程强化或工艺转化的催化剂和化工功能材料。,不得把铂等元素的一般催化性质等同于企业已进入燃料电池或特定化工客户。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-06,纳米及微球功能材料,APP-16,2,以纳米颗粒、纳米材料或功能微球为实际产品形态，终端行业尚未确定的跨行业功能材料。,排除只有纳米概念、没有材料产品或产业化技术路线的企业。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-07,材料加工设备与制造工艺,APP-16,2,直接作用于材料制备、改性、加工、热处理或过程控制的专用装备和制造工艺。,排除普通设备销售、仅在经营范围出现设备，以及没有材料工艺功能证据的企业。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
+APP-16-08,前沿材料制造技术研发,APP-16,2,围绕原子级制造、纳米材料产业化等明确前沿路线开展自有材料制造技术研发的企业。,不承接宽泛新材料研发、用途未知产品或对外平台服务；必须有具体技术路线或成果转化方向。,passed_with_product_function_scope,approved,task_16_explicit_user_authorization,2026-12-11,no
