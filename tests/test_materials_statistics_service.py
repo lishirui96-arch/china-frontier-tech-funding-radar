@@ -76,7 +76,7 @@ def test_other_groups_are_mutually_exclusive(service):
     groups = [potential, unknown, boundary, excluded]
     assert all(not (left & right) for index, left in enumerate(groups) for right in groups[index + 1:])
     assert len(potential | unknown | boundary) == result["other_event_count"]
-    assert (len(potential), len(unknown), len(boundary)) == (0, 3, 6)
+    assert (len(potential), len(unknown), len(boundary)) == (0, 3, 5)
     assert len(excluded) == result["out_of_scope_event_count"]
 
 
@@ -88,7 +88,7 @@ def test_taxonomy_tree_retains_all_formal_nodes(service):
 
     material = list(flatten(service.window(365, "material")["taxonomy_tree"]))
     application = list(flatten(service.window(365, "application")["taxonomy_tree"]))
-    assert len(material) + len(application) == 479
+    assert len(material) + len(application) == 480
     assert len([node for node in material if node["category_level"] == 1]) == 6
     assert len([node for node in application if node["category_level"] == 1]) == 16
 
@@ -101,9 +101,9 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 
     nodes = list(flatten(service.window(365, "application")["taxonomy_tree"]))
     by_id = {node["category_id"]: node for node in nodes}
-    assert len(by_id) == 325
+    assert len(by_id) == 326
     assert {level: sum(node["category_level"] == level for node in nodes) for level in (1, 2, 3)} == {
-        1: 16, 2: 72, 3: 237,
+        1: 16, 2: 73, 3: 237,
     }
     for node in nodes:
         if node["category_level"] == 1:
@@ -115,16 +115,16 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 def test_application_web_reconciles_task16_event_states(service):
     result = service.window(365, "application")
     assert result["confirmed_classified_event_count"] == 520
-    assert result["provisional_classified_event_count"] == 29
-    assert result["classified_event_count"] == 549
-    assert result["product_function_classified_event_count"] == 14
-    assert result["candidate_classified_event_count"] == 29
-    assert result["other_event_count"] == 9
-    assert result["application_mapping_count"] == 615
+    assert result["provisional_classified_event_count"] == 30
+    assert result["classified_event_count"] == 550
+    assert result["product_function_classified_event_count"] == 15
+    assert result["candidate_classified_event_count"] == 30
+    assert result["other_event_count"] == 8
+    assert result["application_mapping_count"] == 616
     assert result["potential_application_event_count"] == 0
     assert result["potential_application_mapping_count"] == 0
     assert result["confirmed_material_application_unknown_count"] == 3
-    assert result["application_pending_boundary_count"] == 6
+    assert result["application_pending_boundary_count"] == 5
     assert result["multi_application_event_count"] == 58
     assert result["classified_event_count"] + result["other_event_count"] == 558
 
@@ -133,8 +133,8 @@ def test_application_web_reconciles_task16_event_states(service):
     other = application_other_ids(result)
     assert not (confirmed & provisional or confirmed & other or provisional & other)
     assert len(confirmed) == 520
-    assert len(provisional) == 29
-    assert len(other) == 9
+    assert len(provisional) == 30
+    assert len(other) == 8
 
     other_ids = application_other_ids(result)
     assert "13699212-dee4-5163-a376-9baad86a069d" not in other_ids
@@ -146,10 +146,23 @@ def test_application_web_reconciles_task16_event_states(service):
 
 def test_task16_canonical_application_sources_and_review_outcomes(service):
     application_dir = CLASSIFICATION_BASIS_DIR / "application"
-    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V5.csv"
-    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V8.csv"
-    assert service.APPLICATION_WEB_POTENTIAL_FILE == application_dir / "APPLICATION_POTENTIAL_MAPPINGS_V8.csv"
-    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V8.csv"
+    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V6.csv"
+    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V9.csv"
+    assert service.APPLICATION_WEB_POTENTIAL_FILE == application_dir / "APPLICATION_POTENTIAL_MAPPINGS_V9.csv"
+    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V9.csv"
+
+
+def test_xinzerongchuang_provisional_product_function_mapping(service):
+    event_id = "29578589-bba2-5595-b81e-bf2123f5a9ea"
+    detail = service.application_event_detail(event_id)
+    assert detail is not None
+    assert detail["mappings"][0]["category_id"] == "APP-16-09"
+    assert detail["mappings"][0]["classification_confidence"] == "C"
+    assert detail["mappings"][0]["classification_basis_type"] == "product_function_classification"
+    assert detail["mappings"][0]["verification_status"] == "provisional_classification"
+    assert detail["mappings"][0]["terminal_application_status"] == "not_asserted"
+    result = service.window(365, "application")
+    assert event_id not in application_other_ids(result)
 
 
 @pytest.mark.parametrize("event_id,category_id", [

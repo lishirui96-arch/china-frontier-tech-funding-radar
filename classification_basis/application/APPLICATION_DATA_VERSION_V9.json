@@ -1,0 +1,25 @@
+{
+  "version": "task16-followup-v9",
+  "published_date": "2026-12-11",
+  "effective_events": 558,
+  "confirmed_classified_events": 520,
+  "provisional_classified_events": 30,
+  "product_function_classified_events": 15,
+  "other_events": 8,
+  "confirmed_material_application_unknown_events": 3,
+  "pending_material_boundary_events": 5,
+  "active_mappings": 616,
+  "product_function_mappings": 15,
+  "potential_mappings": 0,
+  "multi_application_events": 58,
+  "taxonomy_nodes": 326,
+  "approved_taxonomy_nodes": 314,
+  "taxonomy_levels": {
+    "level_1": 16,
+    "level_2": 73,
+    "level_3": 237
+  },
+  "source_task": "task_16_followup",
+  "classification_policy": "Newzerongchuang is a C-confidence provisional product-function mapping. The mapping does not assert a verified product, customer, order or terminal industry.",
+  "reconciliation": "520 confirmed + 30 provisional + 8 Other = 558."
+}

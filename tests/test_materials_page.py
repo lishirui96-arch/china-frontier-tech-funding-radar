@@ -15,11 +15,11 @@ service = MaterialsDataService()
 
 EXPECTED = {
     (30, "material"): (31, 30, 1, 0, 31),
-    (30, "application"): (31, 30, 1, 0, 31),
+    (30, "application"): (31, 31, 0, 0, 31),
     (90, "material"): (131, 126, 4, 1, 130),
-    (90, "application"): (131, 127, 3, 1, 130),
+    (90, "application"): (131, 128, 2, 1, 130),
     (365, "material"): (560, 537, 21, 2, 558),
-    (365, "application"): (560, 549, 9, 2, 558),
+    (365, "application"): (560, 550, 8, 2, 558),
 }
 
 
@@ -114,7 +114,7 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
     ("material", "MAT-OTHER", 0, 21, 2, 23, 21),
-    ("application", "APP-OTHER", 9, 6, 2, 11, 9),
+    ("application", "APP-OTHER", 8, 5, 2, 10, 8),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
@@ -137,7 +137,7 @@ def test_other_pages_show_three_groups_and_correct_365_counts(
     if dimension == "application":
         assert len(data["other_groups"]["潜在应用"]) == 0
         assert len(data["other_groups"]["已确认材料业务但用途未确定"]) == 3
-        assert len(data["other_groups"]["材料边界待核验"]) == 6
+        assert len(data["other_groups"]["材料边界待核验"]) == 5
     else:
         assert len(data["other_groups"]["待分类"]) == pending
         assert len(data["other_groups"]["材料边界待核验"]) == boundary
@@ -286,7 +286,7 @@ def test_task09_target_is_absent_from_other_page():
     response = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
     assert response.status_code == 200
     assert event_id not in response.text
-    assert "当前窗口9起" in response.text
+    assert "当前窗口8起" in response.text
 
 
 def test_task16_product_function_classification_is_formally_visible():
@@ -308,7 +308,20 @@ def test_application_home_hides_secondary_classification_metric_cards():
     assert "暂定应用分类事件" not in response.text
     assert "产品功能分类事件" not in response.text
     assert "其他分类" in response.text and "用途未定及材料边界待核验" in response.text
-    assert "Other共9起：用途未定3起，材料边界待核验6起" in response.text
+    assert "Other共8起：用途未定3起，材料边界待核验5起" in response.text
+
+
+def test_xinzerongchuang_is_provisionally_mapped_to_app_16_09():
+    event_id = "29578589-bba2-5595-b81e-bf2123f5a9ea"
+    category = client.get("/materials/categories/APP-16-09?window=365&dimension=application")
+    detail = client.get(f"/events/{event_id}")
+    other = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
+    assert category.status_code == detail.status_code == other.status_code == 200
+    assert "通用金属及电子功能件研发与制造技术" in category.text
+    assert event_id in category.text and event_id in detail.text
+    assert "合理推断，待进一步验证" in detail.text
+    assert "终端行业：未作确认" in detail.text
+    assert event_id not in other.text
 
 
 @pytest.mark.parametrize("category_id,company,event_id", [

@@ -1,0 +1,327 @@
+﻿taxonomy_dimension,category_id,parent_id,category_level,category_name,category_path,display_order,source_version,website_status,approval_status
+application,APP-01,,1,半导体与先进封装材料,半导体与先进封装材料,1,formal_v5,formal,approved
+application,APP-02,,1,电磁功能材料,电磁功能材料,2,formal_v5,formal,approved
+application,APP-03,,1,新能源电池材料,新能源电池材料,3,formal_v5,formal,approved
+application,APP-04,,1,氢能与燃料电池材料,氢能与燃料电池材料,4,formal_v5,formal,approved
+application,APP-05,,1,增材制造材料,增材制造材料,5,formal_v5,formal,approved
+application,APP-06,,1,热管理与电子散热材料,热管理与电子散热材料,6,formal_v5,formal,approved
+application,APP-07,,1,光电与光通信材料,光电与光通信材料,7,formal_v5,formal,approved
+application,APP-08,,1,空天（低空）、汽车及交通领域材料,空天（低空）、汽车及交通领域材料,8,formal_v5,formal,approved
+application,APP-09,,1,生物医疗与植入材料,生物医疗与植入材料,9,formal_v5,formal,approved
+application,APP-10,,1,光伏与新型能源材料,光伏与新型能源材料,10,formal_v5,formal,approved
+application,APP-11,,1,高端装备与工业功能材料,高端装备与工业功能材料,11,formal_v5,formal,approved
+application,APP-12,,1,功能薄膜与表面工程材料,功能薄膜与表面工程材料,12,formal_v5,formal,approved
+application,APP-13,,1,环保与资源循环材料,环保与资源循环材料,13,formal_v5,formal,approved
+application,APP-14,,1,消费与生活应用材料,消费与生活应用材料,14,task13_v5,formal,approved
+application,APP-01-01,APP-01,2,陶瓷基板与绝缘材料,半导体与先进封装材料 > 陶瓷基板与绝缘材料,1,formal_v5,formal,approved
+application,APP-01-02,APP-01,2,封装与互连材料,半导体与先进封装材料 > 封装与互连材料,2,formal_v5,formal,approved
+application,APP-01-03,APP-01,2,晶圆制造,半导体与先进封装材料 > 晶圆制造,3,formal_v5,formal,approved
+application,APP-01-04,APP-01,2,电子功能材料,半导体与先进封装材料 > 电子功能材料,4,formal_v5,formal,approved
+application,APP-02-01,APP-02,2,软磁材料,电磁功能材料 > 软磁材料,1,formal_v5,formal,approved
+application,APP-02-02,APP-02,2,永磁材料,电磁功能材料 > 永磁材料,2,formal_v5,formal,approved
+application,APP-02-03,APP-02,2,电磁防护材料,电磁功能材料 > 电磁防护材料,3,formal_v5,formal,approved
+application,APP-02-04,APP-02,2,超导材料,电磁功能材料 > 超导材料,4,formal_v5,formal,approved
+application,APP-02-05,APP-02,2,高频通信与射频材料,电磁功能材料 > 高频通信与射频材料,5,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-03-01,APP-03,2,正极材料,新能源电池材料 > 正极材料,1,formal_v5,formal,approved
+application,APP-03-02,APP-03,2,负极材料,新能源电池材料 > 负极材料,2,formal_v5,formal,approved
+application,APP-03-03,APP-03,2,电解质/液,新能源电池材料 > 电解质/液,3,formal_v5,formal,approved
+application,APP-03-04,APP-03,2,隔膜与集流体,新能源电池材料 > 隔膜与集流体,4,formal_v5,formal,approved
+application,APP-04-01,APP-04,2,储氢材料,氢能与燃料电池材料 > 储氢材料,1,formal_v5,formal,approved
+application,APP-04-02,APP-04,2,燃料电池关键材料,氢能与燃料电池材料 > 燃料电池关键材料,2,formal_v5,formal,approved
+application,APP-04-03,APP-04,2,电解水制氢材料,氢能与燃料电池材料 > 电解水制氢材料,3,formal_v5,formal,approved
+application,APP-05-01,APP-05,2,合金材料,增材制造材料 > 合金材料,1,formal_v5,formal,approved
+application,APP-05-02,APP-05,2,高分子材料,增材制造材料 > 高分子材料,2,formal_v5,formal,approved
+application,APP-05-03,APP-05,2,陶瓷材料,增材制造材料 > 陶瓷材料,3,formal_v5,formal,approved
+application,APP-05-04,APP-05,2,复合材料,增材制造材料 > 复合材料,4,formal_v5,formal,approved
+application,APP-06-01,APP-06,2,高导热金属及复材,热管理与电子散热材料 > 高导热金属及复材,1,formal_v5,formal,approved
+application,APP-06-02,APP-06,2,高导热陶瓷,热管理与电子散热材料 > 高导热陶瓷,2,formal_v5,formal,approved
+application,APP-06-03,APP-06,2,碳基导热材料,热管理与电子散热材料 > 碳基导热材料,3,formal_v5,formal,approved
+application,APP-06-04,APP-06,2,相变与储热材料,热管理与电子散热材料 > 相变与储热材料,4,formal_v5,formal,approved
+application,APP-07-01,APP-07,2,光学玻璃与晶体,光电与光通信材料 > 光学玻璃与晶体,1,formal_v5,formal,approved
+application,APP-07-02,APP-07,2,光通信材料,光电与光通信材料 > 光通信材料,2,formal_v5,formal,approved
+application,APP-07-03,APP-07,2,光电转换与显示材料,光电与光通信材料 > 光电转换与显示材料,3,formal_v5,formal,approved
+application,APP-08-01,APP-08,2,高温与极端环境合金,空天（低空）、汽车及交通领域材料 > 高温与极端环境合金,1,formal_v5,formal,approved
+application,APP-08-02,APP-08,2,先进复合材料,空天（低空）、汽车及交通领域材料 > 先进复合材料,2,formal_v5,formal,approved
+application,APP-08-03,APP-08,2,轻质结构材料,空天（低空）、汽车及交通领域材料 > 轻质结构材料,3,formal_v5,formal,approved
+application,APP-08-04,APP-08,2,工程塑料与弹性体,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体,4,formal_v5,formal,approved
+application,APP-09-01,APP-09,2,金属植入材料,生物医疗与植入材料 > 金属植入材料,1,formal_v5,formal,approved
+application,APP-09-02,APP-09,2,生物陶瓷,生物医疗与植入材料 > 生物陶瓷,2,formal_v5,formal,approved
+application,APP-09-03,APP-09,2,医用高分子材料,生物医疗与植入材料 > 医用高分子材料,3,formal_v5,formal,approved
+application,APP-09-04,APP-09,2,组织修复与再生,生物医疗与植入材料 > 组织修复与再生,4,formal_v5,formal,approved
+application,APP-09-05,APP-09,2,生物制药分离纯化材料,生物医疗与植入材料 > 生物制药分离纯化材料,5,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-10-01,APP-10,2,光伏电池材料,光伏与新型能源材料 > 光伏电池材料,1,formal_v5,formal,approved
+application,APP-10-02,APP-10,2,光伏组件材料,光伏与新型能源材料 > 光伏组件材料,2,formal_v5,formal,approved
+application,APP-10-03,APP-10,2,其他能源转换材料,光伏与新型能源材料 > 其他能源转换材料,3,formal_v5,formal,approved
+application,APP-10-04,APP-10,2,超级电容器材料,光伏与新型能源材料 > 超级电容器材料,4,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-10-05,APP-10,2,风能材料,光伏与新型能源材料 > 风能材料,5,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-11-01,APP-11,2,耐磨与超硬材料,高端装备与工业功能材料 > 耐磨与超硬材料,1,formal_v5,formal,approved
+application,APP-11-02,APP-11,2,耐腐蚀与密封材料,高端装备与工业功能材料 > 耐腐蚀与密封材料,2,formal_v5,formal,approved
+application,APP-11-03,APP-11,2,高性能金属材料,高端装备与工业功能材料 > 高性能金属材料,3,formal_v5,formal,approved
+application,APP-11-04,APP-11,2,润滑与表面工程材料,高端装备与工业功能材料 > 润滑与表面工程材料,4,formal_v5,formal,approved
+application,APP-11-05,APP-11,2,安全防护材料,高端装备与工业功能材料 > 安全防护材料,5,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-12-01,APP-12,2,高分子功能薄膜,功能薄膜与表面工程材料 > 高分子功能薄膜,1,formal_v5,formal,approved
+application,APP-12-02,APP-12,2,光学与显示功能膜,功能薄膜与表面工程材料 > 光学与显示功能膜,2,formal_v5,formal,approved
+application,APP-12-03,APP-12,2,阻隔与分离膜,功能薄膜与表面工程材料 > 阻隔与分离膜,3,formal_v5,formal,approved
+application,APP-12-04,APP-12,2,表面涂层与镀层,功能薄膜与表面工程材料 > 表面涂层与镀层,4,formal_v5,formal,approved
+application,APP-13-01,APP-13,2,吸附与分离材料,环保与资源循环材料 > 吸附与分离材料,1,formal_v5,formal,approved
+application,APP-13-02,APP-13,2,催化与环境治理材料,环保与资源循环材料 > 催化与环境治理材料,2,formal_v5,formal,approved
+application,APP-13-03,APP-13,2,过滤与水处理材料,环保与资源循环材料 > 过滤与水处理材料,3,formal_v5,formal,approved
+application,APP-13-04,APP-13,2,循环再生材料,环保与资源循环材料 > 循环再生材料,4,formal_v5,formal,approved
+application,APP-13-05,APP-13,2,低碳建筑与基础设施材料,环保与资源循环材料 > 低碳建筑与基础设施材料,5,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-13-06,APP-13,2,生物降解与环境友好材料,环保与资源循环材料 > 生物降解与环境友好材料,6,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-14-01,APP-14,2,运动与鞋材应用材料,消费与生活应用材料 > 运动与鞋材应用材料,1,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-14-02,APP-14,2,智能穿戴与柔性电子材料,消费与生活应用材料 > 智能穿戴与柔性电子材料,2,task13_v5,formal,approved
+application,APP-14-03,APP-14,2,皮革、纺织与时尚材料,消费与生活应用材料 > 皮革、纺织与时尚材料,3,task13_v5,formal,approved
+application,APP-01-01-01,APP-01-01,3,氮化铝,半导体与先进封装材料 > 陶瓷基板与绝缘材料 > 氮化铝,1,formal_v5,formal,approved
+application,APP-01-01-02,APP-01-01,3,氮化硅,半导体与先进封装材料 > 陶瓷基板与绝缘材料 > 氮化硅,2,formal_v5,formal,approved
+application,APP-01-01-03,APP-01-01,3,氧化铝陶瓷基板,半导体与先进封装材料 > 陶瓷基板与绝缘材料 > 氧化铝陶瓷基板,3,formal_v5,formal,approved
+application,APP-01-03-01,APP-01-03,3,硅片,半导体与先进封装材料 > 晶圆制造 > 硅片,1,formal_v5,formal,approved
+application,APP-01-03-02,APP-01-03,3,光刻胶,半导体与先进封装材料 > 晶圆制造 > 光刻胶,2,formal_v5,formal,approved
+application,APP-01-03-03,APP-01-03,3,CMP抛光材料,半导体与先进封装材料 > 晶圆制造 > CMP抛光材料,3,formal_v5,formal,approved
+application,APP-01-03-04,APP-01-03,3,靶材,半导体与先进封装材料 > 晶圆制造 > 靶材,4,formal_v5,formal,approved
+application,APP-01-04-01,APP-01-04,3,电子浆料,半导体与先进封装材料 > 电子功能材料 > 电子浆料,1,formal_v5,formal,approved
+application,APP-01-04-02,APP-01-04,3,导电胶,半导体与先进封装材料 > 电子功能材料 > 导电胶,2,formal_v5,formal,approved
+application,APP-01-04-03,APP-01-04,3,介电材料,半导体与先进封装材料 > 电子功能材料 > 介电材料,3,formal_v5,formal,approved
+application,APP-01-04-04,APP-01-04,3,压电材料,半导体与先进封装材料 > 电子功能材料 > 压电材料,4,formal_v5,formal,approved
+application,APP-02-01-01,APP-02-01,3,铁氧体,电磁功能材料 > 软磁材料 > 铁氧体,1,formal_v5,formal,approved
+application,APP-02-01-02,APP-02-01,3,金属软磁粉芯,电磁功能材料 > 软磁材料 > 金属软磁粉芯,2,formal_v5,formal,approved
+application,APP-02-01-03,APP-02-01,3,非晶合金,电磁功能材料 > 软磁材料 > 非晶合金,3,formal_v5,formal,approved
+application,APP-02-01-04,APP-02-01,3,纳米晶合金,电磁功能材料 > 软磁材料 > 纳米晶合金,4,formal_v5,formal,approved
+application,APP-02-01-05,APP-02-01,3,软磁复合材料,电磁功能材料 > 软磁材料 > 软磁复合材料,5,formal_v5,formal,approved
+application,APP-02-02-01,APP-02-02,3,钕铁硼,电磁功能材料 > 永磁材料 > 钕铁硼,1,formal_v5,formal,approved
+application,APP-02-02-02,APP-02-02,3,钐钴,电磁功能材料 > 永磁材料 > 钐钴,2,formal_v5,formal,approved
+application,APP-02-02-03,APP-02-02,3,铝镍钴,电磁功能材料 > 永磁材料 > 铝镍钴,3,formal_v5,formal,approved
+application,APP-02-02-04,APP-02-02,3,铁氧体永磁材料,电磁功能材料 > 永磁材料 > 铁氧体永磁材料,4,formal_v5,formal,approved
+application,APP-02-03-01,APP-02-03,3,吸波材料,电磁功能材料 > 电磁防护材料 > 吸波材料,1,formal_v5,formal,approved
+application,APP-02-03-02,APP-02-03,3,电磁屏蔽材料,电磁功能材料 > 电磁防护材料 > 电磁屏蔽材料,2,formal_v5,formal,approved
+application,APP-02-03-03,APP-02-03,3,导电复合材料,电磁功能材料 > 电磁防护材料 > 导电复合材料,3,formal_v5,formal,approved
+application,APP-02-03-04,APP-02-03,3,导电涂层,电磁功能材料 > 电磁防护材料 > 导电涂层,4,formal_v5,formal,approved
+application,APP-02-04-01,APP-02-04,3,铌钛超导线,电磁功能材料 > 超导材料 > 铌钛超导线,1,formal_v5,formal,approved
+application,APP-02-04-02,APP-02-04,3,铌三锡超导线,电磁功能材料 > 超导材料 > 铌三锡超导线,2,formal_v5,formal,approved
+application,APP-02-04-03,APP-02-04,3,高温超导带材,电磁功能材料 > 超导材料 > 高温超导带材,3,formal_v5,formal,approved
+application,APP-02-04-04,APP-02-04,3,超导块材,电磁功能材料 > 超导材料 > 超导块材,4,formal_v5,formal,approved
+application,APP-02-05-01,APP-02-05,3,射频电子陶瓷,电磁功能材料 > 高频通信与射频材料 > 射频电子陶瓷,1,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-02-05-02,APP-02-05,3,高频高速基板材料,电磁功能材料 > 高频通信与射频材料 > 高频高速基板材料,2,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-03-01-01,APP-03-01,3,磷酸铁锂,新能源电池材料 > 正极材料 > 磷酸铁锂,1,formal_v5,formal,approved
+application,APP-03-01-02,APP-03-01,3,三元材料,新能源电池材料 > 正极材料 > 三元材料,2,formal_v5,formal,approved
+application,APP-03-01-03,APP-03-01,3,锰酸锂,新能源电池材料 > 正极材料 > 锰酸锂,3,formal_v5,formal,approved
+application,APP-03-01-04,APP-03-01,3,钴酸锂,新能源电池材料 > 正极材料 > 钴酸锂,4,formal_v5,formal,approved
+application,APP-03-01-05,APP-03-01,3,钠离子正极材料,新能源电池材料 > 正极材料 > 钠离子正极材料,5,formal_v5,formal,approved
+application,APP-03-02-01,APP-03-02,3,人造石墨,新能源电池材料 > 负极材料 > 人造石墨,1,formal_v5,formal,approved
+application,APP-03-02-02,APP-03-02,3,天然石墨,新能源电池材料 > 负极材料 > 天然石墨,2,formal_v5,formal,approved
+application,APP-03-02-03,APP-03-02,3,硅碳,新能源电池材料 > 负极材料 > 硅碳,3,formal_v5,formal,approved
+application,APP-03-02-04,APP-03-02,3,硅氧,新能源电池材料 > 负极材料 > 硅氧,4,formal_v5,formal,approved
+application,APP-03-02-05,APP-03-02,3,硬碳,新能源电池材料 > 负极材料 > 硬碳,5,formal_v5,formal,approved
+application,APP-03-02-06,APP-03-02,3,钛酸锂,新能源电池材料 > 负极材料 > 钛酸锂,6,formal_v5,formal,approved
+application,APP-03-03-01,APP-03-03,3,液态电解液（六氟磷酸锂）,新能源电池材料 > 电解质/液 > 液态电解液（六氟磷酸锂）,1,formal_v5,formal,approved
+application,APP-03-03-02,APP-03-03,3,固态电解质,新能源电池材料 > 电解质/液 > 固态电解质,2,formal_v5,formal,approved
+application,APP-03-03-03,APP-03-03,3,硫化物电解质,新能源电池材料 > 电解质/液 > 硫化物电解质,3,formal_v5,formal,approved
+application,APP-03-03-04,APP-03-03,3,氧化物电解质,新能源电池材料 > 电解质/液 > 氧化物电解质,4,formal_v5,formal,approved
+application,APP-03-03-05,APP-03-03,3,聚合物电解质,新能源电池材料 > 电解质/液 > 聚合物电解质,5,formal_v5,formal,approved
+application,APP-03-04-01,APP-03-04,3,聚烯烃隔膜,新能源电池材料 > 隔膜与集流体 > 聚烯烃隔膜,1,formal_v5,formal,approved
+application,APP-03-04-02,APP-03-04,3,涂覆隔膜,新能源电池材料 > 隔膜与集流体 > 涂覆隔膜,2,formal_v5,formal,approved
+application,APP-03-04-03,APP-03-04,3,铜箔,新能源电池材料 > 隔膜与集流体 > 铜箔,3,formal_v5,formal,approved
+application,APP-03-04-04,APP-03-04,3,铝箔,新能源电池材料 > 隔膜与集流体 > 铝箔,4,formal_v5,formal,approved
+application,APP-04-01-01,APP-04-01,3,金属氢化物,氢能与燃料电池材料 > 储氢材料 > 金属氢化物,1,formal_v5,formal,approved
+application,APP-04-01-02,APP-04-01,3,储氢合金,氢能与燃料电池材料 > 储氢材料 > 储氢合金,2,formal_v5,formal,approved
+application,APP-04-01-03,APP-04-01,3,碳基储氢材料,氢能与燃料电池材料 > 储氢材料 > 碳基储氢材料,3,formal_v5,formal,approved
+application,APP-04-01-04,APP-04-01,3,多孔储氢材料,氢能与燃料电池材料 > 储氢材料 > 多孔储氢材料,4,formal_v5,formal,approved
+application,APP-04-02-01,APP-04-02,3,质子交换膜,氢能与燃料电池材料 > 燃料电池关键材料 > 质子交换膜,1,formal_v5,formal,approved
+application,APP-04-02-02,APP-04-02,3,催化剂,氢能与燃料电池材料 > 燃料电池关键材料 > 催化剂,2,formal_v5,formal,approved
+application,APP-04-02-03,APP-04-02,3,气体扩散层,氢能与燃料电池材料 > 燃料电池关键材料 > 气体扩散层,3,formal_v5,formal,approved
+application,APP-04-02-04,APP-04-02,3,碳纸,氢能与燃料电池材料 > 燃料电池关键材料 > 碳纸,4,formal_v5,formal,approved
+application,APP-04-02-05,APP-04-02,3,双极板,氢能与燃料电池材料 > 燃料电池关键材料 > 双极板,5,formal_v5,formal,approved
+application,APP-04-02-06,APP-04-02,3,密封材料,氢能与燃料电池材料 > 燃料电池关键材料 > 密封材料,6,formal_v5,formal,approved
+application,APP-04-03-01,APP-04-03,3,析氢/析氧催化剂,氢能与燃料电池材料 > 电解水制氢材料 > 析氢/析氧催化剂,1,formal_v5,formal,approved
+application,APP-04-03-02,APP-04-03,3,质子交换膜,氢能与燃料电池材料 > 电解水制氢材料 > 质子交换膜,2,formal_v5,formal,approved
+application,APP-04-03-03,APP-04-03,3,阴离子交换膜,氢能与燃料电池材料 > 电解水制氢材料 > 阴离子交换膜,3,formal_v5,formal,approved
+application,APP-04-03-04,APP-04-03,3,隔膜,氢能与燃料电池材料 > 电解水制氢材料 > 隔膜,4,formal_v5,formal,approved
+application,APP-04-03-05,APP-04-03,3,电极材料,氢能与燃料电池材料 > 电解水制氢材料 > 电极材料,5,formal_v5,formal,approved
+application,APP-05-01-01,APP-05-01,3,钛合金,增材制造材料 > 合金材料 > 钛合金,1,formal_v5,formal,approved
+application,APP-05-01-02,APP-05-01,3,铝合金,增材制造材料 > 合金材料 > 铝合金,2,formal_v5,formal,approved
+application,APP-05-01-03,APP-05-01,3,铜合金,增材制造材料 > 合金材料 > 铜合金,3,formal_v5,formal,approved
+application,APP-05-01-04,APP-05-01,3,不锈钢,增材制造材料 > 合金材料 > 不锈钢,4,formal_v5,formal,approved
+application,APP-05-01-05,APP-05-01,3,模具钢,增材制造材料 > 合金材料 > 模具钢,5,formal_v5,formal,approved
+application,APP-05-02-01,APP-05-02,3,PEEK,增材制造材料 > 高分子材料 > PEEK,1,formal_v5,formal,approved
+application,APP-05-02-02,APP-05-02,3,PEKK,增材制造材料 > 高分子材料 > PEKK,2,formal_v5,formal,approved
+application,APP-05-02-03,APP-05-02,3,PA,增材制造材料 > 高分子材料 > PA,3,formal_v5,formal,approved
+application,APP-05-02-04,APP-05-02,3,PEI,增材制造材料 > 高分子材料 > PEI,4,formal_v5,formal,approved
+application,APP-05-02-05,APP-05-02,3,PPS,增材制造材料 > 高分子材料 > PPS,5,formal_v5,formal,approved
+application,APP-05-02-06,APP-05-02,3,光敏树脂,增材制造材料 > 高分子材料 > 光敏树脂,6,formal_v5,formal,approved
+application,APP-05-03-01,APP-05-03,3,氧化铝,增材制造材料 > 陶瓷材料 > 氧化铝,1,formal_v5,formal,approved
+application,APP-05-03-02,APP-05-03,3,氧化锆,增材制造材料 > 陶瓷材料 > 氧化锆,2,formal_v5,formal,approved
+application,APP-05-03-03,APP-05-03,3,氮化硅,增材制造材料 > 陶瓷材料 > 氮化硅,3,formal_v5,formal,approved
+application,APP-05-03-04,APP-05-03,3,氮化铝,增材制造材料 > 陶瓷材料 > 氮化铝,4,formal_v5,formal,approved
+application,APP-05-03-05,APP-05-03,3,碳化硅,增材制造材料 > 陶瓷材料 > 碳化硅,5,formal_v5,formal,approved
+application,APP-05-03-06,APP-05-03,3,生物陶瓷,增材制造材料 > 陶瓷材料 > 生物陶瓷,6,formal_v5,formal,approved
+application,APP-05-04-01,APP-05-04,3,短切/连续碳纤维增强材料,增材制造材料 > 复合材料 > 短切/连续碳纤维增强材料,1,formal_v5,formal,approved
+application,APP-05-04-02,APP-05-04,3,玻纤增强材料,增材制造材料 > 复合材料 > 玻纤增强材料,2,formal_v5,formal,approved
+application,APP-05-04-03,APP-05-04,3,金属基复合材料,增材制造材料 > 复合材料 > 金属基复合材料,3,formal_v5,formal,approved
+application,APP-05-04-04,APP-05-04,3,陶瓷基复合材料,增材制造材料 > 复合材料 > 陶瓷基复合材料,4,formal_v5,formal,approved
+application,APP-06-01-01,APP-06-01,3,铜,热管理与电子散热材料 > 高导热金属及复材 > 铜,1,formal_v5,formal,approved
+application,APP-06-01-02,APP-06-01,3,铝,热管理与电子散热材料 > 高导热金属及复材 > 铝,2,formal_v5,formal,approved
+application,APP-06-01-03,APP-06-01,3,铜金刚石,热管理与电子散热材料 > 高导热金属及复材 > 铜金刚石,3,formal_v5,formal,approved
+application,APP-06-01-04,APP-06-01,3,铜石墨,热管理与电子散热材料 > 高导热金属及复材 > 铜石墨,4,formal_v5,formal,approved
+application,APP-06-01-05,APP-06-01,3,铝碳化硅,热管理与电子散热材料 > 高导热金属及复材 > 铝碳化硅,5,formal_v5,formal,approved
+application,APP-06-01-06,APP-06-01,3,铜钼,热管理与电子散热材料 > 高导热金属及复材 > 铜钼,6,formal_v5,formal,approved
+application,APP-06-01-07,APP-06-01,3,铜钨,热管理与电子散热材料 > 高导热金属及复材 > 铜钨,7,formal_v5,formal,approved
+application,APP-06-02-01,APP-06-02,3,氮化铝,热管理与电子散热材料 > 高导热陶瓷 > 氮化铝,1,formal_v5,formal,approved
+application,APP-06-02-02,APP-06-02,3,氮化硅,热管理与电子散热材料 > 高导热陶瓷 > 氮化硅,2,formal_v5,formal,approved
+application,APP-06-02-03,APP-06-02,3,氧化铍,热管理与电子散热材料 > 高导热陶瓷 > 氧化铍,3,formal_v5,formal,approved
+application,APP-06-02-04,APP-06-02,3,氧化铝,热管理与电子散热材料 > 高导热陶瓷 > 氧化铝,4,formal_v5,formal,approved
+application,APP-06-02-05,APP-06-02,3,碳化硅,热管理与电子散热材料 > 高导热陶瓷 > 碳化硅,5,formal_v5,formal,approved
+application,APP-06-03-01,APP-06-03,3,天然石墨,热管理与电子散热材料 > 碳基导热材料 > 天然石墨,1,formal_v5,formal,approved
+application,APP-06-03-02,APP-06-03,3,人造石墨,热管理与电子散热材料 > 碳基导热材料 > 人造石墨,2,formal_v5,formal,approved
+application,APP-06-03-03,APP-06-03,3,石墨膜,热管理与电子散热材料 > 碳基导热材料 > 石墨膜,3,formal_v5,formal,approved
+application,APP-06-03-04,APP-06-03,3,石墨烯,热管理与电子散热材料 > 碳基导热材料 > 石墨烯,4,formal_v5,formal,approved
+application,APP-06-03-05,APP-06-03,3,碳纳米管,热管理与电子散热材料 > 碳基导热材料 > 碳纳米管,5,formal_v5,formal,approved
+application,APP-06-03-06,APP-06-03,3,金刚石,热管理与电子散热材料 > 碳基导热材料 > 金刚石,6,formal_v5,formal,approved
+application,APP-06-04-01,APP-06-04,3,石蜡基相变材料,热管理与电子散热材料 > 相变与储热材料 > 石蜡基相变材料,1,formal_v5,formal,approved
+application,APP-06-04-02,APP-06-04,3,无机水合盐,热管理与电子散热材料 > 相变与储热材料 > 无机水合盐,2,formal_v5,formal,approved
+application,APP-06-04-03,APP-06-04,3,复合相变材料,热管理与电子散热材料 > 相变与储热材料 > 复合相变材料,3,formal_v5,formal,approved
+application,APP-07-01-01,APP-07-01,3,光学玻璃,光电与光通信材料 > 光学玻璃与晶体 > 光学玻璃,1,formal_v5,formal,approved
+application,APP-07-01-02,APP-07-01,3,石英玻璃,光电与光通信材料 > 光学玻璃与晶体 > 石英玻璃,2,formal_v5,formal,approved
+application,APP-07-01-03,APP-07-01,3,蓝宝石,光电与光通信材料 > 光学玻璃与晶体 > 蓝宝石,3,formal_v5,formal,approved
+application,APP-07-01-04,APP-07-01,3,氟化物晶体,光电与光通信材料 > 光学玻璃与晶体 > 氟化物晶体,4,formal_v5,formal,approved
+application,APP-07-01-05,APP-07-01,3,激光晶体,光电与光通信材料 > 光学玻璃与晶体 > 激光晶体,5,formal_v5,formal,approved
+application,APP-07-02-01,APP-07-02,3,光纤预制棒,光电与光通信材料 > 光通信材料 > 光纤预制棒,1,formal_v5,formal,approved
+application,APP-07-02-02,APP-07-02,3,光纤涂覆材料,光电与光通信材料 > 光通信材料 > 光纤涂覆材料,2,formal_v5,formal,approved
+application,APP-07-02-03,APP-07-02,3,光波导材料,光电与光通信材料 > 光通信材料 > 光波导材料,3,formal_v5,formal,approved
+application,APP-07-02-04,APP-07-02,3,光通信封装材料,光电与光通信材料 > 光通信材料 > 光通信封装材料,4,formal_v5,formal,approved
+application,APP-07-03-01,APP-07-03,3,LED外延/荧光材料,光电与光通信材料 > 光电转换与显示材料 > LED外延/荧光材料,1,formal_v5,formal,approved
+application,APP-07-03-02,APP-07-03,3,显示发光材料,光电与光通信材料 > 光电转换与显示材料 > 显示发光材料,2,formal_v5,formal,approved
+application,APP-07-03-03,APP-07-03,3,量子点材料,光电与光通信材料 > 光电转换与显示材料 > 量子点材料,3,formal_v5,formal,approved
+application,APP-08-01-01,APP-08-01,3,镍基高温合金,空天（低空）、汽车及交通领域材料 > 高温与极端环境合金 > 镍基高温合金,1,formal_v5,formal,approved
+application,APP-08-01-02,APP-08-01,3,钴基高温合金,空天（低空）、汽车及交通领域材料 > 高温与极端环境合金 > 钴基高温合金,2,formal_v5,formal,approved
+application,APP-08-01-03,APP-08-01,3,钛合金,空天（低空）、汽车及交通领域材料 > 高温与极端环境合金 > 钛合金,3,formal_v5,formal,approved
+application,APP-08-01-04,APP-08-01,3,铌合金,空天（低空）、汽车及交通领域材料 > 高温与极端环境合金 > 铌合金,4,formal_v5,formal,approved
+application,APP-08-01-05,APP-08-01,3,钽合金,空天（低空）、汽车及交通领域材料 > 高温与极端环境合金 > 钽合金,5,formal_v5,formal,approved
+application,APP-08-01-06,APP-08-01,3,钨钼材料,空天（低空）、汽车及交通领域材料 > 高温与极端环境合金 > 钨钼材料,6,formal_v5,formal,approved
+application,APP-08-02-01,APP-08-02,3,碳纤维复合材料,空天（低空）、汽车及交通领域材料 > 先进复合材料 > 碳纤维复合材料,1,formal_v5,formal,approved
+application,APP-08-02-02,APP-08-02,3,陶瓷基复合材料,空天（低空）、汽车及交通领域材料 > 先进复合材料 > 陶瓷基复合材料,2,formal_v5,formal,approved
+application,APP-08-02-03,APP-08-02,3,碳/碳复合材料,空天（低空）、汽车及交通领域材料 > 先进复合材料 > 碳/碳复合材料,3,formal_v5,formal,approved
+application,APP-08-02-04,APP-08-02,3,玻璃纤维复合材料,空天（低空）、汽车及交通领域材料 > 先进复合材料 > 玻璃纤维复合材料,4,formal_v5,formal,approved
+application,APP-08-03-01,APP-08-03,3,铝锂合金,空天（低空）、汽车及交通领域材料 > 轻质结构材料 > 铝锂合金,1,formal_v5,formal,approved
+application,APP-08-03-02,APP-08-03,3,镁合金,空天（低空）、汽车及交通领域材料 > 轻质结构材料 > 镁合金,2,formal_v5,formal,approved
+application,APP-08-03-03,APP-08-03,3,钛合金,空天（低空）、汽车及交通领域材料 > 轻质结构材料 > 钛合金,3,formal_v5,formal,approved
+application,APP-08-03-04,APP-08-03,3,泡沫金属,空天（低空）、汽车及交通领域材料 > 轻质结构材料 > 泡沫金属,4,formal_v5,formal,approved
+application,APP-08-03-05,APP-08-03,3,蜂窝夹芯材料,空天（低空）、汽车及交通领域材料 > 轻质结构材料 > 蜂窝夹芯材料,5,formal_v5,formal,approved
+application,APP-08-04-01,APP-08-04,3,PA,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > PA,1,formal_v5,formal,approved
+application,APP-08-04-02,APP-08-04,3,PP,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > PP,2,formal_v5,formal,approved
+application,APP-08-04-03,APP-08-04,3,PBT,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > PBT,3,formal_v5,formal,approved
+application,APP-08-04-04,APP-08-04,3,PPS,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > PPS,4,formal_v5,formal,approved
+application,APP-08-04-05,APP-08-04,3,PEEK,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > PEEK,5,formal_v5,formal,approved
+application,APP-08-04-06,APP-08-04,3,PC/ABS,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > PC/ABS,6,formal_v5,formal,approved
+application,APP-08-04-07,APP-08-04,3,TPU,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > TPU,7,formal_v5,formal,approved
+application,APP-08-04-08,APP-08-04,3,TPE,空天（低空）、汽车及交通领域材料 > 工程塑料与弹性体 > TPE,8,formal_v5,formal,approved
+application,APP-09-01-01,APP-09-01,3,医用钛及钛合金,生物医疗与植入材料 > 金属植入材料 > 医用钛及钛合金,1,formal_v5,formal,approved
+application,APP-09-01-02,APP-09-01,3,钽,生物医疗与植入材料 > 金属植入材料 > 钽,2,formal_v5,formal,approved
+application,APP-09-01-03,APP-09-01,3,钴铬合金,生物医疗与植入材料 > 金属植入材料 > 钴铬合金,3,formal_v5,formal,approved
+application,APP-09-01-04,APP-09-01,3,不锈钢,生物医疗与植入材料 > 金属植入材料 > 不锈钢,4,formal_v5,formal,approved
+application,APP-09-02-01,APP-09-02,3,氧化锆,生物医疗与植入材料 > 生物陶瓷 > 氧化锆,1,formal_v5,formal,approved
+application,APP-09-02-02,APP-09-02,3,羟基磷灰石,生物医疗与植入材料 > 生物陶瓷 > 羟基磷灰石,2,formal_v5,formal,approved
+application,APP-09-02-03,APP-09-02,3,磷酸钙,生物医疗与植入材料 > 生物陶瓷 > 磷酸钙,3,formal_v5,formal,approved
+application,APP-09-02-04,APP-09-02,3,生物活性玻璃,生物医疗与植入材料 > 生物陶瓷 > 生物活性玻璃,4,formal_v5,formal,approved
+application,APP-09-02-05,APP-09-02,3,氧化铝,生物医疗与植入材料 > 生物陶瓷 > 氧化铝,5,formal_v5,formal,approved
+application,APP-09-03-01,APP-09-03,3,PEEK,生物医疗与植入材料 > 医用高分子材料 > PEEK,1,formal_v5,formal,approved
+application,APP-09-03-02,APP-09-03,3,UHMWPE,生物医疗与植入材料 > 医用高分子材料 > UHMWPE,2,formal_v5,formal,approved
+application,APP-09-03-03,APP-09-03,3,医用硅橡胶,生物医疗与植入材料 > 医用高分子材料 > 医用硅橡胶,3,formal_v5,formal,approved
+application,APP-09-03-04,APP-09-03,3,可降解聚乳酸,生物医疗与植入材料 > 医用高分子材料 > 可降解聚乳酸,4,formal_v5,formal,approved
+application,APP-09-03-05,APP-09-03,3,聚己内酯,生物医疗与植入材料 > 医用高分子材料 > 聚己内酯,5,formal_v5,formal,approved
+application,APP-09-04-01,APP-09-04,3,胶原,生物医疗与植入材料 > 组织修复与再生 > 胶原,1,formal_v5,formal,approved
+application,APP-09-04-02,APP-09-04,3,明胶,生物医疗与植入材料 > 组织修复与再生 > 明胶,2,formal_v5,formal,approved
+application,APP-09-04-03,APP-09-04,3,壳聚糖,生物医疗与植入材料 > 组织修复与再生 > 壳聚糖,3,formal_v5,formal,approved
+application,APP-09-04-04,APP-09-04,3,海藻酸盐,生物医疗与植入材料 > 组织修复与再生 > 海藻酸盐,4,formal_v5,formal,approved
+application,APP-09-04-05,APP-09-04,3,水凝胶,生物医疗与植入材料 > 组织修复与再生 > 水凝胶,5,formal_v5,formal,approved
+application,APP-09-04-06,APP-09-04,3,骨修复复合材料,生物医疗与植入材料 > 组织修复与再生 > 骨修复复合材料,6,formal_v5,formal,approved
+application,APP-10-01-01,APP-10-01,3,单晶硅,光伏与新型能源材料 > 光伏电池材料 > 单晶硅,1,formal_v5,formal,approved
+application,APP-10-01-02,APP-10-01,3,多晶硅,光伏与新型能源材料 > 光伏电池材料 > 多晶硅,2,formal_v5,formal,approved
+application,APP-10-01-03,APP-10-01,3,钙钛矿,光伏与新型能源材料 > 光伏电池材料 > 钙钛矿,3,formal_v5,formal,approved
+application,APP-10-01-04,APP-10-01,3,TOPCon/HJT相关材料,光伏与新型能源材料 > 光伏电池材料 > TOPCon/HJT相关材料,4,formal_v5,formal,approved
+application,APP-10-01-05,APP-10-01,3,CIGS材料,光伏与新型能源材料 > 光伏电池材料 > CIGS材料,5,formal_v5,formal,approved
+application,APP-10-02-01,APP-10-02,3,光伏玻璃,光伏与新型能源材料 > 光伏组件材料 > 光伏玻璃,1,formal_v5,formal,approved
+application,APP-10-02-02,APP-10-02,3,封装胶膜,光伏与新型能源材料 > 光伏组件材料 > 封装胶膜,2,formal_v5,formal,approved
+application,APP-10-02-03,APP-10-02,3,背板,光伏与新型能源材料 > 光伏组件材料 > 背板,3,formal_v5,formal,approved
+application,APP-10-02-04,APP-10-02,3,焊带,光伏与新型能源材料 > 光伏组件材料 > 焊带,4,formal_v5,formal,approved
+application,APP-10-02-05,APP-10-02,3,导电浆料,光伏与新型能源材料 > 光伏组件材料 > 导电浆料,5,formal_v5,formal,approved
+application,APP-10-03-01,APP-10-03,3,热电材料,光伏与新型能源材料 > 其他能源转换材料 > 热电材料,1,formal_v5,formal,approved
+application,APP-10-03-02,APP-10-03,3,燃料转化催化材料,光伏与新型能源材料 > 其他能源转换材料 > 燃料转化催化材料,2,formal_v5,formal,approved
+application,APP-10-03-03,APP-10-03,3,核能功能材料,光伏与新型能源材料 > 其他能源转换材料 > 核能功能材料,3,formal_v5,formal,approved
+application,APP-10-05-01,APP-10-05,3,风电叶片复合材料,光伏与新型能源材料 > 风能材料 > 风电叶片复合材料,1,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-11-01-01,APP-11-01,3,金刚石,高端装备与工业功能材料 > 耐磨与超硬材料 > 金刚石,1,formal_v5,formal,approved
+application,APP-11-01-02,APP-11-01,3,立方氮化硼,高端装备与工业功能材料 > 耐磨与超硬材料 > 立方氮化硼,2,formal_v5,formal,approved
+application,APP-11-01-03,APP-11-01,3,碳化硅,高端装备与工业功能材料 > 耐磨与超硬材料 > 碳化硅,3,formal_v5,formal,approved
+application,APP-11-01-04,APP-11-01,3,氧化铝耐磨陶瓷,高端装备与工业功能材料 > 耐磨与超硬材料 > 氧化铝耐磨陶瓷,4,formal_v5,formal,approved
+application,APP-11-01-05,APP-11-01,3,硬质合金,高端装备与工业功能材料 > 耐磨与超硬材料 > 硬质合金,5,formal_v5,formal,approved
+application,APP-11-02-01,APP-11-02,3,氟塑料,高端装备与工业功能材料 > 耐腐蚀与密封材料 > 氟塑料,1,formal_v5,formal,approved
+application,APP-11-02-02,APP-11-02,3,工程陶瓷,高端装备与工业功能材料 > 耐腐蚀与密封材料 > 工程陶瓷,2,formal_v5,formal,approved
+application,APP-11-02-03,APP-11-02,3,密封石墨,高端装备与工业功能材料 > 耐腐蚀与密封材料 > 密封石墨,3,formal_v5,formal,approved
+application,APP-11-02-04,APP-11-02,3,特种橡胶,高端装备与工业功能材料 > 耐腐蚀与密封材料 > 特种橡胶,4,formal_v5,formal,approved
+application,APP-11-02-05,APP-11-02,3,耐蚀合金,高端装备与工业功能材料 > 耐腐蚀与密封材料 > 耐蚀合金,5,formal_v5,formal,approved
+application,APP-11-03-01,APP-11-03,3,不锈钢,高端装备与工业功能材料 > 高性能金属材料 > 不锈钢,1,formal_v5,formal,approved
+application,APP-11-03-02,APP-11-03,3,工具钢,高端装备与工业功能材料 > 高性能金属材料 > 工具钢,2,formal_v5,formal,approved
+application,APP-11-03-03,APP-11-03,3,模具钢,高端装备与工业功能材料 > 高性能金属材料 > 模具钢,3,formal_v5,formal,approved
+application,APP-11-03-04,APP-11-03,3,镍基合金,高端装备与工业功能材料 > 高性能金属材料 > 镍基合金,4,formal_v5,formal,approved
+application,APP-11-03-05,APP-11-03,3,钴基合金,高端装备与工业功能材料 > 高性能金属材料 > 钴基合金,5,formal_v5,formal,approved
+application,APP-11-03-06,APP-11-03,3,难熔金属,高端装备与工业功能材料 > 高性能金属材料 > 难熔金属,6,formal_v5,formal,approved
+application,APP-11-04-01,APP-11-04,3,固体润滑材料,高端装备与工业功能材料 > 润滑与表面工程材料 > 固体润滑材料,1,formal_v5,formal,approved
+application,APP-11-04-02,APP-11-04,3,润滑涂层,高端装备与工业功能材料 > 润滑与表面工程材料 > 润滑涂层,2,formal_v5,formal,approved
+application,APP-11-04-03,APP-11-04,3,耐磨涂层,高端装备与工业功能材料 > 润滑与表面工程材料 > 耐磨涂层,3,formal_v5,formal,approved
+application,APP-11-04-04,APP-11-04,3,防腐涂层,高端装备与工业功能材料 > 润滑与表面工程材料 > 防腐涂层,4,formal_v5,formal,approved
+application,APP-11-04-05,APP-11-04,3,热障涂层,高端装备与工业功能材料 > 润滑与表面工程材料 > 热障涂层,5,formal_v5,formal,approved
+application,APP-12-01-01,APP-12-01,3,PI膜,功能薄膜与表面工程材料 > 高分子功能薄膜 > PI膜,1,formal_v5,formal,approved
+application,APP-12-01-02,APP-12-01,3,PET膜,功能薄膜与表面工程材料 > 高分子功能薄膜 > PET膜,2,formal_v5,formal,approved
+application,APP-12-01-03,APP-12-01,3,PE膜,功能薄膜与表面工程材料 > 高分子功能薄膜 > PE膜,3,formal_v5,formal,approved
+application,APP-12-01-04,APP-12-01,3,PP膜,功能薄膜与表面工程材料 > 高分子功能薄膜 > PP膜,4,formal_v5,formal,approved
+application,APP-12-01-05,APP-12-01,3,PEN膜,功能薄膜与表面工程材料 > 高分子功能薄膜 > PEN膜,5,formal_v5,formal,approved
+application,APP-12-01-06,APP-12-01,3,氟膜,功能薄膜与表面工程材料 > 高分子功能薄膜 > 氟膜,6,formal_v5,formal,approved
+application,APP-12-02-01,APP-12-02,3,偏光片,功能薄膜与表面工程材料 > 光学与显示功能膜 > 偏光片,1,formal_v5,formal,approved
+application,APP-12-02-02,APP-12-02,3,扩散膜,功能薄膜与表面工程材料 > 光学与显示功能膜 > 扩散膜,2,formal_v5,formal,approved
+application,APP-12-02-03,APP-12-02,3,增亮膜,功能薄膜与表面工程材料 > 光学与显示功能膜 > 增亮膜,3,formal_v5,formal,approved
+application,APP-12-02-04,APP-12-02,3,光学硬化膜,功能薄膜与表面工程材料 > 光学与显示功能膜 > 光学硬化膜,4,formal_v5,formal,approved
+application,APP-12-02-05,APP-12-02,3,透明导电膜,功能薄膜与表面工程材料 > 光学与显示功能膜 > 透明导电膜,5,formal_v5,formal,approved
+application,APP-12-03-01,APP-12-03,3,气体分离膜,功能薄膜与表面工程材料 > 阻隔与分离膜 > 气体分离膜,1,formal_v5,formal,approved
+application,APP-12-03-02,APP-12-03,3,反渗透膜,功能薄膜与表面工程材料 > 阻隔与分离膜 > 反渗透膜,2,formal_v5,formal,approved
+application,APP-12-03-03,APP-12-03,3,纳滤膜,功能薄膜与表面工程材料 > 阻隔与分离膜 > 纳滤膜,3,formal_v5,formal,approved
+application,APP-12-03-04,APP-12-03,3,超滤膜,功能薄膜与表面工程材料 > 阻隔与分离膜 > 超滤膜,4,formal_v5,formal,approved
+application,APP-12-03-05,APP-12-03,3,阻隔膜,功能薄膜与表面工程材料 > 阻隔与分离膜 > 阻隔膜,5,formal_v5,formal,approved
+application,APP-12-04-01,APP-12-04,3,PVD/CVD涂层,功能薄膜与表面工程材料 > 表面涂层与镀层 > PVD/CVD涂层,1,formal_v5,formal,approved
+application,APP-12-04-02,APP-12-04,3,陶瓷涂层,功能薄膜与表面工程材料 > 表面涂层与镀层 > 陶瓷涂层,2,formal_v5,formal,approved
+application,APP-12-04-03,APP-12-04,3,金属镀层,功能薄膜与表面工程材料 > 表面涂层与镀层 > 金属镀层,3,formal_v5,formal,approved
+application,APP-12-04-04,APP-12-04,3,导电涂层,功能薄膜与表面工程材料 > 表面涂层与镀层 > 导电涂层,4,formal_v5,formal,approved
+application,APP-12-04-05,APP-12-04,3,防污涂层,功能薄膜与表面工程材料 > 表面涂层与镀层 > 防污涂层,5,formal_v5,formal,approved
+application,APP-12-04-06,APP-12-04,3,辐射制冷涂层,功能薄膜与表面工程材料 > 表面涂层与镀层 > 辐射制冷涂层,6,task_06a_patch,website_candidate_node,pending_human_approval
+application,APP-13-01-01,APP-13-01,3,活性炭,环保与资源循环材料 > 吸附与分离材料 > 活性炭,1,formal_v5,formal,approved
+application,APP-13-01-02,APP-13-01,3,分子筛,环保与资源循环材料 > 吸附与分离材料 > 分子筛,2,formal_v5,formal,approved
+application,APP-13-01-03,APP-13-01,3,多孔材料,环保与资源循环材料 > 吸附与分离材料 > 多孔材料,3,formal_v5,formal,approved
+application,APP-13-01-04,APP-13-01,3,离子交换树脂,环保与资源循环材料 > 吸附与分离材料 > 离子交换树脂,4,formal_v5,formal,approved
+application,APP-13-01-05,APP-13-01,3,吸附树脂,环保与资源循环材料 > 吸附与分离材料 > 吸附树脂,5,formal_v5,formal,approved
+application,APP-13-02-01,APP-13-02,3,脱硝催化剂,环保与资源循环材料 > 催化与环境治理材料 > 脱硝催化剂,1,formal_v5,formal,approved
+application,APP-13-02-02,APP-13-02,3,VOCs催化剂,环保与资源循环材料 > 催化与环境治理材料 > VOCs催化剂,2,formal_v5,formal,approved
+application,APP-13-02-03,APP-13-02,3,光催化材料,环保与资源循环材料 > 催化与环境治理材料 > 光催化材料,3,formal_v5,formal,approved
+application,APP-13-02-04,APP-13-02,3,电催化材料,环保与资源循环材料 > 催化与环境治理材料 > 电催化材料,4,formal_v5,formal,approved
+application,APP-13-03-01,APP-13-03,3,过滤膜,环保与资源循环材料 > 过滤与水处理材料 > 过滤膜,1,formal_v5,formal,approved
+application,APP-13-03-02,APP-13-03,3,滤料,环保与资源循环材料 > 过滤与水处理材料 > 滤料,2,formal_v5,formal,approved
+application,APP-13-03-03,APP-13-03,3,陶瓷膜,环保与资源循环材料 > 过滤与水处理材料 > 陶瓷膜,3,formal_v5,formal,approved
+application,APP-13-03-04,APP-13-03,3,吸附纤维,环保与资源循环材料 > 过滤与水处理材料 > 吸附纤维,4,formal_v5,formal,approved
+application,APP-13-03-05,APP-13-03,3,污水处理填料,环保与资源循环材料 > 过滤与水处理材料 > 污水处理填料,5,formal_v5,formal,approved
+application,APP-13-04-01,APP-13-04,3,再生塑料,环保与资源循环材料 > 循环再生材料 > 再生塑料,1,formal_v5,formal,approved
+application,APP-13-04-02,APP-13-04,3,再生碳纤维,环保与资源循环材料 > 循环再生材料 > 再生碳纤维,2,formal_v5,formal,approved
+application,APP-13-04-03,APP-13-04,3,再生金属,环保与资源循环材料 > 循环再生材料 > 再生金属,3,formal_v5,formal,approved
+application,APP-13-04-04,APP-13-04,3,电池回收再生材料,环保与资源循环材料 > 循环再生材料 > 电池回收再生材料,4,formal_v5,formal,approved
+application,APP-15,,1,跨领域材料研发与产业技术服务,跨领域材料研发与产业技术服务,15,task15_v4,formal,approved
+application,APP-15-01,APP-15,2,通用材料研发平台,跨领域材料研发与产业技术服务 > 通用材料研发平台,1,task15_v4,formal,approved
+application,APP-15-02,APP-15,2,材料中试与产业化服务,跨领域材料研发与产业技术服务 > 材料中试与产业化服务,2,task15_v4,formal,approved
+application,APP-15-03,APP-15,2,材料检测与表征,跨领域材料研发与产业技术服务 > 材料检测与表征,3,task15_v4,formal,approved
+application,APP-15-04,APP-15,2,材料技术开发与解决方案,跨领域材料研发与产业技术服务 > 材料技术开发与解决方案,4,task15_v4,formal,approved
+application,APP-12-05,APP-12,2,涂料、油墨与颜料应用材料,功能薄膜与表面工程材料 > 涂料、油墨与颜料应用材料,5,task15_v4,formal,approved
+application,APP-16,,1,跨行业材料产品功能与制造技术,跨行业材料产品功能与制造技术,16,task16_v5,formal,approved
+application,APP-16-01,APP-16,2,跨行业高性能工程材料,跨行业材料产品功能与制造技术 > 跨行业高性能工程材料,1,task16_v5,formal,approved
+application,APP-16-02,APP-16,2,通用工程塑料及改性材料,跨行业材料产品功能与制造技术 > 通用工程塑料及改性材料,2,task16_v5,formal,approved
+application,APP-16-03,APP-16,2,碳素及功能碳材料,跨行业材料产品功能与制造技术 > 碳素及功能碳材料,3,task16_v5,formal,approved
+application,APP-16-04,APP-16,2,工业纤维及复合增强材料,跨行业材料产品功能与制造技术 > 工业纤维及复合增强材料,4,task16_v5,formal,approved
+application,APP-16-05,APP-16,2,工业催化与化工功能材料,跨行业材料产品功能与制造技术 > 工业催化与化工功能材料,5,task16_v5,formal,approved
+application,APP-16-06,APP-16,2,纳米及微球功能材料,跨行业材料产品功能与制造技术 > 纳米及微球功能材料,6,task16_v5,formal,approved
+application,APP-16-07,APP-16,2,材料加工设备与制造工艺,跨行业材料产品功能与制造技术 > 材料加工设备与制造工艺,7,task16_v5,formal,approved
+application,APP-16-08,APP-16,2,前沿材料制造技术研发,跨行业材料产品功能与制造技术 > 前沿材料制造技术研发,8,task16_v5,formal,approved
+application,APP-16-09,APP-16,2,通用金属及电子功能件研发与制造技术,跨行业材料产品功能与制造技术 > 通用金属及电子功能件研发与制造技术,9,task16_v6,formal,approved
