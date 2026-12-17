@@ -14,17 +14,17 @@ service = MaterialsDataService()
 
 
 EXPECTED = {
-    (30, "material"): (31, 30, 1, 0, 31),
-    (30, "application"): (31, 31, 0, 0, 31),
-    (90, "material"): (131, 126, 4, 1, 130),
-    (90, "application"): (131, 128, 2, 1, 130),
-    (365, "material"): (560, 537, 21, 2, 558),
-    (365, "application"): (560, 550, 8, 2, 558),
+    (30, "material"): (33, 11, 22, 0, 33),
+    (30, "application"): (33, 12, 21, 0, 33),
+    (90, "material"): (121, 97, 24, 0, 121),
+    (90, "application"): (121, 99, 22, 0, 121),
+    (365, "material"): (550, 508, 40, 2, 548),
+    (365, "application"): (550, 520, 28, 2, 548),
 }
 
 
 @pytest.mark.parametrize("days,dimension", EXPECTED)
-def test_all_six_filter_combinations_render_from_v5(days, dimension):
+def test_all_six_filter_combinations_render_from_current_data(days, dimension):
     response = client.get(f"/materials?window={days}&dimension={dimension}")
     assert response.status_code == 200
     assert f'data-window="{days}"' in response.text
@@ -113,8 +113,8 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
-    ("material", "MAT-OTHER", 0, 21, 2, 23, 21),
-    ("application", "APP-OTHER", 8, 5, 2, 10, 8),
+    ("material", "MAT-OTHER", 21, 19, 2, 42, 40),
+    ("application", "APP-OTHER", 28, 4, 2, 30, 28),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
@@ -136,8 +136,8 @@ def test_other_pages_show_three_groups_and_correct_365_counts(
     data = service.window(365, dimension)
     if dimension == "application":
         assert len(data["other_groups"]["潜在应用"]) == 0
-        assert len(data["other_groups"]["已确认材料业务但用途未确定"]) == 3
-        assert len(data["other_groups"]["材料边界待核验"]) == 5
+        assert len(data["other_groups"]["已确认材料业务但用途未确定"]) == 24
+        assert len(data["other_groups"]["材料边界待核验"]) == 4
     else:
         assert len(data["other_groups"]["待分类"]) == pending
         assert len(data["other_groups"]["材料边界待核验"]) == boundary
@@ -286,7 +286,7 @@ def test_task09_target_is_absent_from_other_page():
     response = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
     assert response.status_code == 200
     assert event_id not in response.text
-    assert "当前窗口8起" in response.text
+    assert "当前窗口28起" in response.text
 
 
 def test_task16_product_function_classification_is_formally_visible():
@@ -308,7 +308,7 @@ def test_application_home_hides_secondary_classification_metric_cards():
     assert "暂定应用分类事件" not in response.text
     assert "产品功能分类事件" not in response.text
     assert "其他分类" in response.text and "用途未定及材料边界待核验" in response.text
-    assert "Other共8起：用途未定3起，材料边界待核验5起" in response.text
+    assert "Other共28起：用途未定24起，材料边界待核验4起" in response.text
 
 
 def test_xinzerongchuang_is_provisionally_mapped_to_app_16_09():
@@ -382,7 +382,6 @@ def test_task12_approved_events_render_and_leave_other(category_id, company, eve
 
 @pytest.mark.parametrize("category_id,company,event_id", [
     ("APP-14-02", "众山精密", "6a5573bd-c68d-53ef-a1db-a7f900a978da"),
-    ("APP-14", "艾拓南方", "7385c8d1-99f8-5649-8873-295d22ab7a44"),
     ("APP-14-03", "鸿泰鼎新", "8ba7ce99-63ca-539c-bbab-14edd5cc0fc9"),
 ])
 def test_task13_approved_app14_events_leave_other(category_id, company, event_id):

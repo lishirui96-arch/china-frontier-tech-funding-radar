@@ -20,14 +20,14 @@ class MaterialsDataError(RuntimeError):
 class MaterialsDataService:
     WINDOWS = {30, 90, 365}
     DIMENSIONS = {"material", "application"}
-    EVENTS_FILE = "MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V5.csv"
-    MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V5.csv"
+    EVENTS_FILE = "MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V6.csv"
+    MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V6.csv"
     TAXONOMY_FILE = "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     MATERIAL_TREE_FILE = "MATERIALS_TAXONOMY_1207_V2_MATERIAL.json"
     APPLICATION_WEB_TAXONOMY_FILE = APPLICATION_DATA_DIR / "APPLICATION_TAXONOMY_V6.csv"
-    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V9.csv"
-    APPLICATION_WEB_POTENTIAL_FILE = APPLICATION_DATA_DIR / "APPLICATION_POTENTIAL_MAPPINGS_V9.csv"
-    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V9.csv"
+    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V10.csv"
+    APPLICATION_WEB_POTENTIAL_FILE = APPLICATION_DATA_DIR / "APPLICATION_POTENTIAL_MAPPINGS_V10.csv"
+    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V10.csv"
     VALID_CLASSIFIED_STATUSES = {
         "classified_l1", "classified_l2", "classified_l3",
         "classified_direct", "classified_related", "classified_inferred",
@@ -302,7 +302,7 @@ class MaterialsDataService:
             "application_category_path", "application_confidence", "application_evidence",
             "application_classification_status", "business_role", "classification_basis_type", "material_provisional",
         })
-        event_by_id = self._unique(rows, "stable_event_id", "V5 classified events")
+        event_by_id = self._unique(rows, "stable_event_id", "classified events")
         data_as_of = max(date.fromisoformat(row["date"]) for row in rows)
         start = data_as_of - timedelta(days=days - 1)
         visible = [row for row in rows if start <= date.fromisoformat(row["date"]) <= data_as_of]
@@ -535,7 +535,7 @@ class MaterialsDataService:
             f"{dimension}_confidence", f"{dimension}_evidence", f"{dimension}_classification_status",
             "business_role", "classification_basis_type", "material_provisional",
         })
-        event_by_id = self._unique(rows, "stable_event_id", "V5 classified events")
+        event_by_id = self._unique(rows, "stable_event_id", "classified events")
         try:
             data_as_of = max(date.fromisoformat(row["date"]) for row in event_by_id.values())
         except (KeyError, ValueError) as exc:

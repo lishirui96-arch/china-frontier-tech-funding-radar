@@ -1,0 +1,5 @@
+﻿test_scope,result,details
+materials_specialized,passed,140 passed
+full_pytest,passed,245 passed; 1 third-party deprecation warning
+website_http,passed,30/90/365 material/application and Other routes returned HTTP 200
+manual_visual_review,pending_user_confirmation,Programmatic acceptance completed; user may confirm the LAN page visually.
