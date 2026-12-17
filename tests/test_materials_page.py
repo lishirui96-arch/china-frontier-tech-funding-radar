@@ -14,12 +14,12 @@ service = MaterialsDataService()
 
 
 EXPECTED = {
-    (30, "material"): (33, 11, 22, 0, 33),
-    (30, "application"): (33, 12, 21, 0, 33),
-    (90, "material"): (121, 97, 24, 0, 121),
-    (90, "application"): (121, 99, 22, 0, 121),
-    (365, "material"): (550, 508, 40, 2, 548),
-    (365, "application"): (550, 520, 28, 2, 548),
+    (30, "material"): (33, 29, 4, 0, 33),
+    (30, "application"): (33, 33, 0, 0, 33),
+    (90, "material"): (121, 115, 6, 0, 121),
+    (90, "application"): (121, 120, 1, 0, 121),
+    (365, "material"): (550, 526, 22, 2, 548),
+    (365, "application"): (550, 541, 7, 2, 548),
 }
 
 
@@ -113,8 +113,8 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
-    ("material", "MAT-OTHER", 21, 19, 2, 42, 40),
-    ("application", "APP-OTHER", 28, 4, 2, 30, 28),
+    ("material", "MAT-OTHER", 3, 19, 2, 24, 22),
+    ("application", "APP-OTHER", 7, 4, 2, 9, 7),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
@@ -136,7 +136,7 @@ def test_other_pages_show_three_groups_and_correct_365_counts(
     data = service.window(365, dimension)
     if dimension == "application":
         assert len(data["other_groups"]["潜在应用"]) == 0
-        assert len(data["other_groups"]["已确认材料业务但用途未确定"]) == 24
+        assert len(data["other_groups"]["已确认材料业务但用途未确定"]) == 3
         assert len(data["other_groups"]["材料边界待核验"]) == 4
     else:
         assert len(data["other_groups"]["待分类"]) == pending
@@ -286,7 +286,7 @@ def test_task09_target_is_absent_from_other_page():
     response = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
     assert response.status_code == 200
     assert event_id not in response.text
-    assert "当前窗口28起" in response.text
+    assert "当前窗口7起" in response.text
 
 
 def test_task16_product_function_classification_is_formally_visible():
@@ -308,7 +308,7 @@ def test_application_home_hides_secondary_classification_metric_cards():
     assert "暂定应用分类事件" not in response.text
     assert "产品功能分类事件" not in response.text
     assert "其他分类" in response.text and "用途未定及材料边界待核验" in response.text
-    assert "Other共28起：用途未定24起，材料边界待核验4起" in response.text
+    assert "Other共7起：用途未定3起，材料边界待核验4起" in response.text
 
 
 def test_xinzerongchuang_is_provisionally_mapped_to_app_16_09():

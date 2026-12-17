@@ -1,0 +1,31 @@
+{
+  "version": "materials-daily-20261217-v11",
+  "published_date": "2026-12-17",
+  "coverage_start": "2025-12-18",
+  "coverage_end": "2026-12-17",
+  "source_events": 550,
+  "effective_events": 548,
+  "confirmed_classified_events": 511,
+  "provisional_classified_events": 30,
+  "product_function_classified_events": 13,
+  "other_events": 7,
+  "active_mappings": 608,
+  "confirmed_material_application_unknown_events": 3,
+  "pending_material_boundary_events": 4,
+  "product_function_mappings": 13,
+  "potential_mappings": 0,
+  "multi_application_events": 58,
+  "taxonomy_nodes": 326,
+  "approved_taxonomy_nodes": 314,
+  "taxonomy_levels": {
+    "level_1": 16,
+    "level_2": 73,
+    "level_3": 237
+  },
+  "newly_discovered_events": 21,
+  "newly_classified_events": 21,
+  "new_active_mappings": 23,
+  "source_task": "daily_increment_classification_20261217",
+  "classification_policy": "The 21-event daily increment was reviewed under the existing material and application classification standards; only approved application nodes were used.",
+  "reconciliation": "511 confirmed + 30 provisional + 7 Other = 548 effective events."
+}
