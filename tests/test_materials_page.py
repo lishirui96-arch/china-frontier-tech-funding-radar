@@ -15,11 +15,11 @@ service = MaterialsDataService()
 
 EXPECTED = {
     (30, "material"): (29, 24, 5, 0, 29),
-    (30, "application"): (29, 27, 2, 0, 29),
+    (30, "application"): (29, 29, 0, 0, 29),
     (90, "material"): (115, 107, 8, 0, 115),
-    (90, "application"): (115, 112, 3, 0, 115),
+    (90, "application"): (115, 114, 1, 0, 115),
     (365, "material"): (541, 515, 24, 2, 539),
-    (365, "application"): (541, 530, 9, 2, 539),
+    (365, "application"): (541, 532, 7, 2, 539),
 }
 
 
@@ -114,7 +114,7 @@ def test_category_detail_preserves_filters_and_distinguishes_secondary_events():
 
 @pytest.mark.parametrize("dimension,category_id,pending,boundary,excluded,total,chart_other", [
     ("material", "MAT-OTHER", 5, 19, 2, 26, 24),
-    ("application", "APP-OTHER", 9, 4, 2, 11, 9),
+    ("application", "APP-OTHER", 7, 4, 2, 9, 7),
 ])
 def test_other_pages_show_three_groups_and_correct_365_counts(
     dimension, category_id, pending, boundary, excluded, total, chart_other
@@ -136,7 +136,7 @@ def test_other_pages_show_three_groups_and_correct_365_counts(
     data = service.window(365, dimension)
     if dimension == "application":
         assert len(data["other_groups"]["潜在应用"]) == 0
-        assert len(data["other_groups"]["已确认材料业务但用途未确定"]) == 5
+        assert len(data["other_groups"]["已确认材料业务但用途未确定"]) == 3
         assert len(data["other_groups"]["材料边界待核验"]) == 4
     else:
         assert len(data["other_groups"]["待分类"]) == pending
@@ -286,7 +286,7 @@ def test_task09_target_is_absent_from_other_page():
     response = client.get("/materials/categories/APP-OTHER?window=365&dimension=application")
     assert response.status_code == 200
     assert event_id not in response.text
-    assert "当前窗口9起" in response.text
+    assert "当前窗口7起" in response.text
 
 
 def test_task16_product_function_classification_is_formally_visible():
@@ -308,7 +308,7 @@ def test_application_home_hides_secondary_classification_metric_cards():
     assert "暂定应用分类事件" not in response.text
     assert "产品功能分类事件" not in response.text
     assert "其他分类" in response.text and "用途未定及材料边界待核验" in response.text
-    assert "Other共9起：用途未定5起，材料边界待核验4起" in response.text
+    assert "Other共7起：用途未定3起，材料边界待核验4起" in response.text
 
 
 def test_xinzerongchuang_is_provisionally_mapped_to_app_16_09():

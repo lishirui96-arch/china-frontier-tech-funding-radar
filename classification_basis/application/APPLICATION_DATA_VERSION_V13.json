@@ -1,0 +1,31 @@
+{
+  "version": "materials-daily-20261221-v13",
+  "published_date": "2026-12-21",
+  "coverage_start": "2025-12-22",
+  "coverage_end": "2026-12-21",
+  "source_events": 541,
+  "effective_events": 539,
+  "confirmed_classified_events": 502,
+  "provisional_classified_events": 30,
+  "product_function_classified_events": 13,
+  "other_events": 7,
+  "active_mappings": 593,
+  "confirmed_material_application_unknown_events": 3,
+  "pending_material_boundary_events": 4,
+  "product_function_mappings": 13,
+  "potential_mappings": 0,
+  "multi_application_events": 54,
+  "taxonomy_nodes": 327,
+  "approved_taxonomy_nodes": 315,
+  "taxonomy_levels": {
+    "level_1": 16,
+    "level_2": 74,
+    "level_3": 237
+  },
+  "newly_discovered_events": 2,
+  "newly_classified_events": 2,
+  "new_active_mappings": 2,
+  "source_task": "daily_increment_classification_20261221",
+  "classification_policy": "The two 2026-12-18 to 2026-12-21 increment events were classified after evidence review; APP-14-04 was approved as a reusable consumer functional-ingredient node.",
+  "reconciliation": "502 confirmed + 30 provisional + 7 Other = 539 effective events."
+}

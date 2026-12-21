@@ -1,0 +1,7 @@
+﻿test_scope,result,details
+classification_generation,passed,"2 events formally classified; 2 active mappings added; APP-14-04 approved"
+materials_specialized,passed,"143 passed; 1 existing third-party deprecation warning"
+full_pytest,passed,"248 passed; 1 existing third-party deprecation warning"
+data_reconciliation,passed,"502 confirmed + 30 provisional + 7 Other = 539 effective events"
+website_http,passed,"30/90/365 material/application routes, APP-14-04, APP-01 and APP-OTHER returned HTTP 200 with V13 content"
+manual_visual_review,pending_user_confirmation,"Programmatic HTTP and HTML acceptance passed; manual visual confirmation remains optional"

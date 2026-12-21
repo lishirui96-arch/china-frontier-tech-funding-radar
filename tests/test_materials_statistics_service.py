@@ -25,8 +25,8 @@ def service() -> MaterialsDataService:
 
 
 @pytest.mark.parametrize("runtime,canonical", [
-    ("MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V8.csv", "datasets/MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V8.csv"),
-    ("MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V8.csv", "mappings/MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V8.csv"),
+    ("MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V9.csv", "datasets/MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V9.csv"),
+    ("MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V9.csv", "mappings/MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V9.csv"),
     ("MATERIALS_V5_MULTILABEL_CLASSIFICATION_AUDIT.csv", "evidence/MATERIALS_V5_MULTILABEL_CLASSIFICATION_AUDIT.csv"),
     ("MATERIALS_V5_REMAINING_UNCLASSIFIED.csv", "reviews/MATERIALS_V5_REMAINING_UNCLASSIFIED.csv"),
     ("build_materials_v5_multilabel.py", "scripts/build_materials_v5_multilabel.py"),
@@ -76,7 +76,7 @@ def test_other_groups_are_mutually_exclusive(service):
     groups = [potential, unknown, boundary, excluded]
     assert all(not (left & right) for index, left in enumerate(groups) for right in groups[index + 1:])
     assert len(potential | unknown | boundary) == result["other_event_count"]
-    assert (len(potential), len(unknown), len(boundary)) == (0, 5, 4)
+    assert (len(potential), len(unknown), len(boundary)) == (0, 3, 4)
     assert len(excluded) == result["out_of_scope_event_count"]
 
 
@@ -88,7 +88,7 @@ def test_taxonomy_tree_retains_all_formal_nodes(service):
 
     material = list(flatten(service.window(365, "material")["taxonomy_tree"]))
     application = list(flatten(service.window(365, "application")["taxonomy_tree"]))
-    assert len(material) + len(application) == 480
+    assert len(material) + len(application) == 481
     assert len([node for node in material if node["category_level"] == 1]) == 6
     assert len([node for node in application if node["category_level"] == 1]) == 16
 
@@ -101,9 +101,9 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 
     nodes = list(flatten(service.window(365, "application")["taxonomy_tree"]))
     by_id = {node["category_id"]: node for node in nodes}
-    assert len(by_id) == 326
+    assert len(by_id) == 327
     assert {level: sum(node["category_level"] == level for node in nodes) for level in (1, 2, 3)} == {
-        1: 16, 2: 73, 3: 237,
+        1: 16, 2: 74, 3: 237,
     }
     for node in nodes:
         if node["category_level"] == 1:
@@ -114,16 +114,16 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 
 def test_application_web_reconciles_current_365_day_event_states(service):
     result = service.window(365, "application")
-    assert result["confirmed_classified_event_count"] == 500
+    assert result["confirmed_classified_event_count"] == 502
     assert result["provisional_classified_event_count"] == 30
-    assert result["classified_event_count"] == 530
+    assert result["classified_event_count"] == 532
     assert result["product_function_classified_event_count"] == 13
     assert result["candidate_classified_event_count"] == 30
-    assert result["other_event_count"] == 9
-    assert result["application_mapping_count"] == 591
+    assert result["other_event_count"] == 7
+    assert result["application_mapping_count"] == 593
     assert result["potential_application_event_count"] == 0
     assert result["potential_application_mapping_count"] == 0
-    assert result["confirmed_material_application_unknown_count"] == 5
+    assert result["confirmed_material_application_unknown_count"] == 3
     assert result["application_pending_boundary_count"] == 4
     assert result["multi_application_event_count"] == 54
     assert result["classified_event_count"] + result["other_event_count"] == 539
@@ -132,9 +132,9 @@ def test_application_web_reconciles_current_365_day_event_states(service):
     provisional = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "provisional_classification"}
     other = application_other_ids(result)
     assert not (confirmed & provisional or confirmed & other or provisional & other)
-    assert len(confirmed) == 500
+    assert len(confirmed) == 502
     assert len(provisional) == 30
-    assert len(other) == 9
+    assert len(other) == 7
 
     other_ids = application_other_ids(result)
     assert "13699212-dee4-5163-a376-9baad86a069d" not in other_ids
@@ -146,10 +146,25 @@ def test_application_web_reconciles_current_365_day_event_states(service):
 
 def test_current_canonical_application_sources_and_review_outcomes(service):
     application_dir = CLASSIFICATION_BASIS_DIR / "application"
-    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V6.csv"
-    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V12.csv"
-    assert service.APPLICATION_WEB_POTENTIAL_FILE == application_dir / "APPLICATION_POTENTIAL_MAPPINGS_V12.csv"
-    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V12.csv"
+    assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V7.csv"
+    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V13.csv"
+    assert service.APPLICATION_WEB_POTENTIAL_FILE == application_dir / "APPLICATION_POTENTIAL_MAPPINGS_V13.csv"
+    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V13.csv"
+
+
+@pytest.mark.parametrize("event_id,category_id,basis,confidence", [
+    ("06cb0c36-1ea2-53bd-9296-af0f2c40602e", "APP-01", "industry_chain_application", "B"),
+    ("480ab72d-6f84-553c-b07d-28610b1576f0", "APP-14-04", "direct_application", "A"),
+])
+def test_dec21_increment_events_are_formally_classified(service, event_id, category_id, basis, confidence):
+    detail = service.application_event_detail(event_id)
+    assert detail is not None
+    assert len(detail["mappings"]) == 1
+    assert detail["mappings"][0]["category_id"] == category_id
+    assert detail["mappings"][0]["classification_basis_type"] == basis
+    assert detail["mappings"][0]["classification_confidence"] == confidence
+    assert detail["mappings"][0]["verification_status"] == "confirmed_classification"
+    assert event_id not in application_other_ids(service.window(365, "application"))
 
 
 def test_xinzerongchuang_provisional_product_function_mapping(service):
@@ -339,8 +354,8 @@ def test_task10_zhongnai_multilabel_mappings_are_pending_primary(service, event_
 
 
 def test_v6_sources_and_statuses_are_active(service):
-    assert service.EVENTS_FILE.endswith("_V8.csv")
-    assert service.MAPPING_FILE.endswith("_V8.csv")
+    assert service.EVENTS_FILE.endswith("_V9.csv")
+    assert service.MAPPING_FILE.endswith("_V9.csv")
     assert service.TAXONOMY_FILE == "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     result = service.window(365, "material")
     formal_ids = {
@@ -377,14 +392,15 @@ def test_december_increment_is_present_once_and_fully_classified(service):
     assert by_company["灵动佳芯"]["application_mapping_count"] == 3
 
 
-def test_december_21_news_increment_is_present_once_and_pending_classification(service):
+def test_december_21_news_increment_is_present_once_and_formally_classified(service):
     result = service.window(365, "application")
     increment = [row for row in result["financing_events"] if row["date"] >= "2026-12-18"]
     assert len(increment) == 2
     assert len({row["stable_event_id"] for row in increment}) == 2
     assert {row["company"] for row in increment} == {"唯铂莱", "克洛诺斯"}
-    assert all(row["final_application_state"] == "confirmed_material_application_unknown" for row in increment)
-    assert all(row["application_mapping_count"] == 0 for row in increment)
+    assert all(row["verification_status"] == "confirmed_classification" for row in increment)
+    assert all(row["application_mapping_count"] == 1 for row in increment)
+    assert {row["category_id"] for row in increment} == {"APP-01", "APP-14-04"}
 
 
 def test_material_multilabel_events_count_in_each_confirmed_category(service):
