@@ -101,7 +101,13 @@ def event_row(event: dict, compact: bool = False) -> str:
     path = event.get("category_path") or ("其他 > " + event_status(event))
     source = event.get("source_url") or "#"
     summary = event.get("summary") or "融资摘要待补充"
-    material = event.get("main_material") or event.get("core_product") or event.get("intro") or "主营材料待补充"
+    main_material = event.get("main_material") or ""
+    material = (
+        main_material
+        if main_material and main_material not in {"待分类", "待审核", "待核验"}
+        else event.get("core_product") or event.get("intro") or "主营材料待补充"
+    )
+    business = event.get("intro") or "主营业务待补充"
     reason = event.get("review_reason") or "—"
     role = event.get("business_role_label") or ""
     basis = event.get("classification_basis_label") or ""
@@ -118,12 +124,14 @@ def event_row(event: dict, compact: bool = False) -> str:
         return f'''<li class="material-detail-event" data-event-id="{esc(event['stable_event_id'])}">
           <div><b>{esc(event['company'])}</b><span class="material-status-tag">{esc(event_status(event))}</span>{role_tag}{multi_tag}</div>
           <p>{esc(event.get('date'))} · {esc(event.get('round') or '未披露')} · {esc(material)}</p>
+          <small>主营业务：{esc(business)}</small>
           <small>{esc(path)}</small><small>{esc(reason)}</small>{f'<small>分类依据：{esc(basis)}；置信度：{esc(confidence)}</small>' if basis else ''}{f'<small>推断说明：{esc(inference)}</small>' if inference else ''}
           <a href="/events/{esc(event['stable_event_id'])}">事件详情<i data-lucide="arrow-up-right"></i></a>
           <a href="{esc(source)}" target="_blank" rel="noopener noreferrer">原始来源<i data-lucide="external-link"></i></a>{evidence_link}
         </li>'''
     return f'''<article class="material-news-card" data-event-id="{esc(event['stable_event_id'])}">
       <div class="material-news-heading"><div><h3>{esc(event['company'])}</h3><span class="material-status-tag">{esc(event_status(event))}</span>{role_tag}{multi_tag}</div><time>{esc(event.get('date'))}</time></div>
+      <p class="material-news-product"><b>主营业务：</b>{esc(business)}</p>
       <p class="material-news-product"><b>主营材料/核心产品：</b>{esc(material)}</p>
       {f'<p class="material-news-product"><b>业务类型：</b>{esc(role)}；分类依据：{esc(basis)}；置信度：{esc(confidence)}</p>' if role else ''}
       {f'<p class="material-news-product"><b>推断说明：</b>{esc(inference)}</p>' if inference else ''}

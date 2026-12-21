@@ -217,6 +217,7 @@ def application_event_mapping_panel(detail: dict) -> str:
     return f'''<section class="panel event-detail application-event-detail" data-event-id="{esc(event['stable_event_id'])}">
       <h2>材料应用分类</h2>
       <p>{esc(event.get('date'))} · {esc(event.get('round') or '未披露')} · stable_event_id：{esc(event['stable_event_id'])}</p>
+      <p><b>主营业务：</b>{esc(event.get('intro') or '待补充')}</p>
       <p><b>核心产品：</b>{esc(event.get('core_product') or event.get('main_material') or event.get('intro') or '待补充')}</p>
       <p><b>融资金额：</b>{esc(event.get('amount_original') or '未披露')}；<b>投资方：</b>{esc(event.get('investors') or '未披露')}</p>
       {formal_section}{potential_section}{source_link} {evidence_link}

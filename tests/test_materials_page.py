@@ -311,6 +311,20 @@ def test_application_home_hides_secondary_classification_metric_cards():
     assert "Other共7起：用途未定3起，材料边界待核验4起" in response.text
 
 
+@pytest.mark.parametrize("event_id,company,business", [
+    ("06cb0c36-1ea2-53bd-9296-af0f2c40602e", "克洛诺斯", "半导体装备超精密运动平台及核心部件供应商"),
+    ("480ab72d-6f84-553c-b07d-28610b1576f0", "唯铂莱", "AI合成生物制造与生物基功能原料生产商"),
+])
+def test_dec21_events_show_main_business_on_list_and_detail(event_id, company, business):
+    listing = client.get("/materials?window=30&dimension=application")
+    assert listing.status_code == 200
+    assert company in listing.text
+    assert f"<b>主营业务：</b>{business}" in listing.text
+    detail = client.get(f"/events/{event_id}")
+    assert detail.status_code == 200
+    assert f"<b>主营业务：</b>{business}" in detail.text
+
+
 def test_xinzerongchuang_is_provisionally_mapped_to_app_16_09():
     event_id = "29578589-bba2-5595-b81e-bf2123f5a9ea"
     category = client.get("/materials/categories/APP-16-09?window=365&dimension=application")
