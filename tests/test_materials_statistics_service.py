@@ -25,8 +25,8 @@ def service() -> MaterialsDataService:
 
 
 @pytest.mark.parametrize("runtime,canonical", [
-    ("MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V7.csv", "datasets/MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V7.csv"),
-    ("MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V7.csv", "mappings/MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V7.csv"),
+    ("MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V8.csv", "datasets/MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V8.csv"),
+    ("MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V8.csv", "mappings/MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V8.csv"),
     ("MATERIALS_V5_MULTILABEL_CLASSIFICATION_AUDIT.csv", "evidence/MATERIALS_V5_MULTILABEL_CLASSIFICATION_AUDIT.csv"),
     ("MATERIALS_V5_REMAINING_UNCLASSIFIED.csv", "reviews/MATERIALS_V5_REMAINING_UNCLASSIFIED.csv"),
     ("build_materials_v5_multilabel.py", "scripts/build_materials_v5_multilabel.py"),
@@ -62,9 +62,9 @@ def test_windows_are_nested_and_dimension_does_not_change_source_set(service):
 
 def test_dynamic_data_as_of_and_inclusive_windows(service):
     result = service.window(30, "material")
-    assert result["data_as_of"] == "2026-12-17"
-    assert result["coverage_start"] == "2026-11-18"
-    assert result["coverage_end"] == "2026-12-17"
+    assert result["data_as_of"] == "2026-12-21"
+    assert result["coverage_start"] == "2026-11-22"
+    assert result["coverage_end"] == "2026-12-21"
 
 
 def test_other_groups_are_mutually_exclusive(service):
@@ -76,7 +76,7 @@ def test_other_groups_are_mutually_exclusive(service):
     groups = [potential, unknown, boundary, excluded]
     assert all(not (left & right) for index, left in enumerate(groups) for right in groups[index + 1:])
     assert len(potential | unknown | boundary) == result["other_event_count"]
-    assert (len(potential), len(unknown), len(boundary)) == (0, 3, 4)
+    assert (len(potential), len(unknown), len(boundary)) == (0, 5, 4)
     assert len(excluded) == result["out_of_scope_event_count"]
 
 
@@ -114,27 +114,27 @@ def test_application_web_taxonomy_has_expected_levels_and_valid_parents(service)
 
 def test_application_web_reconciles_current_365_day_event_states(service):
     result = service.window(365, "application")
-    assert result["confirmed_classified_event_count"] == 511
+    assert result["confirmed_classified_event_count"] == 500
     assert result["provisional_classified_event_count"] == 30
-    assert result["classified_event_count"] == 541
+    assert result["classified_event_count"] == 530
     assert result["product_function_classified_event_count"] == 13
     assert result["candidate_classified_event_count"] == 30
-    assert result["other_event_count"] == 7
-    assert result["application_mapping_count"] == 608
+    assert result["other_event_count"] == 9
+    assert result["application_mapping_count"] == 591
     assert result["potential_application_event_count"] == 0
     assert result["potential_application_mapping_count"] == 0
-    assert result["confirmed_material_application_unknown_count"] == 3
+    assert result["confirmed_material_application_unknown_count"] == 5
     assert result["application_pending_boundary_count"] == 4
-    assert result["multi_application_event_count"] == 58
-    assert result["classified_event_count"] + result["other_event_count"] == 548
+    assert result["multi_application_event_count"] == 54
+    assert result["classified_event_count"] + result["other_event_count"] == 539
 
     confirmed = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "confirmed_classification"}
     provisional = {row["stable_event_id"] for row in result["financing_events"] if row.get("verification_status") == "provisional_classification"}
     other = application_other_ids(result)
     assert not (confirmed & provisional or confirmed & other or provisional & other)
-    assert len(confirmed) == 511
+    assert len(confirmed) == 500
     assert len(provisional) == 30
-    assert len(other) == 7
+    assert len(other) == 9
 
     other_ids = application_other_ids(result)
     assert "13699212-dee4-5163-a376-9baad86a069d" not in other_ids
@@ -147,9 +147,9 @@ def test_application_web_reconciles_current_365_day_event_states(service):
 def test_current_canonical_application_sources_and_review_outcomes(service):
     application_dir = CLASSIFICATION_BASIS_DIR / "application"
     assert service.APPLICATION_WEB_TAXONOMY_FILE == application_dir / "APPLICATION_TAXONOMY_V6.csv"
-    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V11.csv"
-    assert service.APPLICATION_WEB_POTENTIAL_FILE == application_dir / "APPLICATION_POTENTIAL_MAPPINGS_V11.csv"
-    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V11.csv"
+    assert service.APPLICATION_WEB_MAPPING_FILE == application_dir / "APPLICATION_EVENT_MAPPINGS_V12.csv"
+    assert service.APPLICATION_WEB_POTENTIAL_FILE == application_dir / "APPLICATION_POTENTIAL_MAPPINGS_V12.csv"
+    assert service.APPLICATION_WEB_OTHER_FILE == application_dir / "APPLICATION_OTHER_EVENTS_V12.csv"
 
 
 def test_xinzerongchuang_provisional_product_function_mapping(service):
@@ -339,8 +339,8 @@ def test_task10_zhongnai_multilabel_mappings_are_pending_primary(service, event_
 
 
 def test_v6_sources_and_statuses_are_active(service):
-    assert service.EVENTS_FILE.endswith("_V7.csv")
-    assert service.MAPPING_FILE.endswith("_V7.csv")
+    assert service.EVENTS_FILE.endswith("_V8.csv")
+    assert service.MAPPING_FILE.endswith("_V8.csv")
     assert service.TAXONOMY_FILE == "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     result = service.window(365, "material")
     formal_ids = {
@@ -362,7 +362,7 @@ def test_v6_retains_in_window_task7_statuses_and_provisional_flags(service):
 
 def test_december_increment_is_present_once_and_fully_classified(service):
     result = service.window(365, "application")
-    increment = [row for row in result["financing_events"] if row["date"] >= "2026-12-03"]
+    increment = [row for row in result["financing_events"] if "2026-12-03" <= row["date"] <= "2026-12-17"]
     assert len(increment) == 21
     assert len({row["stable_event_id"] for row in increment}) == 21
     assert {row["company"] for row in increment} >= {"玻纳刻", "普特医疗", "致真存储", "开物纪"}
@@ -375,6 +375,16 @@ def test_december_increment_is_present_once_and_fully_classified(service):
     assert by_company["开物纪"]["category_id"] == "APP-15-01"
     assert by_company["俐玛精测"]["category_id"] == "APP-16-07"
     assert by_company["灵动佳芯"]["application_mapping_count"] == 3
+
+
+def test_december_21_news_increment_is_present_once_and_pending_classification(service):
+    result = service.window(365, "application")
+    increment = [row for row in result["financing_events"] if row["date"] >= "2026-12-18"]
+    assert len(increment) == 2
+    assert len({row["stable_event_id"] for row in increment}) == 2
+    assert {row["company"] for row in increment} == {"唯铂莱", "克洛诺斯"}
+    assert all(row["final_application_state"] == "confirmed_material_application_unknown" for row in increment)
+    assert all(row["application_mapping_count"] == 0 for row in increment)
 
 
 def test_material_multilabel_events_count_in_each_confirmed_category(service):

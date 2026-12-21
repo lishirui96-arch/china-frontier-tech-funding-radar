@@ -1,0 +1,30 @@
+{
+  "version": "materials-daily-20261221-v12",
+  "published_date": "2026-12-21",
+  "coverage_start": "2025-12-22",
+  "coverage_end": "2026-12-21",
+  "source_events": 541,
+  "effective_events": 539,
+  "confirmed_classified_events": 500,
+  "provisional_classified_events": 30,
+  "product_function_classified_events": 13,
+  "other_events": 9,
+  "active_mappings": 591,
+  "confirmed_material_application_unknown_events": 5,
+  "pending_material_boundary_events": 4,
+  "product_function_mappings": 13,
+  "potential_mappings": 0,
+  "multi_application_events": 54,
+  "taxonomy_nodes": 326,
+  "approved_taxonomy_nodes": 314,
+  "taxonomy_levels": {
+    "level_1": 16,
+    "level_2": 73,
+    "level_3": 237
+  },
+  "newly_discovered_events": 2,
+  "newly_classified_events": 0,
+  "source_task": "daily_materials_increment_20261218_20261221",
+  "classification_policy": "New events are source-verified and boundary-reviewed, but remain unclassified in this news-only increment.",
+  "reconciliation": "500 confirmed + 30 provisional + 9 Other = 539 effective events."
+}

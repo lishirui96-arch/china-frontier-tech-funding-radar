@@ -1,0 +1,6 @@
+﻿test_scope,result,details
+archive_screening,passed,10 articles reviewed; 2 accepted; 8 excluded
+materials_specialized,passed,141 passed; 1 existing third-party deprecation warning
+full_pytest,passed,246 passed; 1 existing third-party deprecation warning
+website_http,passed,"30/90/365 material/application routes returned HTTP 200; 365-day page shows cutoff 2026-12-21, Other 9, and both new companies"
+manual_visual_review,pending_user_confirmation,Programmatic acceptance will be completed before publication.

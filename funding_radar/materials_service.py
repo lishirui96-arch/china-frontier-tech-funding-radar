@@ -20,14 +20,15 @@ class MaterialsDataError(RuntimeError):
 class MaterialsDataService:
     WINDOWS = {30, 90, 365}
     DIMENSIONS = {"material", "application"}
-    EVENTS_FILE = "MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V7.csv"
-    MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V7.csv"
+    EVENTS_FILE = "MATERIALS_365D_DUAL_CLASSIFIED_EVENTS_V8.csv"
+    MAPPING_FILE = "MATERIALS_365D_EVENT_TAXONOMY_MAPPING_V8.csv"
     TAXONOMY_FILE = "MATERIALS_TAXONOMY_1207_V2_FULL.csv"
     MATERIAL_TREE_FILE = "MATERIALS_TAXONOMY_1207_V2_MATERIAL.json"
     APPLICATION_WEB_TAXONOMY_FILE = APPLICATION_DATA_DIR / "APPLICATION_TAXONOMY_V6.csv"
-    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V11.csv"
-    APPLICATION_WEB_POTENTIAL_FILE = APPLICATION_DATA_DIR / "APPLICATION_POTENTIAL_MAPPINGS_V11.csv"
-    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V11.csv"
+    APPLICATION_WEB_MAPPING_FILE = APPLICATION_DATA_DIR / "APPLICATION_EVENT_MAPPINGS_V12.csv"
+    APPLICATION_WEB_POTENTIAL_FILE = APPLICATION_DATA_DIR / "APPLICATION_POTENTIAL_MAPPINGS_V12.csv"
+    APPLICATION_WEB_OTHER_FILE = APPLICATION_DATA_DIR / "APPLICATION_OTHER_EVENTS_V12.csv"
+    APPLICATION_DATA_VERSION_FILE = APPLICATION_DATA_DIR / "APPLICATION_DATA_VERSION.json"
     VALID_CLASSIFIED_STATUSES = {
         "classified_l1", "classified_l2", "classified_l3",
         "classified_direct", "classified_related", "classified_inferred",
@@ -78,6 +79,20 @@ class MaterialsDataService:
 
     def _read_application_csv(self, path: Path, required: set[str]) -> list[dict[str, str]]:
         return self._read_csv_path(path, required, path.relative_to(PROJECT_ROOT))
+
+    def _data_as_of(self, rows: list[dict[str, str]]) -> date:
+        """Use the audited search cutoff, even when no event was accepted that day."""
+        latest_event = max(date.fromisoformat(row["date"]) for row in rows)
+        if not self.APPLICATION_DATA_VERSION_FILE.is_file():
+            return latest_event
+        try:
+            payload = json.loads(self.APPLICATION_DATA_VERSION_FILE.read_text(encoding="utf-8"))
+            audited_cutoff = date.fromisoformat(str(payload["coverage_end"]))
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            raise MaterialsDataError(f"invalid application data version coverage_end: {exc}") from exc
+        if audited_cutoff < latest_event:
+            raise MaterialsDataError("application data version coverage_end predates the latest event")
+        return audited_cutoff
 
     def _read_taxonomy(self) -> list[dict[str, str]]:
         required = {
@@ -303,7 +318,7 @@ class MaterialsDataService:
             "application_classification_status", "business_role", "classification_basis_type", "material_provisional",
         })
         event_by_id = self._unique(rows, "stable_event_id", "classified events")
-        data_as_of = max(date.fromisoformat(row["date"]) for row in rows)
+        data_as_of = self._data_as_of(rows)
         start = data_as_of - timedelta(days=days - 1)
         visible = [row for row in rows if start <= date.fromisoformat(row["date"]) <= data_as_of]
         visible.sort(key=lambda row: (row["date"], row.get("company", ""), row["stable_event_id"]), reverse=True)
@@ -537,7 +552,7 @@ class MaterialsDataService:
         })
         event_by_id = self._unique(rows, "stable_event_id", "classified events")
         try:
-            data_as_of = max(date.fromisoformat(row["date"]) for row in event_by_id.values())
+            data_as_of = self._data_as_of(list(event_by_id.values()))
         except (KeyError, ValueError) as exc:
             raise MaterialsDataError(f"invalid event date: {exc}") from exc
         start = data_as_of - timedelta(days=days - 1)
